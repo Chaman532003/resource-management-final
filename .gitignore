@@ -1,0 +1,76 @@
+# Ignore Visual Studio temporary files, build results, and
+# user-specific files
+
+## User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+## Visual Studio Code
+.vscode/
+
+## Rider
+.idea/
+
+## NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Auto-generated files from restore
+project.assets.json
+*.nuget.props
+*.nuget.targets
+*.nuget.dgspec.json
+project.nuget.cache
+
+## Azure / IIS
+.localhistory/
+.vs/
+Generated_Code/
+
+## Others
+*.dbmdl
+*.bak
+*.ldf
+*.mdf
+*.pdb
+*.cache
+*.log
+*.vspscc
+*.vssscc
+
+# DotNet
+*.dll
+*.exe
+*.runtimeconfig.json
+*.deps.json
+*.xml
+*.coverage
+*.coveragexml
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+# Publish
+publish/
