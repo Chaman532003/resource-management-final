@@ -1,8 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace ResourceManagementAPI.Models;
-
+namespace ResourceManagement.Data_Access_Layer.Models;
 public partial class User
 {
     public string? Username { get; set; }

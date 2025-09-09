@@ -1,8 +1,8 @@
-﻿using ResourceManagementAPI.Models;
+﻿using ResourceManagement.Data_Access_Layer.Models;
 
-namespace ResourceManagementAPI.Interface
+namespace ResourceManagement.Data_Access_Layer.Interfaces
 {
-    public interface IEmployeeStatus
+    public interface IEmployeeStatusRepository
     {
         Task<IEnumerable<EmployeeStatus>> GetEmployeeStatuses();
         Task<EmployeeStatus?> GetEmployeeStatusById(int empId);

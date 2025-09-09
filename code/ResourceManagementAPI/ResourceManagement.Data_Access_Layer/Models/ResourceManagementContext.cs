@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace ResourceManagementAPI.Models;
+namespace ResourceManagement.Data_Access_Layer.Models;
 
 public partial class ResourceManagementContext : DbContext
 {
