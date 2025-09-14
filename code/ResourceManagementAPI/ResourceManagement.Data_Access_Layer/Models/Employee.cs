@@ -32,10 +32,6 @@ public partial class Employee
     [ForeignKey("Role")]
     public int? RoleId { get; set; }
 
-    public string? Status { get; set; }
-
-    public string? EmployeeStatus { get; set; }
-
     public virtual ICollection<Alert>? Alerts { get; set; } = new List<Alert>();
 
     public virtual EmployeeStatus? EmployeeStatusNavigation { get; set; }

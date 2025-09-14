@@ -10,6 +10,7 @@ public partial class ResourceManager
     [ForeignKey("Employee")]
     public string? EmployeeId { get; set; }
 
+    [Key]
     [ForeignKey("Role")]
     public string? ResourceManagerId { get; set; }
 
@@ -21,7 +22,7 @@ public partial class ResourceManager
 
     public virtual ICollection<Employee>? Employees { get; set; }
 
-    public virtual ICollection<Project>? Projects { get; set; }
-
     public virtual Role? Role { get; set; }
+
+    public virtual ICollection<ProjectResource>? ProjectResource { get; set; }
 }
