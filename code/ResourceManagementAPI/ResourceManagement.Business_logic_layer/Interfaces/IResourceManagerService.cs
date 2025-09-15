@@ -1,8 +1,8 @@
-﻿using ResourceManagementAPI.Models;
+﻿using ResourceManagement.Data_Access_Layer.Models;
 
-namespace ResourceManagementAPI.Interface
+namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    public interface IResourceManager
+    public interface IResourceManagerService
     {
 
         
