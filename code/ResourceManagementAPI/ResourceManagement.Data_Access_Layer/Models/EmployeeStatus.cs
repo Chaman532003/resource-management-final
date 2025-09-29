@@ -7,7 +7,8 @@ namespace ResourceManagement.Data_Access_Layer.Models;
 
 public partial class EmployeeStatus
 {
-
+    [Key]
+    public string EmpStatusId { get; set; }
     [Required]
     public string Role { get; set; }
 

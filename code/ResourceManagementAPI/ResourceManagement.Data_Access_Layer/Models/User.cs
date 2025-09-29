@@ -6,6 +6,8 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace ResourceManagement.Data_Access_Layer.Models;
 public partial class User
 {
+    [Key]
+    public string UserId { get; set; }
     [Required]
     public string Username { get; set; }
 

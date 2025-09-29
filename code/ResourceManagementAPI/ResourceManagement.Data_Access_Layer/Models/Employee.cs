@@ -30,7 +30,7 @@ public partial class Employee
     public DateOnly? CertificationExpiry { get; set; }
 
     [ForeignKey("Role")]
-    public int? RoleId { get; set; }
+    public string? RoleId { get; set; }
 
     public virtual ICollection<Alert>? Alerts { get; set; } = new List<Alert>();
 

@@ -20,10 +20,10 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
         Task<IEnumerable<Project>> GetProjectsByManagerAsync(int managerId);
 
         
-        Task<IEnumerable<ProjectAssignment>> GetAssignmentsAsync();
-        Task<ProjectAssignment> GetAssignmentAsync(int projectId, int employeeId);
-        Task AssignEmployeeToProjectAsync(ProjectAssignment assignment);
-        Task UpdateAssignmentAsync(ProjectAssignment assignment);
+        Task<IEnumerable<Project>> GetAssignmentsAsync();
+        Task<Project> GetAssignmentAsync(int projectId, int employeeId);
+        Task AssignEmployeeToProjectAsync(Project assignment);
+        Task UpdateAssignmentAsync(Project assignment);
         Task RemoveEmployeeFromProjectAsync(int projectId, int employeeId);
 
         
