@@ -1,28 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
 
 public partial class ResourceManager
 {
-    [ForeignKey("Employee")]
+    public string ResourceManagerId { get; set; } = null!;
+
     public string? EmployeeId { get; set; }
 
-    [Key]
-    [ForeignKey("Role")]
-    public string? ResourceManagerId { get; set; }
+    public string BillingStatus { get; set; } = null!;
 
-    [Required]
-    public string BillingStatus { get; set; }
-
-    [Required]
     public DateOnly AllocationDate { get; set; }
 
-    public virtual ICollection<Employee>? Employees { get; set; }
+    public virtual ICollection<Employee> Employees { get; set; } = new List<Employee>();
 
-    public virtual Role? Role { get; set; }
+    public virtual Role ResourceManagerNavigation { get; set; } = null!;
 
-    public virtual ICollection<ProjectResource>? ProjectResource { get; set; }
+    public virtual ICollection<Project> Projs { get; set; } = new List<Project>();
 }

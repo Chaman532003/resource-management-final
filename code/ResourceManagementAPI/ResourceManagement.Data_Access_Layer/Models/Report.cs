@@ -1,24 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
 
 public partial class Report
 {
-    [Key]
-    public string ReportId { get; set; }
+    public string ReportId { get; set; } = null!;
 
-    [Required]
-    public string Type { get; set; }
+    public string Type { get; set; } = null!;
 
     public DateOnly GeneratedAt { get; set; }
 
     public string? Link { get; set; }
 
-    [ForeignKey("Role")]
     public string? GeneratedBy { get; set; }
 
-    public virtual Role? GeneratedByNavigation { get; set; }
+    public string? GeneratedByNavigationRoleId { get; set; }
+
+    public virtual Role? GeneratedByNavigationRole { get; set; }
 }

@@ -1,30 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
 
 public partial class Project
 {
-    [Key]
-    public string ProjId { get; set; }
+    public string ProjId { get; set; } = null!;
 
-    [Required]
-    [MaxLength(50)]
-    public string? Name { get; set; }
+    public string Name { get; set; } = null!;
 
-    [Required]
-    [MaxLength(50)]
-    public string? Dept { get; set; }
+    public string Dept { get; set; } = null!;
 
-    [ForeignKey("Role")]
     public string? ManagerId { get; set; }
 
-    [Required]
-    public string ProjectDuration { get; set; }
+    public string ProjectDuration { get; set; } = null!;
+
+    public virtual ICollection<Employee> Employees { get; set; } = new List<Employee>();
 
     public virtual Role? Manager { get; set; }
 
-    public virtual ICollection<ProjectResource>? ProjectResource { get; set; }
+    public virtual ICollection<ResourceManager> ResourceManagers { get; set; } = new List<ResourceManager>();
 }
