@@ -17,5 +17,7 @@ public partial class Alert
 
     public DateOnly? CreatedAt { get; set; }
 
-    public virtual Employee? Employee { get; set; }
+    public string? EmployeeEmpid { get; set; }
+
+    public virtual Employee? EmployeeEmp { get; set; }
 }
