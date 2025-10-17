@@ -1,16 +1,17 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
-using System;
+﻿using System;
 using System.Collections.Generic;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
 
-public class Role
+public partial class Role
 {
-    public string RoleId { get; set; }
-    public string RoleName { get; set; }
-    public string Description { get; set; }
+    public string RoleId { get; set; } = null!;
 
-    // Navigation
-    public ICollection<Employee> Employees { get; set; }
-    public ICollection<User> Users { get; set; }
+    public string RoleName { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public virtual ICollection<Employee> Employees { get; set; } = new List<Employee>();
+
+    public virtual ICollection<User> Users { get; set; } = new List<User>();
 }

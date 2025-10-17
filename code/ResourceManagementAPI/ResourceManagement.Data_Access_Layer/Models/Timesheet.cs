@@ -3,21 +3,33 @@ using System.Collections.Generic;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
 
-public class Timesheet
+public partial class Timesheet
 {
-    public string TimesheetId { get; set; }
-    public string EmployeeId { get; set; }
-    public string ProjectId { get; set; }
-    public string TaskId { get; set; }
-    public DateTime WorkDate { get; set; }
-    public decimal HoursWorked { get; set; }
-    public string Description { get; set; }
-    public string ApprovedBy { get; set; }
-    public string ApprovalStatus { get; set; }
-    public DateTime SubmittedAt { get; set; }
+    public string TimesheetId { get; set; } = null!;
 
-    public Employee Employee { get; set; }
-    public Project Project { get; set; }
-    public Task Task { get; set; }
-    public Employee ApprovedByEmployee { get; set; }
+    public string EmployeeId { get; set; } = null!;
+
+    public string ProjectId { get; set; } = null!;
+
+    public string? TaskId { get; set; }
+
+    public DateOnly WorkDate { get; set; }
+
+    public decimal? HoursWorked { get; set; }
+
+    public string? Description { get; set; }
+
+    public string? ApprovedBy { get; set; }
+
+    public string? ApprovalStatus { get; set; }
+
+    public DateTime? SubmittedAt { get; set; }
+
+    public virtual Employee? ApprovedByNavigation { get; set; }
+
+    public virtual Employee Employee { get; set; } = null!;
+
+    public virtual Project Project { get; set; } = null!;
+
+    public virtual Task? Task { get; set; }
 }

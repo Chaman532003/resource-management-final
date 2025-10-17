@@ -2,24 +2,39 @@
 using System.Collections.Generic;
 
 namespace ResourceManagement.Data_Access_Layer.Models;
-
-public class Task
+public partial class Task
 {
-    public string TaskId { get; set; }
-    public string ProjectId { get; set; }
-    public string AssignedTo { get; set; }
-    public string AssignedBy { get; set; }
-    public string Title { get; set; }
-    public string Description { get; set; }
-    public string Status { get; set; }
-    public string Priority { get; set; }
-    public DateTime? StartDate { get; set; }
-    public DateTime? DueDate { get; set; }
-    public decimal? EstimatedHours { get; set; }
-    public decimal? LoggedHours { get; set; }
-    public DateTime CreatedAt { get; set; }
+    public string TaskId { get; set; } = null!;
 
-    public Project Project { get; set; }
-    public Employee AssignedToEmployee { get; set; }
-    public Employee AssignedByEmployee { get; set; }
+    public string ProjectId { get; set; } = null!;
+
+    public string AssignedTo { get; set; } = null!;
+
+    public string AssignedBy { get; set; } = null!;
+
+    public string Title { get; set; } = null!;
+
+    public string? Description { get; set; }
+
+    public string? Status { get; set; }
+
+    public string? Priority { get; set; }
+
+    public DateOnly? StartDate { get; set; }
+
+    public DateOnly? DueDate { get; set; }
+
+    public decimal? EstimatedHours { get; set; }
+
+    public decimal? LoggedHours { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
+
+    public virtual Employee AssignedByNavigation { get; set; } = null!;
+
+    public virtual Employee AssignedToNavigation { get; set; } = null!;
+
+    public virtual Project Project { get; set; } = null!;
+
+    public virtual ICollection<Timesheet> Timesheets { get; set; } = new List<Timesheet>();
 }

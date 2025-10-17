@@ -2,11 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-<<<<<<< HEAD
-namespace ResourceManagementAPI.Models;
-=======
 namespace ResourceManagement.Data_Access_Layer.Models;
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
 
 public partial class ResourceManagementDbContext : DbContext
 {
@@ -21,7 +17,6 @@ public partial class ResourceManagementDbContext : DbContext
 
     public virtual DbSet<Alert> Alerts { get; set; }
 
-<<<<<<< HEAD
     public virtual DbSet<Department> Departments { get; set; }
 
     public virtual DbSet<Employee> Employees { get; set; }
@@ -50,35 +45,16 @@ public partial class ResourceManagementDbContext : DbContext
 
     public virtual DbSet<Timesheet> Timesheets { get; set; }
 
-=======
-    public virtual DbSet<Employee> Employees { get; set; }
-
-    public virtual DbSet<EmployeeStatus> EmployeeStatuses { get; set; }
-
-    public virtual DbSet<Project> Projects { get; set; }
-
-    public virtual DbSet<Report> Reports { get; set; }
-
-    public virtual DbSet<ResourceManager> ResourceManagers { get; set; }
-
-    public virtual DbSet<Role> Roles { get; set; }
-
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
     public virtual DbSet<User> Users { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-<<<<<<< HEAD
-        => optionsBuilder.UseSqlServer("Data Source=LAPTOP-FAOLKJJ4;Initial Catalog=ResourceManagementDB;Integrated Security=True;Trustservercertificate=True;");
-=======
-        => optionsBuilder.UseSqlServer("Server=LAPTOP-FAOLKJJ4;Database=figmaProj;Integrated Security=True;TrustServerCertificate=True;");
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
+        => optionsBuilder.UseSqlServer("Data Source=LAPTOP-FAOLKJJ4;Initial Catalog=ResourceManagementDB;Integrated Security=True;TrustServerCertificate=True;");
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Alert>(entity =>
         {
-<<<<<<< HEAD
             entity.HasKey(e => e.AlertId).HasName("PK__Alert__EBB16A8DE5CA7B8F");
 
             entity.ToTable("Alert");
@@ -118,18 +94,10 @@ public partial class ResourceManagementDbContext : DbContext
                 .HasColumnType("datetime");
             entity.Property(e => e.DeptName).HasMaxLength(100);
             entity.Property(e => e.Description).HasMaxLength(250);
-=======
-            entity.HasIndex(e => e.EmployeeEmpid, "IX_Alerts_EmployeeEmpid");
-
-            entity.Property(e => e.EmployeeEmpid).HasMaxLength(20);
-
-            entity.HasOne(d => d.EmployeeEmp).WithMany(p => p.Alerts).HasForeignKey(d => d.EmployeeEmpid);
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
         });
 
         modelBuilder.Entity<Employee>(entity =>
         {
-<<<<<<< HEAD
             entity.HasKey(e => e.EmpId).HasName("PK__Employee__AF2DBB9970C13909");
 
             entity.ToTable("Employee");
@@ -378,47 +346,10 @@ public partial class ResourceManagementDbContext : DbContext
             entity.HasOne(d => d.ProcessedByNavigation).WithMany(p => p.PayrollProcessedByNavigations)
                 .HasForeignKey(d => d.ProcessedBy)
                 .HasConstraintName("FK__Payroll__Process__7E37BEF6");
-=======
-            entity.HasKey(e => e.Empid);
-
-            entity.HasIndex(e => e.ProjectProjId, "IX_Employees_ProjectProjId");
-
-            entity.HasIndex(e => e.ResourceManagerId, "IX_Employees_ResourceManagerId");
-
-            entity.HasIndex(e => e.RoleId, "IX_Employees_RoleId");
-
-            entity.Property(e => e.Empid).HasMaxLength(20);
-            entity.Property(e => e.Address).HasMaxLength(200);
-            entity.Property(e => e.Dept).HasMaxLength(50);
-            entity.Property(e => e.Location).HasMaxLength(50);
-            entity.Property(e => e.Name).HasMaxLength(100);
-
-            entity.HasOne(d => d.ProjectProj).WithMany(p => p.Employees).HasForeignKey(d => d.ProjectProjId);
-
-            entity.HasOne(d => d.ResourceManager).WithMany(p => p.Employees).HasForeignKey(d => d.ResourceManagerId);
-
-            entity.HasOne(d => d.Role).WithMany(p => p.Employees).HasForeignKey(d => d.RoleId);
-        });
-
-        modelBuilder.Entity<EmployeeStatus>(entity =>
-        {
-            entity.HasKey(e => e.EmpStatusId);
-
-            entity.ToTable("EmployeeStatus");
-
-            entity.HasIndex(e => e.Empid, "IX_EmployeeStatus_Empid")
-                .IsUnique()
-                .HasFilter("([Empid] IS NOT NULL)");
-
-            entity.Property(e => e.Empid).HasMaxLength(20);
-
-            entity.HasOne(d => d.Emp).WithOne(p => p.EmployeeStatus).HasForeignKey<EmployeeStatus>(d => d.Empid);
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
         });
 
         modelBuilder.Entity<Project>(entity =>
         {
-<<<<<<< HEAD
             entity.HasKey(e => e.ProjId).HasName("PK__Project__16212A1CDCF8A005");
 
             entity.ToTable("Project");
@@ -477,49 +408,10 @@ public partial class ResourceManagementDbContext : DbContext
                 .HasForeignKey(d => d.ProjectId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK__ProjectAs__Proje__5FB337D6");
-=======
-            entity.HasKey(e => e.ProjId);
-
-            entity.HasIndex(e => e.ManagerId, "IX_Projects_ManagerId")
-                .IsUnique()
-                .HasFilter("([ManagerId] IS NOT NULL)");
-
-            entity.Property(e => e.Dept).HasMaxLength(50);
-            entity.Property(e => e.Name).HasMaxLength(50);
-
-            entity.HasOne(d => d.Manager).WithOne(p => p.Project).HasForeignKey<Project>(d => d.ManagerId);
-
-            entity.HasMany(d => d.ResourceManagers).WithMany(p => p.Projs)
-                .UsingEntity<Dictionary<string, object>>(
-                    "ProjectResource",
-                    r => r.HasOne<ResourceManager>().WithMany().HasForeignKey("ResourceManagerId"),
-                    l => l.HasOne<Project>().WithMany().HasForeignKey("ProjId"),
-                    j =>
-                    {
-                        j.HasKey("ProjId", "ResourceManagerId");
-                        j.ToTable("ProjectResource");
-                        j.HasIndex(new[] { "ResourceManagerId" }, "IX_ProjectResource_ResourceManagerId");
-                    });
-        });
-
-        modelBuilder.Entity<Report>(entity =>
-        {
-            entity.HasIndex(e => e.GeneratedByNavigationRoleId, "IX_Reports_GeneratedByNavigationRoleId");
-
-            entity.HasOne(d => d.GeneratedByNavigationRole).WithMany(p => p.Reports).HasForeignKey(d => d.GeneratedByNavigationRoleId);
-        });
-
-        modelBuilder.Entity<ResourceManager>(entity =>
-        {
-            entity.ToTable("ResourceManager");
-
-            entity.HasOne(d => d.ResourceManagerNavigation).WithOne(p => p.ResourceManager).HasForeignKey<ResourceManager>(d => d.ResourceManagerId);
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
         });
 
         modelBuilder.Entity<Role>(entity =>
         {
-<<<<<<< HEAD
             entity.HasKey(e => e.RoleId).HasName("PK__Role__8AFACE1A85C9AC2C");
 
             entity.ToTable("Role");
@@ -647,14 +539,10 @@ public partial class ResourceManagementDbContext : DbContext
             entity.HasOne(d => d.Task).WithMany(p => p.Timesheets)
                 .HasForeignKey(d => d.TaskId)
                 .HasConstraintName("FK__Timesheet__TaskI__70DDC3D8");
-=======
-            entity.Property(e => e.OrgRole).HasMaxLength(50);
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
         });
 
         modelBuilder.Entity<User>(entity =>
         {
-<<<<<<< HEAD
             entity.HasKey(e => e.UserId).HasName("PK__User__1788CC4CA9786166");
 
             entity.ToTable("User");
@@ -687,16 +575,6 @@ public partial class ResourceManagementDbContext : DbContext
                 .HasForeignKey(d => d.RoleId)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("FK_User_Role");
-=======
-            entity.HasIndex(e => e.Empid, "IX_Users_Empid")
-                .IsUnique()
-                .HasFilter("([Empid] IS NOT NULL)");
-
-            entity.Property(e => e.Empid).HasMaxLength(20);
-            entity.Property(e => e.Password).HasMaxLength(20);
-
-            entity.HasOne(d => d.Emp).WithOne(p => p.User).HasForeignKey<User>(d => d.Empid);
->>>>>>> 1873b38b79e52cb72d9edb18089c1d7be278038e
         });
 
         OnModelCreatingPartial(modelBuilder);
