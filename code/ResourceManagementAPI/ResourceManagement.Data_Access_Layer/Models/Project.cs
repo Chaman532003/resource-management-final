@@ -1,30 +1,33 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ResourceManagement.Data_Access_Layer.Models;
+namespace ResourceManagementAPI.Models;
 
 public partial class Project
 {
-    [Key]
-    public string ProjId { get; set; }
+    public string ProjId { get; set; } = null!;
 
-    [Required]
-    [MaxLength(50)]
-    public string? Name { get; set; }
+    public string Name { get; set; } = null!;
 
-    [Required]
-    [MaxLength(50)]
-    public string? Dept { get; set; }
+    public string? DeptId { get; set; }
 
-    [ForeignKey("Role")]
     public string? ManagerId { get; set; }
 
-    [Required]
-    public string ProjectDuration { get; set; }
+    public string? Description { get; set; }
 
-    public virtual Role? Manager { get; set; }
+    public DateOnly? StartDate { get; set; }
 
-    public virtual ICollection<ProjectResource>? ProjectResource { get; set; }
+    public DateOnly? EndDate { get; set; }
+
+    public string? Status { get; set; }
+
+    public virtual Department? Dept { get; set; }
+
+    public virtual Employee? Manager { get; set; }
+
+    public virtual ICollection<ProjectAssignment> ProjectAssignments { get; set; } = new List<ProjectAssignment>();
+
+    public virtual ICollection<Task> Tasks { get; set; } = new List<Task>();
+
+    public virtual ICollection<Timesheet> Timesheets { get; set; } = new List<Timesheet>();
 }

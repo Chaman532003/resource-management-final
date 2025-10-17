@@ -1,26 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
-namespace ResourceManagement.Data_Access_Layer.Models;
+namespace ResourceManagementAPI.Models;
+
 public partial class User
 {
-    [Key]
-    public string UserId { get; set; }
-    [Required]
-    public string Username { get; set; }
+    public string UserId { get; set; } = null!;
 
-    [Required]
-    [MaxLength(20)]
-    public string Password { get; set; }
+    public string Username { get; set; } = null!;
 
-    [Required]
-    public string Email { get; set; }
+    public string Password { get; set; } = null!;
 
-    [ForeignKey("Employee")]
+    public string? Email { get; set; }
 
-    public string? Empid { get; set; }
+    public string EmpId { get; set; } = null!;
+
+    public string RoleId { get; set; } = null!;
+
+    public bool? IsActive { get; set; }
+
+    public DateTime? CreatedAt { get; set; }
 
     public virtual Employee Emp { get; set; } = null!;
+
+    public virtual Role Role { get; set; } = null!;
 }
