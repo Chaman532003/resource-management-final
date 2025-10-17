@@ -1,33 +1,24 @@
-﻿using System;
+﻿using ResourceManagement.Data_Access_Layer.Models;
+using System;
 using System.Collections.Generic;
 
-namespace ResourceManagementAPI.Models;
+namespace ResourceManagement.Data_Access_Layer.Models;
 
-public partial class Project
+public class Project
 {
-    public string ProjId { get; set; } = null!;
+    public string ProjId { get; set; }
+    public string Name { get; set; }
+    public string DeptId { get; set; }
+    public string ManagerId { get; set; }
+    public string Description { get; set; }
+    public DateTime? StartDate { get; set; }
+    public DateTime? EndDate { get; set; }
+    public string Status { get; set; }
 
-    public string Name { get; set; } = null!;
+    public Department Department { get; set; }
+    public Employee Manager { get; set; }
 
-    public string? DeptId { get; set; }
-
-    public string? ManagerId { get; set; }
-
-    public string? Description { get; set; }
-
-    public DateOnly? StartDate { get; set; }
-
-    public DateOnly? EndDate { get; set; }
-
-    public string? Status { get; set; }
-
-    public virtual Department? Dept { get; set; }
-
-    public virtual Employee? Manager { get; set; }
-
-    public virtual ICollection<ProjectAssignment> ProjectAssignments { get; set; } = new List<ProjectAssignment>();
-
-    public virtual ICollection<Task> Tasks { get; set; } = new List<Task>();
-
-    public virtual ICollection<Timesheet> Timesheets { get; set; } = new List<Timesheet>();
+    public ICollection<ProjectAssignment> ProjectAssignments { get; set; }
+    public ICollection<Task> Tasks { get; set; }
+    public ICollection<Timesheet> Timesheets { get; set; }
 }

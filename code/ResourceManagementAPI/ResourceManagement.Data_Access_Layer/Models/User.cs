@@ -1,27 +1,22 @@
-﻿using System;
+﻿using ResourceManagementAPI.Models;
+using System;
 using System.Collections.Generic;
 
-namespace ResourceManagementAPI.Models;
 
-public partial class User
+namespace ResourceManagement.Data_Access_Layer.Models;
+
+public class User
 {
-    public string UserId { get; set; } = null!;
+    public string UserId { get; set; }
+    public string Username { get; set; }
+    public string Password { get; set; }
+    public string Email { get; set; }
+    public string EmpId { get; set; }
+    public string RoleId { get; set; }
+    public bool IsActive { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public string Username { get; set; } = null!;
-
-    public string Password { get; set; } = null!;
-
-    public string? Email { get; set; }
-
-    public string EmpId { get; set; } = null!;
-
-    public string RoleId { get; set; } = null!;
-
-    public bool? IsActive { get; set; }
-
-    public DateTime? CreatedAt { get; set; }
-
-    public virtual Employee Emp { get; set; } = null!;
-
-    public virtual Role Role { get; set; } = null!;
+    // Navigation
+    public Employee Employee { get; set; }
+    public Role Role { get; set; }
 }

@@ -1,21 +1,17 @@
-﻿using System;
+﻿using ResourceManagement.Data_Access_Layer.Models;
+using System;
 using System.Collections.Generic;
 
-namespace ResourceManagementAPI.Models;
+namespace ResourceManagement.Data_Access_Layer.Models;
 
-public partial class Alert
+public class Alert
 {
-    public string AlertId { get; set; } = null!;
+    public string AlertId { get; set; }
+    public string EmployeeId { get; set; }
+    public string AlertType { get; set; }
+    public string Message { get; set; }
+    public bool IsRead { get; set; }
+    public DateTime CreatedAt { get; set; }
 
-    public string EmployeeId { get; set; } = null!;
-
-    public string? AlertType { get; set; }
-
-    public string? Message { get; set; }
-
-    public bool? IsRead { get; set; }
-
-    public DateTime? CreatedAt { get; set; }
-
-    public virtual Employee Employee { get; set; } = null!;
+    public Employee Employee { get; set; }
 }
