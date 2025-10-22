@@ -7,13 +7,11 @@ public partial class Role
 {
     public string RoleId { get; set; } = null!;
 
-    public string OrgRole { get; set; } = null!;
+    public string RoleName { get; set; } = null!;
+
+    public string? Description { get; set; }
 
     public virtual ICollection<Employee> Employees { get; set; } = new List<Employee>();
 
-    public virtual Project? Project { get; set; }
-
-    public virtual ICollection<Report> Reports { get; set; } = new List<Report>();
-
-    public virtual ResourceManager? ResourceManager { get; set; }
+    public virtual ICollection<User> Users { get; set; } = new List<User>();
 }

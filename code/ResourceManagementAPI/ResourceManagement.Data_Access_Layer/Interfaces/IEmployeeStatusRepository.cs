@@ -5,6 +5,8 @@
 //    public interface IEmployeeStatusRepository
 //    {
 //        Task<IEnumerable<EmployeeStatus>> GetEmployeeStatuses();
+//        Task<EmployeeStatus?> GetEmployeeStatusById(int empId);
+
 //        //Task<EmployeeStatus?> GetEmployeeStatusById(int empId);
 
 //        Task<EmployeeStatus> AddEmployeeStatus(EmployeeStatus employeeStatus);
