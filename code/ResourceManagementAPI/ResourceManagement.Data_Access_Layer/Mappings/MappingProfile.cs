@@ -21,6 +21,9 @@ namespace ResourceManagement.Data_Access_Layer.Mappings
                 .ForMember(dest => dest.SkillName, opt => opt.MapFrom(src => src.Skill!.SkillName))
                 .ForMember(dest => dest.Category, opt => opt.MapFrom(src => src.Skill!.Category))
                 .ForMember(dest => dest.HasCertification, opt => opt.MapFrom(src => src.CertificationPdf != null));
+
+
+           
         }
     }
 }

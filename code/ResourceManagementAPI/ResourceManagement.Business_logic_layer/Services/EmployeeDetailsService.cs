@@ -19,6 +19,21 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetMyProfileAsync(empId);
         }
 
+<<<<<<< HEAD
+=======
+        public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
+        {
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            return await _repository.CreateEmployeeAsync(dto);
+        }
+
+        public async Task<bool> DeleteEmployeeAsync(string empId)
+        {
+            if (string.IsNullOrWhiteSpace(empId)) return false;
+            return await _repository.DeleteEmployeeAsync(empId);
+        }
+
+>>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
         {
             return await _repository.UpdateMyProfileAsync(empId, dto);

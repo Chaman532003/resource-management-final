@@ -28,6 +28,25 @@ namespace ResourceManagementAPI.Controllers
             return Ok(profileDto);
         }
 
+<<<<<<< HEAD
+=======
+        [HttpPost("profile")]
+        public async Task<IActionResult> CreateEmployee([FromBody] EmployeeProfileDto dto)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var empId = await _service.CreateEmployeeAsync(dto);
+            return CreatedAtAction(nameof(GetMyProfile), new { empId }, new { EmpId = empId });
+        }
+
+        [HttpDelete("{empId}")]
+        public async Task<IActionResult> DeleteEmployee(string empId)
+        {
+            var result = await _service.DeleteEmployeeAsync(empId);
+            return result ? NoContent() : NotFound();
+        }
+
+>>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         [HttpPut("{empId}/profile")]
         public async Task<IActionResult> UpdateMyProfile(string empId, [FromBody] EmployeeProfileDto dto)
         {

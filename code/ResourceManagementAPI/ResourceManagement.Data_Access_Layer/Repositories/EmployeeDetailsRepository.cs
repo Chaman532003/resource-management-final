@@ -29,6 +29,35 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .FirstOrDefaultAsync(e => e.EmpId == empId);
         }
 
+<<<<<<< HEAD
+=======
+        public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
+        {
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            
+            var empId = $"EMP{DateTime.Now:yyyyMMddHHmmss}";
+            var employee = _mapper.Map<Employee>(dto);
+            employee.EmpId = empId;
+            employee.Status = "Active";
+            employee.JoiningDate = DateOnly.FromDateTime(DateTime.Now);
+            
+            _context.Employees.Add(employee);
+            await _context.SaveChangesAsync();
+            return empId;
+        }
+
+        public async Task<bool> DeleteEmployeeAsync(string empId)
+        {
+            if (string.IsNullOrWhiteSpace(empId)) return false;
+            
+            var employee = await _context.Employees.FindAsync(empId);
+            if (employee == null) return false;
+            
+            employee.Status = "Inactive";
+            return await _context.SaveChangesAsync() > 0;
+        }
+
+>>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
         {
             if (string.IsNullOrWhiteSpace(empId) || dto == null) return false;
@@ -147,7 +176,11 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
         private byte[] GeneratePayslipPdf(Payroll payroll)
         {
+<<<<<<< HEAD
             // Simple PDF generation placeholder
+=======
+            
+>>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
             var content = $"Payroll ID: {payroll.PayrollId}\nBasic Salary: {payroll.BasicSalary}\nNet Pay: {payroll.NetPay}";
             return System.Text.Encoding.UTF8.GetBytes(content);
         }
