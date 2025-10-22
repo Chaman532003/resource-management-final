@@ -1,7 +1,6 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagementAPI.Controllers
 {
