@@ -2,14 +2,15 @@ using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using ResourceManagement.Data_Access_Layer.Repositories;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    public class EmployeeDetailsService : IEmployeeDetailsService
+    public class EmployeeDetailsService 
     {
-        private readonly IEmployeeDetailsRepository _repository;
+        private readonly EmployeeDetailsRepository _repository;
 
-        public EmployeeDetailsService(IEmployeeDetailsRepository repository)
+        public EmployeeDetailsService(EmployeeDetailsRepository repository)
         {
             _repository = repository;
         }
@@ -18,6 +19,7 @@ namespace ResourceManagement.Business_logic_layer.Services
         {
             return await _repository.GetMyProfileAsync(empId);
         }
+
 
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {

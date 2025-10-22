@@ -28,7 +28,6 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .AsNoTracking()
                 .FirstOrDefaultAsync(e => e.EmpId == empId);
         }
-
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
             if (dto == null) throw new ArgumentNullException(nameof(dto));
@@ -54,7 +53,6 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             employee.Status = "Inactive";
             return await _context.SaveChangesAsync() > 0;
         }
-
         public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
         {
             if (string.IsNullOrWhiteSpace(empId) || dto == null) return false;
@@ -173,9 +171,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
         private byte[] GeneratePayslipPdf(Payroll payroll)
         {
-            
             var content = $"Payroll ID: {payroll.PayrollId}\nBasic Salary: {payroll.BasicSalary}\nNet Pay: {payroll.NetPay}";
             return System.Text.Encoding.UTF8.GetBytes(content);
         }
+
+       
     }
 }
