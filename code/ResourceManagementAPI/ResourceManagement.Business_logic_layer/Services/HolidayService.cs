@@ -1,12 +1,6 @@
 ﻿using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
@@ -24,24 +18,25 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllHolidaysAsync();
         }
 
-        public async Task<Holiday?> GetHolidayByIdAsync(string holidayId)
+        public async Task<Holiday?> GetHolidayByIdAsync(string id)
         {
-            return await _repository.GetHolidayByIdAsync(holidayId);
+            return await _repository.GetHolidayByIdAsync(id);
         }
 
-        public async Task<bool> AddHolidayAsync(HolidayDto dto)
+        public async Task<bool> AddHolidayAsync(Holiday holiday)
         {
-            return await _repository.AddHolidayAsync(dto);
+            holiday.CreatedAt = DateTime.UtcNow;
+            return await _repository.AddHolidayAsync(holiday);
         }
 
-        public async Task<bool> UpdateHolidayAsync(string holidayId, HolidayDto dto)
+        public async Task<bool> UpdateHolidayAsync(Holiday holiday)
         {
-            return await _repository.UpdateHolidayAsync(holidayId, dto);
+            return await _repository.UpdateHolidayAsync(holiday);
         }
 
-        public async Task<bool> DeleteHolidayAsync(string holidayId)
+        public async Task<bool> DeleteHolidayAsync(string id)
         {
-            return await _repository.DeleteHolidayAsync(holidayId);
+            return await _repository.DeleteHolidayAsync(id);
         }
     }
 }

@@ -1,12 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
@@ -27,47 +21,28 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Holiday?> GetHolidayByIdAsync(string holidayId)
+        public async Task<Holiday?> GetHolidayByIdAsync(string id)
         {
             return await _context.Holidays
                 .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HolidayId == holidayId);
+                .FirstOrDefaultAsync(h => h.HolidayId == id);
         }
 
-        public async Task<bool> AddHolidayAsync(HolidayDto dto)
+        public async Task<bool> AddHolidayAsync(Holiday holiday)
         {
-            if (dto == null) return false;
-
-            var holiday = new Holiday
-            {
-                HolidayId = Guid.NewGuid().ToString(),
-                HolidayName = dto.HolidayName,
-                HolidayDate = dto.HolidayDate,
-                Country = dto.Country,
-                CreatedAt = DateTime.UtcNow
-            };
-
             await _context.Holidays.AddAsync(holiday);
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> UpdateHolidayAsync(string holidayId, HolidayDto dto)
+        public async Task<bool> UpdateHolidayAsync(Holiday holiday)
         {
-            if (string.IsNullOrWhiteSpace(holidayId) || dto == null) return false;
-
-            var holiday = await _context.Holidays.FindAsync(holidayId);
-            if (holiday == null) return false;
-
-            holiday.HolidayName = dto.HolidayName;
-            holiday.HolidayDate = dto.HolidayDate;
-            holiday.Country = dto.Country;
-
+            _context.Holidays.Update(holiday);
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteHolidayAsync(string holidayId)
+        public async Task<bool> DeleteHolidayAsync(string id)
         {
-            var holiday = await _context.Holidays.FindAsync(holidayId);
+            var holiday = await _context.Holidays.FindAsync(id);
             if (holiday == null) return false;
 
             _context.Holidays.Remove(holiday);

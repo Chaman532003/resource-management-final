@@ -4,9 +4,9 @@ using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagement.Data_Access_Layer.Mappings
 {
-    public class MappingProfile : Profile
+    public class EmployeeMappingProfile : Profile
     {
-        public MappingProfile()
+        public EmployeeMappingProfile()
         {
             CreateMap<Employee, EmployeeProfileDto>()
                 .ForMember(dest => dest.DeptName, opt => opt.MapFrom(src => src.Dept!.DeptName))

@@ -1,12 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using ResourceManagement.Data_Access_Layer.DTOs;
+using ResourceManagement.Data_Access_Layer.Models;
+
 
 namespace ResourceManagement.Data_Access_Layer.Mappings
 {
-    internal class HolidayProfile
+    public class MapDto : Profile
     {
+        public MapDto()
+        {
+            CreateMap<Holiday, HolidayDto>();
+            CreateMap<Alert, AlertsDto>();
+        }
+        
     }
 }

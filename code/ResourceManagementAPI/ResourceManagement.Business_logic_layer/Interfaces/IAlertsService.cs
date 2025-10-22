@@ -1,4 +1,6 @@
-﻿using System;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
+using ResourceManagement.Data_Access_Layer.Models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +8,11 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    internal interface IAlertsService
+    public interface IAlertsService
     {
+        Task<IEnumerable<Alert>> GetAllAlertsAsync();
+        Task<Alert?> GetAlertByIdAsync(string id);
+        Task<bool> AddAlertAsync(Alert alert);
+        Task<bool> DeleteAlertAsync(string id);
     }
 }
