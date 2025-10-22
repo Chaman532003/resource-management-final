@@ -27,9 +27,6 @@ namespace ResourceManagementAPI.Controllers
             var profileDto = _mapper.Map<EmployeeProfileDto>(employee);
             return Ok(profileDto);
         }
-
-<<<<<<< HEAD
-=======
         [HttpPost("profile")]
         public async Task<IActionResult> CreateEmployee([FromBody] EmployeeProfileDto dto)
         {
@@ -45,8 +42,6 @@ namespace ResourceManagementAPI.Controllers
             var result = await _service.DeleteEmployeeAsync(empId);
             return result ? NoContent() : NotFound();
         }
-
->>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         [HttpPut("{empId}/profile")]
         public async Task<IActionResult> UpdateMyProfile(string empId, [FromBody] EmployeeProfileDto dto)
         {

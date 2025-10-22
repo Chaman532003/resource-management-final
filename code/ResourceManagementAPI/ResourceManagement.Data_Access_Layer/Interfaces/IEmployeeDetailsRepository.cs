@@ -7,13 +7,9 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     {
         //  Profile
         Task<Employee?> GetMyProfileAsync(string empId);
-<<<<<<< HEAD
         Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
-=======
+
         Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
-        Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
-        Task<bool> DeleteEmployeeAsync(string empId);
->>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData);
 
         //  Payslips
