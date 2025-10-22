@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="AutoMapper" Version="15.0.1" />
     <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="9.0.8" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.7" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.8" />
@@ -19,10 +20,6 @@
   <ItemGroup>
     <ProjectReference Include="..\ResourceManagement.Business_logic_layer\ResourceManagement.Business_logic_layer.csproj" />
     <ProjectReference Include="..\ResourceManagement.Data_Access_Layer\ResourceManagement.Data_Access_Layer.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Controllers\" />
   </ItemGroup>
 
 </Project>
