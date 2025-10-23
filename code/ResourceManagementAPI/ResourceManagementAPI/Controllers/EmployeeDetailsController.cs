@@ -28,8 +28,6 @@ namespace ResourceManagementAPI.Controllers
             return Ok(profileDto);
         }
 
-<<<<<<< HEAD
-=======
         [HttpPost("profile")]
         public async Task<IActionResult> CreateEmployee([FromBody] EmployeeProfileDto dto)
         {
@@ -46,7 +44,6 @@ namespace ResourceManagementAPI.Controllers
             return result ? NoContent() : NotFound();
         }
 
->>>>>>> f4ebedec25dd4454731fee836c21cb00fda4cf9b
         [HttpPut("{empId}/profile")]
         public async Task<IActionResult> UpdateMyProfile(string empId, [FromBody] EmployeeProfileDto dto)
         {
