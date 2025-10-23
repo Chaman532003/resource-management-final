@@ -29,7 +29,6 @@ namespace ResourceManagementAPI.Controllers
             return Ok(profileDto);
         }
 
-
         [HttpPost("profile")]
         public async Task<IActionResult> CreateEmployee([FromBody] EmployeeProfileDto dto)
         {

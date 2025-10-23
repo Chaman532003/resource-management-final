@@ -29,7 +29,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .FirstOrDefaultAsync(e => e.EmpId == empId);
         }
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> f2b7effa82edb5368cef61462ee81c1998e59432
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
             if (dto == null) throw new ArgumentNullException(nameof(dto));
@@ -174,7 +177,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
         private byte[] GeneratePayslipPdf(Payroll payroll)
         {
+<<<<<<< HEAD
+=======
 
+>>>>>>> f2b7effa82edb5368cef61462ee81c1998e59432
             var content = $"Payroll ID: {payroll.PayrollId}\nBasic Salary: {payroll.BasicSalary}\nNet Pay: {payroll.NetPay}";
             return System.Text.Encoding.UTF8.GetBytes(content);
         }

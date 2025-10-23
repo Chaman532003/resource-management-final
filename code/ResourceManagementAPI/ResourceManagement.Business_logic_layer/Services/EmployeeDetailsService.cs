@@ -19,7 +19,10 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetMyProfileAsync(empId);
         }
 
+<<<<<<< HEAD
+=======
 
+>>>>>>> f2b7effa82edb5368cef61462ee81c1998e59432
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
             if (dto == null) throw new ArgumentNullException(nameof(dto));

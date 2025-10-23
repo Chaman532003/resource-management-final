@@ -1,33 +1,22 @@
-﻿//using ResourceManagement.Data_Access_Layer.Models;
+﻿//using ResourceManagement.Data_Access_Layer.DTOs;
+//using ResourceManagement.Data_Access_Layer.Models;
 
 //namespace ResourceManagement.Data_Access_Layer.Interfaces
 //{
 //    public interface IResourceManagerRepository
 //    {
-
-        
+//        // Employees
 //        Task<IEnumerable<Employee>> GetAllEmployeesAsync();
-//        Task<Employee> GetEmployeeByIdAsync(int empId);
-//        Task DeleteEmployeeAsync(int empId);
-//        Task<IEnumerable<Employee>> GetEmployeesByDeptAsync(string dept);
+//        Task<Employee?> GetEmployeeByIdAsync(string empId);
+//        Task<IEnumerable<Employee>> GetAvailableEmployeesAsync();
 
-       
+//        // Projects & Assignments
 //        Task<IEnumerable<Project>> GetAllProjectsAsync();
-//        Task<Project> GetProjectByIdAsync(int projId);
-//        Task AddProjectAsync(Project project);
-//        Task UpdateProjectAsync(Project project);
-//        Task DeleteProjectAsync(int projId);
-//        Task<IEnumerable<Project>> GetProjectsByManagerAsync(int managerId);
+//        Task<IEnumerable<ProjectAssignment>> GetProjectAssignmentsAsync(string projectId);
+//        Task<bool> AssignEmployeeToProjectAsync(ProjectAssignmentDto dto);
+//        Task<bool> RemoveEmployeeFromProjectAsync(string empId, string projectId);
 
-        
-//        Task<IEnumerable<Project>> GetAssignmentsAsync();
-//        Task<Project> GetAssignmentAsync(int projectId, int employeeId);
-//        Task AssignEmployeeToProjectAsync(Project assignment);
-//        Task UpdateAssignmentAsync(Project assignment);
-//        Task RemoveEmployeeFromProjectAsync(int projectId, int employeeId);
 
-        
-        
 //    }
 //}
 
