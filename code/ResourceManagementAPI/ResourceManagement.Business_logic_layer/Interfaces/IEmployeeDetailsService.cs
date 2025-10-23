@@ -8,6 +8,7 @@ public interface IEmployeeDetailsService
     //  Profile
     Task<Employee?> GetMyProfileAsync(string empId);
 
+
     Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
     Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
     Task<bool> DeleteEmployeeAsync(string empId);

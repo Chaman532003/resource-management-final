@@ -10,8 +10,10 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
 
         Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
-        Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData);
         Task<bool> DeleteEmployeeAsync(string empId);
+
+        Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData);
+       
 
         //  Payslips
         Task<IEnumerable<Payroll>> GetMyPayrollsAsync(string empId);
