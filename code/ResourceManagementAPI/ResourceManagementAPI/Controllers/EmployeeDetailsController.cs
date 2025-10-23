@@ -1,6 +1,7 @@
 using AutoMapper;
 using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
+
 using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagementAPI.Controllers
@@ -27,6 +28,7 @@ namespace ResourceManagementAPI.Controllers
             var profileDto = _mapper.Map<EmployeeProfileDto>(employee);
             return Ok(profileDto);
         }
+
 
         [HttpPost("profile")]
         public async Task<IActionResult> CreateEmployee([FromBody] EmployeeProfileDto dto)

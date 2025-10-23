@@ -29,6 +29,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .FirstOrDefaultAsync(e => e.EmpId == empId);
         }
 
+
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
             if (dto == null) throw new ArgumentNullException(nameof(dto));
@@ -173,7 +174,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
         private byte[] GeneratePayslipPdf(Payroll payroll)
         {
-            
+
             var content = $"Payroll ID: {payroll.PayrollId}\nBasic Salary: {payroll.BasicSalary}\nNet Pay: {payroll.NetPay}";
             return System.Text.Encoding.UTF8.GetBytes(content);
         }

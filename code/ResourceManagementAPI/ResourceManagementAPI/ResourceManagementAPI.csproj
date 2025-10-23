@@ -21,8 +21,4 @@
     <ProjectReference Include="..\ResourceManagement.Data_Access_Layer\ResourceManagement.Data_Access_Layer.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Controllers\" />
-  </ItemGroup>
-
 </Project>
