@@ -8,9 +8,9 @@ namespace ResourceManagement.Business_logic_layer.Services
 {
     public class EmployeeDetailsService 
     {
-        private readonly EmployeeDetailsRepository _repository;
+        private readonly IEmployeeDetailsRepository _repository;
 
-        public EmployeeDetailsService(EmployeeDetailsRepository repository)
+        public EmployeeDetailsService(IEmployeeDetailsRepository repository)
         {
             _repository = repository;
         }
