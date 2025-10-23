@@ -1,9 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using ResourceManagement.Data_Access_Layer.Mappings;
-using ResourceManagementAPI.Business_logic_layer.Interfaces;
-using ResourceManagementAPI.Data_Access_Layer.Interfaces;
 using ResourceManagementAPI.Repositories;
-using ResourceManagementAPI.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

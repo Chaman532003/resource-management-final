@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using ResourceManagementAPI.Data_Access_Layer.Interfaces;
 
 namespace ResourceManagementAPI.Repositories
 {
