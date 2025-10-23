@@ -31,7 +31,7 @@ namespace ResourceManagement.Business_Logic_Layer.Services.Implementations
         public Task<InternPerformance> AddAsync(InternPerformance entity)
             => _repository.AddAsync(entity);
 
-        public Task<InternPerformance?> UpdateAsync(string id, InternPerformance entity)
+        public Task<InternPerformance> UpdateAsync(string id, InternPerformance entity)
             => _repository.UpdateAsync(id, entity);
 
         public Task<InternPerformance> DeleteAsync(string id)
