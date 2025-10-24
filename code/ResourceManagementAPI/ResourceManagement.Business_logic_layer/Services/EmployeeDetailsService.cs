@@ -2,10 +2,11 @@ using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using ResourceManagement.Data_Access_Layer.Repositories;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    public class EmployeeDetailsService : IEmployeeDetailsService
+    public class EmployeeDetailsService 
     {
         private readonly IEmployeeDetailsRepository _repository;
 
@@ -19,10 +20,7 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetMyProfileAsync(empId);
         }
 
-<<<<<<< HEAD
-=======
 
->>>>>>> f2b7effa82edb5368cef61462ee81c1998e59432
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
             if (dto == null) throw new ArgumentNullException(nameof(dto));
