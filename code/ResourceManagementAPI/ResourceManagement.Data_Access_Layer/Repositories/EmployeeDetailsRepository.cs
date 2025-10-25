@@ -177,5 +177,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             var content = $"Payroll ID: {payroll.PayrollId}\nBasic Salary: {payroll.BasicSalary}\nNet Pay: {payroll.NetPay}";
             return System.Text.Encoding.UTF8.GetBytes(content);
         }
+
+       
     }
 }

@@ -2,10 +2,11 @@ using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using ResourceManagement.Data_Access_Layer.Repositories;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    public class EmployeeDetailsService : IEmployeeDetailsService
+    public class EmployeeDetailsService 
     {
         private readonly IEmployeeDetailsRepository _repository;
 
