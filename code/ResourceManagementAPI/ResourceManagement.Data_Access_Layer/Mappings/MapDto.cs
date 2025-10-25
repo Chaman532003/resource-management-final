@@ -11,6 +11,7 @@ namespace ResourceManagement.Data_Access_Layer.Mappings
         {
             CreateMap<Holiday, HolidayDto>();
             CreateMap<Alert, AlertsDto>();
+            CreateMap<ProjectAssignment, ProjectAssignmentDto>();
         }
         
     }

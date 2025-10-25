@@ -76,7 +76,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
 
-        [HttpPost("delete")]
+        [HttpDelete("delete")]
         public async Task<IActionResult> DeleteHoliday([FromBody] HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))

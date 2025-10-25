@@ -1,4 +1,5 @@
 ﻿using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
 using System;
@@ -23,9 +24,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllAlertsAsync();
         }
 
-        public async Task<Alert?> GetAlertByIdAsync(string id)
+        public async Task<Alert?> GetAlertByIdAsync(AlertRequest request)
         {
-            return await _repository.GetAlertByIdAsync(id);
+            return await _repository.GetAlertByIdAsync(request);
         }
 
         public async Task<bool> AddAlertAsync(Alert alert)
@@ -34,9 +35,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.AddAlertAsync(alert);
         }
 
-        public async Task<bool> DeleteAlertAsync(string id)
+        public async Task<bool> DeleteAlertAsync(AlertRequest request)
         {
-            return await _repository.DeleteAlertAsync(id);
+            return await _repository.DeleteAlertAsync(request);
         }
     }
 }

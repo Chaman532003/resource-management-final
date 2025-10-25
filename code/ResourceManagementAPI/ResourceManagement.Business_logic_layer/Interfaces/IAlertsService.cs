@@ -11,8 +11,8 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     public interface IAlertsService
     {
         Task<IEnumerable<Alert>> GetAllAlertsAsync();
-        Task<Alert?> GetAlertByIdAsync(string id);
+        Task<Alert?> GetAlertByIdAsync(AlertRequest request);
         Task<bool> AddAlertAsync(Alert alert);
-        Task<bool> DeleteAlertAsync(string id);
+        Task<bool> DeleteAlertAsync(AlertRequest request);
     }
 }

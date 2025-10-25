@@ -1,4 +1,5 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
+using ResourceManagement.Data_Access_Layer.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,8 +11,8 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     public interface IAlertsRepository
     {
         Task<IEnumerable<Alert>> GetAllAlertsAsync();
-        Task<Alert?> GetAlertByIdAsync(string id);
+        Task<Alert?> GetAlertByIdAsync(AlertRequest request);
         Task<bool> AddAlertAsync(Alert alert);
-        Task<bool> DeleteAlertAsync(string id);
+        Task<bool> DeleteAlertAsync(AlertRequest request);
     }
 }
