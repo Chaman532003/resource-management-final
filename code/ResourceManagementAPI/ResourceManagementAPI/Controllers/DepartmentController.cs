@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Business_logic_layer.Services;
 using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagementAPI.Controllers
@@ -11,7 +12,7 @@ namespace ResourceManagementAPI.Controllers
     {
         private readonly IDepartmentService _departmentService;
 
-        public DepartmentController(departmentService)
+        public DepartmentController(IDepartmentService departmentService)
         {
             _departmentService = departmentService;
         }

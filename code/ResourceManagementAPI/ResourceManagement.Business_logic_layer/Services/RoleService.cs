@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    internal class RoleService
+    public class RoleService
     {
     }
 }

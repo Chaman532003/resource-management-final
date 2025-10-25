@@ -15,4 +15,8 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
         public string? CreatedBy { get; set; }
         public DateTime? CreatedAt { get; set; }
     }
+    public class HolidayRequest
+    {
+        public string HolidayId { get; set; } = null!;
+    }
 }
