@@ -55,12 +55,12 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
+        public async Task<bool> UpdateMyProfileAsync(EmployeeProfileDto dto)
         {
-            if (string.IsNullOrWhiteSpace(empId) || dto == null) return false;
             
-            var employee = await _context.Employees.FindAsync(empId);
+            var employee = await _context.Employees.FirstOrDefaultAsync(em=>em.EmpId==dto.EmpId);
             if (employee == null) return false;
+            _context.Employees.Update(employee);
 
             _mapper.Map(dto, employee);
             return await _context.SaveChangesAsync() > 0;

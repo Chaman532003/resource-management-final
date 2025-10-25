@@ -8,7 +8,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         Task<InternPerformance?> GetByIdAsync(string perfId);
         Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId);
         Task<InternPerformance> AddAsync(InternPerformance performance);
-        Task<InternPerformance> UpdateAsync(string perfId,InternPerformance performance);
+        Task<InternPerformance> UpdateAsync(InternPerformance performance);
         Task<InternPerformance> DeleteAsync(string perfId);
 
     }

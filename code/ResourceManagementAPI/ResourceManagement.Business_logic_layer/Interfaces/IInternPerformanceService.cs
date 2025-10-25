@@ -8,7 +8,7 @@ namespace ResourceManagement.Business_Logic_Layer.Services.Interfaces
         Task<InternPerformance?> GetByIdAsync(string id);
         Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId);
         Task<InternPerformance> AddAsync(InternPerformance entity);
-        Task<InternPerformance?> UpdateAsync(string id, InternPerformance entity);
+        Task<InternPerformance?> UpdateAsync(InternPerformance entity);
         Task<InternPerformance> DeleteAsync(string id);
     }
 }

@@ -36,9 +36,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _roleRepository.GetRoleById(id);
         }
 
-        public async Task<Role> UpdateRole(string id, Role role)
+        public async Task<Role> UpdateRole(Role role)
         {
-            return await _roleRepository.UpdateRole(id, role);
+            return await _roleRepository.UpdateRole( role);
         }
     }
 }
