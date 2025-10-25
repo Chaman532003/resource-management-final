@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    internal interface IRoleService
+    public interface IRoleService
     {
         Task<IEnumerable<Role>> GetAllRoles();
         Task<Role> GetRoleById(string id);

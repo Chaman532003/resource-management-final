@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Models;
+using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -10,49 +11,53 @@ namespace ResourceManagementAPI.Controllers
     public class DepartmentController : ControllerBase
     {
         private readonly IDepartmentService _departmentService;
+        private readonly IMapper _mapper;
 
-        public DepartmentController(departmentService)
+        public DepartmentController(IDepartmentService departmentService, IMapper mapper)
         {
             _departmentService = departmentService;
+            _mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllDepartments()
         {
             var departments = await _departmentService.GetAllDepartments();
-            return Ok(departments);
+            var dtoList = _mapper.Map<IEnumerable<DepartmentDTO>>(departments);
+            return Ok(dtoList);
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> GetDepartmentById(string id)
         {
-            var departments = await _departmentService.GetDepartmentById(id);
-            return Ok(departments);
+            var department = await _departmentService.GetDepartmentById(id);
+            var dto = _mapper.Map<DepartmentDTO>(department);
+            return Ok(dto);
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> AddDepartment(Department department)
+        public async Task<IActionResult> AddDepartment(DepartmentDTO departmentDto)
         {
-            var departments = await _departmentService.AddDepartment(department);
-            return Ok(departments);
+            var department = _mapper.Map<Department>(departmentDto);
+            var added = await _departmentService.AddDepartment(department);
+            var dto = _mapper.Map<DepartmentDTO>(added);
+            return Ok(dto);
         }
 
         [HttpPut("{id}")]
-
-        public async Task<IActionResult> UpdateDepartment(string id, Department department)
+        public async Task<IActionResult> UpdateDepartment(string id, DepartmentDTO departmentDto)
         {
-            var departments = await _departmentService.UpdateDepartment(id, department);
-            return Ok(departments);
+            var department = _mapper.Map<Department>(departmentDto);
+            var updated = await _departmentService.UpdateDepartment(id, department);
+            var dto = _mapper.Map<DepartmentDTO>(updated);
+            return Ok(dto);
         }
 
         [HttpDelete("{id}")]
-
         public async Task<IActionResult> DeleteDepartment(string id)
         {
-            var departments = await _departmentService.DeleteDepartment(id);
-            return Ok(departments);
+            var deleted = await _departmentService.DeleteDepartment(id);
+            return Ok(deleted);
         }
-}
+    }
 }
