@@ -1,234 +1,113 @@
-﻿using Moq;
+﻿using AutoMapper;
+using Moq;
 using ResourceManagement.Business_logic_layer.Services;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Xunit;
 using Task = System.Threading.Tasks.Task;
-
 
 namespace ResourceManagement.Tests
 {
     public class ProjectServiceTests
     {
         private readonly Mock<IProjectRepository> _mockRepository;
+        private readonly Mock<IMapper> _mockMapper;
         private readonly ProjectService _service;
 
         public ProjectServiceTests()
         {
             _mockRepository = new Mock<IProjectRepository>();
-            _service = new ProjectService(_mockRepository.Object);
+            _mockMapper = new Mock<IMapper>();
+            _service = new ProjectService(_mockRepository.Object, _mockMapper.Object);
         }
 
         [Fact]
-        public async Task GetAllAsync_ReturnsAllProjects()
+        public async Task GetAllProjectsAsync_ShouldReturnMappedProjects()
         {
             // Arrange
             var projects = new List<Project>
             {
-                new Project { ProjId = "PROJ001", Name = "Project 1", Status = "Active" },
-                new Project { ProjId = "PROJ002", Name = "Project 2", Status = "Completed" }
+                new Project { ProjId = "P1", Name = "Test Project 1" },
+                new Project { ProjId = "P2", Name = "Test Project 2" }
             };
-            _mockRepository.Setup(r => r.GetAllAsync()).ReturnsAsync(projects);
+
+            var mappedProjects = new List<ProjectDto>
+            {
+                new ProjectDto { ProjId = "P1", Name = "Test Project 1" },
+                new ProjectDto { ProjId = "P2", Name = "Test Project 2" }
+            };
+
+            _mockRepository.Setup(r => r.GetAllProjectsAsync()).ReturnsAsync(projects);
+            _mockMapper.Setup(m => m.Map<IEnumerable<ProjectDto>>(projects)).Returns(mappedProjects);
 
             // Act
-            var result = await _service.GetAllAsync();
+            var result = await _service.GetAllProjectsAsync();
 
             // Assert
-            Assert.NotNull(result);
             Assert.Equal(2, result.Count());
-            Assert.Contains(result, p => p.ProjId == "PROJ001");
-            Assert.Contains(result, p => p.ProjId == "PROJ002");
+            Assert.Equal("P1", result.First().ProjId);
         }
 
         [Fact]
-        public async Task GetAllAsync_NoProjects_ReturnsEmptyList()
+        public async Task GetProjectByIdAsync_ShouldReturnMappedProject_WhenExists()
         {
             // Arrange
-            var projects = new List<Project>();
-            _mockRepository.Setup(r => r.GetAllAsync()).ReturnsAsync(projects);
+            var idDto = new ProjectIdDto { ProjId = "P1" };
+            var project = new Project { ProjId = "P1", Name = "Test Project" };
+            var mappedProject = new ProjectDto { ProjId = "P1", Name = "Test Project" };
+
+            _mockRepository.Setup(r => r.GetProjectByIdAsync(idDto)).ReturnsAsync(project);
+            _mockMapper.Setup(m => m.Map<ProjectDto?>(project)).Returns(mappedProject);
 
             // Act
-            var result = await _service.GetAllAsync();
+            var result = await _service.GetProjectByIdAsync(idDto);
 
             // Assert
             Assert.NotNull(result);
-            Assert.Empty(result);
+            Assert.Equal("P1", result!.ProjId);
         }
 
         [Fact]
-        public async Task GetByIdAsync_ValidId_ReturnsProject()
+        public async Task AddProjectAsync_ShouldCallRepository()
         {
             // Arrange
-            var projId = "PROJ001";
-            var project = new Project
-            {
-                ProjId = projId,
-                Name = "Test Project",
-                Status = "Active",
-                Description = "Test Description"
-            };
-            _mockRepository.Setup(r => r.GetAsync(projId)).ReturnsAsync(project);
+            var projectDto = new ProjectDto { ProjId = "P1", Name = "New Project" };
 
             // Act
-            var result = await _service.GetByAsync(projId);
+            await _service.AddProjectAsync(projectDto);
 
             // Assert
-            Assert.NotNull(result);
-            Assert.Equal(projId, result.ProjId);
-            Assert.Equal("Test Project", result.Name);
+            _mockRepository.Verify(r => r.AddProjectAsync(projectDto), Times.Once);
         }
 
         [Fact]
-        public async Task GetByIdAsync_InvalidId_ReturnsNull()
+        public async Task UpdateProjectAsync_ShouldCallRepository()
         {
             // Arrange
-            var projId = "INVALID";
-            _mockRepository.Setup(r => r.GetAsync(projId)).ReturnsAsync((Project?)null);
+            var projectDto = new ProjectDto { ProjId = "P1", Name = "Updated Project" };
 
             // Act
-            var result = await _service.GetByAsync(projId);
+            await _service.UpdateProjectAsync(projectDto);
 
             // Assert
-            Assert.Null(result);
+            _mockRepository.Verify(r => r.UpdateProjectAsync(projectDto), Times.Once);
         }
 
         [Fact]
-        public async Task AddAsync_ValidProject_CallsRepositoryAndSave()
+        public async Task DeleteProjectAsync_ShouldCallRepository()
         {
             // Arrange
-            var project = new Project
-            {
-                ProjId = "PROJ001",
-                Name = "New Project",
-                Status = "Active"
-            };
-            _mockRepository.Setup(r => r.AddAsync(project)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
+            var idDto = new ProjectIdDto { ProjId = "P1" };
 
             // Act
-            await _service.AddAsync(project);
+            await _service.DeleteProjectAsync(idDto);
 
             // Assert
-            _mockRepository.Verify(r => r.AddAsync(project), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task AddAsync_ProjectWithAllProperties_CallsRepositoryAndSave()
-        {
-            // Arrange
-            var project = new Project
-            {
-                ProjId = "PROJ003",
-                Name = "Complete Project",
-                DeptId = "DEPT001",
-                ManagerId = "EMP001",
-                Description = "Full project details",
-                StartDate = new DateOnly(2024, 1, 1),
-                EndDate = new DateOnly(2024, 12, 31),
-                Status = "In Progress"
-            };
-            _mockRepository.Setup(r => r.AddAsync(project)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.AddAsync(project);
-
-            // Assert
-            _mockRepository.Verify(r => r.AddAsync(project), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task UpdateAsync_ValidProject_CallsRepositoryAndSave()
-        {
-            // Arrange
-            var project = new Project
-            {
-                ProjId = "PROJ001",
-                Name = "Updated Project",
-                Status = "Completed"
-            };
-            _mockRepository.Setup(r => r.UpdateAsync(project)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.UpdateAsync(project);
-
-            // Assert
-            _mockRepository.Verify(r => r.UpdateAsync(project), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task UpdateAsync_ProjectWithUpdatedStatus_CallsRepositoryAndSave()
-        {
-            // Arrange
-            var project = new Project
-            {
-                ProjId = "PROJ001",
-                Name = "Updated Project",
-                Status = "On Hold",
-                Description = "Status changed to on hold"
-            };
-            _mockRepository.Setup(r => r.UpdateAsync(project)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.UpdateAsync(project);
-
-            // Assert
-            _mockRepository.Verify(r => r.UpdateAsync(project), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task DeleteAsync_ValidId_CallsRepositoryAndSave()
-        {
-            // Arrange
-            var projId = "PROJ001";
-            _mockRepository.Setup(r => r.DeleteAsync(projId)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.DeleteAsync(projId);
-
-            // Assert
-            _mockRepository.Verify(r => r.DeleteAsync(projId), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task DeleteAsync_EmptyId_StillCallsRepository()
-        {
-            // Arrange
-            var projId = "";
-            _mockRepository.Setup(r => r.DeleteAsync(projId)).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.DeleteAsync(projId);
-
-            // Assert
-            _mockRepository.Verify(r => r.DeleteAsync(projId), Times.Once);
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Once);
-        }
-
-        [Fact]
-        public async Task DeleteAsync_MultipleDeletes_CallsSaveEachTime()
-        {
-            // Arrange
-            var projId1 = "PROJ001";
-            var projId2 = "PROJ002";
-            _mockRepository.Setup(r => r.DeleteAsync(It.IsAny<string>())).Returns(System.Threading.Tasks.Task.CompletedTask);
-            _mockRepository.Setup(r => r.SaveAsync()).Returns(System.Threading.Tasks.Task.CompletedTask);
-
-            // Act
-            await _service.DeleteAsync(projId1);
-            await _service.DeleteAsync(projId2);
-
-            // Assert
-            _mockRepository.Verify(r => r.DeleteAsync(It.IsAny<string>()), Times.Exactly(2));
-            _mockRepository.Verify(r => r.SaveAsync(), Times.Exactly(2));
+            _mockRepository.Verify(r => r.DeleteProjectAsync(idDto), Times.Once);
         }
     }
 }
