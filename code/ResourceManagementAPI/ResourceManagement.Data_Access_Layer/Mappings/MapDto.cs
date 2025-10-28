@@ -9,9 +9,9 @@ namespace ResourceManagement.Data_Access_Layer.Mappings
     {
         public MapDto()
         {
-            CreateMap<Holiday, HolidayDto>();
-            CreateMap<Alert, AlertsDto>();
-            CreateMap<ProjectAssignment, ProjectAssignmentDto>();
+            CreateMap<Holiday, HolidayDto>().ReverseMap();
+            CreateMap<Alert, AlertsDto>().ReverseMap();
+            CreateMap<ProjectAssignment, ProjectAssignmentDto>().ReverseMap();
             CreateMap<Timesheet, TimeSheetDto>().ReverseMap();
             CreateMap<EmployeePerformance, EmployeePerformanceDto>().ReverseMap();
         }
