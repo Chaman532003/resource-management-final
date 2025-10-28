@@ -13,6 +13,7 @@ namespace ResourceManagement.Data_Access_Layer.Mappings
             CreateMap<Alert, AlertsDto>();
             CreateMap<ProjectAssignment, ProjectAssignmentDto>();
             CreateMap<Timesheet, TimeSheetDto>().ReverseMap();
+            CreateMap<EmployeePerformance, EmployeePerformanceDto>().ReverseMap();
         }
         
     }
