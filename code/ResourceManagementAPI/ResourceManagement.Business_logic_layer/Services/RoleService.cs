@@ -7,11 +7,8 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-<<<<<<< HEAD
-    public class RoleService
-=======
+    
     public class RoleService : IRoleService
->>>>>>> 9d0d84f521c8c857604951b0dfc9a9b596534474
     {
         private readonly IRoleRepository _roleRepository;
 

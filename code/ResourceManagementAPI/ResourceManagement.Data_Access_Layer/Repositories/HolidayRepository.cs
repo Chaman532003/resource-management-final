@@ -22,29 +22,16 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-<<<<<<< HEAD
         public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
-=======
-        public async Task<Holiday?> GetHolidayAsync(string id )
->>>>>>> 9d0d84f521c8c857604951b0dfc9a9b596534474
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
                 return null;
 
             return await _context.Holidays
                 .AsNoTracking()
-<<<<<<< HEAD
                 .FirstOrDefaultAsync(h => h.HolidayId == request.HolidayId);
         }
 
-        
-=======
-                .FirstOrDefaultAsync(h => h.HolidayId == id);
-
-        }
-
-
->>>>>>> 9d0d84f521c8c857604951b0dfc9a9b596534474
 
         public async Task<bool> AddHolidayAsync(Holiday holiday)
         {
