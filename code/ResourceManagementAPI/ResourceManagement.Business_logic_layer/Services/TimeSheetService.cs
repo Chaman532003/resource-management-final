@@ -2,15 +2,10 @@
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    public class TimeSheetService
+    public class TimeSheetService : ITimeSheetService
     {
         private readonly ITimeSheetRepository _repository;
 
@@ -24,14 +19,14 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllTimeSheetAsync();
         }
 
-        public async Task<Timesheet?> GetTimesheetByTimesheetIdAsync(Timesheet timesheet)
+        public async Task<Timesheet?> GetTimesheetByTimesheetIdAsync(TimesheetRequest request)
         {
-            return await _repository.GetTimesheetByTimesheetIdAsync(timesheet);
+            return await _repository.GetTimesheetByTimesheetIdAsync(request);
         }
 
-        public async Task<bool> AddAsync(Timesheet timesheet)
+        public async Task<bool> AddTimeSheetAsync(Timesheet timesheet)
         {
-            return await _repository.AddAsync(timesheet);
+            return await _repository.AddTimeSheetAsync(timesheet);
         }
 
         public async Task<bool> UpdateTimeSheetByTimesheetIdAsync(Timesheet timesheet)
@@ -39,10 +34,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.UpdateTimeSheetByTimesheetIdAsync(timesheet);
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(Timesheet timesheet)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(TimesheetRequest request)
         {
-            return await _repository.DeleteTimeSheetByTimesheetIdAsync(timesheet);
+            return await _repository.DeleteTimeSheetByTimesheetIdAsync(request);
         }
-
     }
 }
