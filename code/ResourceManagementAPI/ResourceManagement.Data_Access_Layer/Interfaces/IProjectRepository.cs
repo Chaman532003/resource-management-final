@@ -13,5 +13,6 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         Task AddProjectAsync(ProjectDto projectDto);
         Task UpdateProjectAsync(ProjectDto projectDto);
         Task DeleteProjectAsync(ProjectIdDto idDto);
+
     }
 }
