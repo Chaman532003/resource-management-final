@@ -19,9 +19,15 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllHolidaysAsync();
         }
 
+<<<<<<< HEAD
         public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
         {
             return await _repository.GetHolidayByHolidayIdAsync(request);
+=======
+        public async Task<Holiday?> GetHolidayAsync(string id)
+        {
+            return await _repository.GetHolidayAsync(id);
+>>>>>>> 9d0d84f521c8c857604951b0dfc9a9b596534474
         }
 
         public async Task<bool> AddHolidayAsync(Holiday holiday)

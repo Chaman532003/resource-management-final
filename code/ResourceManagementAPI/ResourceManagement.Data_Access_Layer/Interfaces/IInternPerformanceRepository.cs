@@ -4,12 +4,14 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
 {
     public interface IInternPerformanceRepository
     {
-        Task<IEnumerable<InternPerformance>> GetAllAsync(string sortColumn, string sortOrder);
-        Task<InternPerformance?> GetByIdAsync(string perfId);
-        Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId);
-        Task<InternPerformance> AddAsync(InternPerformance performance);
-        Task<InternPerformance> UpdateAsync(string perfId,InternPerformance performance);
-        Task<InternPerformance> DeleteAsync(string perfId);
+
+        Task<IEnumerable<InternPerformance>> GetPerformancesAllAsync(string sortColumn, string sortOrder);
+        Task<InternPerformance?> GetPerformanceByIdAsync(string perfId);
+        Task<IEnumerable<InternPerformance>> GetPerformancesByInternIdAsync(string internId);
+        Task<InternPerformance> CreatePerformanceAsync(InternPerformance performance);
+        Task<InternPerformance> UpdatePerformanceAsync(InternPerformance performance);
+        Task<InternPerformance> DeletePerformanceAsync(string perfId);
+
 
     }
 }

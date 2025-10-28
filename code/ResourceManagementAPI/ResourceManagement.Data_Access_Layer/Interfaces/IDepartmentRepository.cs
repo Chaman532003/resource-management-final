@@ -7,7 +7,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         Task<IEnumerable<Department>> GetAllDepartments();
         Task<Department> GetDepartmentById(string id);
         Task<Department> AddDepartment(Department department);
-        Task<Department> UpdateDepartment(string id, Department department);
+        Task<Department> UpdateDepartment(Department department);
         Task<bool> DeleteDepartment(string id);
     }
 }
