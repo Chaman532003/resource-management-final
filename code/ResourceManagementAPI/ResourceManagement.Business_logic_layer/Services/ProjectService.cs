@@ -18,9 +18,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllAsync();
         }
 
-        public async Task<Project?> GetByIdAsync(string id)
+        public async Task<Project?> GetByAsync(string id)
         {
-            return await _repository.GetByIdAsync(id);
+            return await _repository.GetAsync(id);
         }
 
         public async System.Threading.Tasks.Task AddAsync(Project project)

@@ -94,10 +94,10 @@ namespace ResourceManagement.Tests
             // Arrange
             var deptId = "D001";
             var updatedDept = new Department { DeptId = deptId, DeptName = "Updated HR" };
-            _mockRepository.Setup(r => r.UpdateDepartment(deptId, updatedDept)).ReturnsAsync(updatedDept);
+            _mockRepository.Setup(r => r.UpdateDepartment( updatedDept)).ReturnsAsync(updatedDept);
 
             // Act
-            var result = await _service.UpdateDepartment(deptId, updatedDept);
+            var result = await _service.UpdateDepartment(updatedDept);
 
             // Assert
             Assert.NotNull(result);

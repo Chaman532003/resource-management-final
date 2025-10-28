@@ -4,11 +4,14 @@ namespace ResourceManagement.Business_Logic_Layer.Services.Interfaces
 {
     public interface IInternPerformanceService
     {
-        Task<IEnumerable<InternPerformance>> GetAllAsync(string sortColumn, string sortOrder);
-        Task<InternPerformance?> GetByIdAsync(string id);
-        Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId);
-        Task<InternPerformance> AddAsync(InternPerformance entity);
-        Task<InternPerformance?> UpdateAsync(InternPerformance entity);
-        Task<InternPerformance> DeleteAsync(string id);
+
+        Task<IEnumerable<InternPerformance>> GetAllPerformancesAsync(string sortColumn, string sortOrder);
+        Task<InternPerformance?> GetPerformanceByIdAsync(string id);
+        Task<IEnumerable<InternPerformance>> GetPerformancesByInternIdAsync(string internId);
+        Task<InternPerformance> CreatePerformanceAsync(InternPerformance entity);
+        Task<InternPerformance?> UpdatePerformanceAsync(InternPerformance entity);
+        Task<InternPerformance> DeletePerformanceAsync(string id);
+
+    
     }
 }

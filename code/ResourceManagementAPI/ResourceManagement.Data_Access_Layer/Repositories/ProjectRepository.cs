@@ -21,12 +21,12 @@ namespace ResourceManagementAPI.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Project?> GetAsync(Project project)
+        public async Task<Project?> GetAsync(string id)
         {
             return await _context.Projects
                 .Include(p => p.Dept)
                 .Include(p => p.Manager)
-                .FirstOrDefaultAsync(p => p.ProjId == project.ProjId);
+                .FirstOrDefaultAsync(p => p.ProjId == id);
         }
 
         public async System.Threading.Tasks.Task AddAsync(Project project)

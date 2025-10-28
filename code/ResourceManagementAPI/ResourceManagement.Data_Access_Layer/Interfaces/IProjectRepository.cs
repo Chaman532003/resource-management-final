@@ -12,7 +12,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         {
 
         Task<IEnumerable<Project>> GetAllAsync();
-        Task<Project?> GetAsync(Project project);
+        Task<Project?> GetAsync(string id);
         System.Threading.Tasks.Task AddAsync(Project project);
         System.Threading.Tasks.Task UpdateAsync(Project project);
         System.Threading.Tasks.Task DeleteAsync(string id);
