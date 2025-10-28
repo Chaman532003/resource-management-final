@@ -27,7 +27,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Alert?> GetAlertByIdAsync(AlertRequest request)
+        public async Task<Alert?> GetAlertByAlertIdAsync(AlertRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AlertId))
                 return null;
@@ -43,7 +43,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteAlertAsync(AlertRequest request)
+        public async Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AlertId))
                 return false;

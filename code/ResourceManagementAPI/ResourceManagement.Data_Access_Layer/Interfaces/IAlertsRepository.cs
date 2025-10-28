@@ -11,8 +11,8 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     public interface IAlertsRepository
     {
         Task<IEnumerable<Alert>> GetAllAlertsAsync();
-        Task<Alert?> GetAlertByIdAsync(AlertRequest request);
+        Task<Alert?> GetAlertByAlertIdAsync(AlertRequest request);
         Task<bool> AddAlertAsync(Alert alert);
-        Task<bool> DeleteAlertAsync(AlertRequest request);
+        Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request);
     }
 }

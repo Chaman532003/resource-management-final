@@ -29,12 +29,12 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPost("get-by-id")]
-        public async Task<IActionResult> GetAlertById([FromBody] AlertRequest request)
+        public async Task<IActionResult> GetAlertByAlertId([FromBody] AlertRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AlertId))
                 return BadRequest("AlertId is required.");
 
-            var alert = await _service.GetAlertByIdAsync(request);
+            var alert = await _service.GetAlertByAlertIdAsync(request);
             if (alert == null)
                 return NotFound("Alert not found.");
 
@@ -54,12 +54,12 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteAlert([FromBody] AlertRequest request)
+        public async Task<IActionResult> DeleteAlertByAlertId([FromBody] AlertRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AlertId))
                 return BadRequest("AlertId is required.");
 
-            var result = await _service.DeleteAlertAsync(request);
+            var result = await _service.DeleteAlertByAlertIdAsync(request);
             return result ? Ok("Alert deleted successfully.") : NotFound("Alert not found.");
         }
     }

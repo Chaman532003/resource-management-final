@@ -24,9 +24,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllAlertsAsync();
         }
 
-        public async Task<Alert?> GetAlertByIdAsync(AlertRequest request)
+        public async Task<Alert?> GetAlertByAlertIdAsync(AlertRequest request)
         {
-            return await _repository.GetAlertByIdAsync(request);
+            return await _repository.GetAlertByAlertIdAsync(request);
         }
 
         public async Task<bool> AddAlertAsync(Alert alert)
@@ -35,9 +35,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.AddAlertAsync(alert);
         }
 
-        public async Task<bool> DeleteAlertAsync(AlertRequest request)
+        public async Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request)
         {
-            return await _repository.DeleteAlertAsync(request);
+            return await _repository.DeleteAlertByAlertIdAsync(request);
         }
     }
 }

@@ -28,12 +28,12 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPost("get-by-id")]
-        public async Task<IActionResult> GetHolidayById([FromBody] HolidayRequest request)
+        public async Task<IActionResult> GetHolidayByHolidayId([FromBody] HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
                 return BadRequest("HolidayId is required.");
 
-            var holiday = await _service.GetHolidayByIdAsync(request);
+            var holiday = await _service.GetHolidayByHolidayIdAsync(request);
             if (holiday == null)
                 return NotFound("Holiday not found.");
 
@@ -54,21 +54,20 @@ namespace ResourceManagementAPI.Controllers
 
         
         [HttpPost("update")]
-        public async Task<IActionResult> UpdateHoliday([FromBody] HolidayDto dto)
+        public async Task<IActionResult> UpdateHolidayByHolidayId([FromBody] HolidayDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.HolidayId))
                 return BadRequest("HolidayId is required.");
 
-            // Wrap DTO ID in a HolidayRequest to pass to service
             var request = new HolidayRequest { HolidayId = dto.HolidayId };
 
-            var existing = await _service.GetHolidayByIdAsync(request);
+            var existing = await _service.GetHolidayByHolidayIdAsync(request);
             if (existing == null)
                 return NotFound("Holiday not found.");
 
             _mapper.Map(dto, existing);
 
-            var result = await _service.UpdateHolidayAsync(existing);
+            var result = await _service.UpdateHolidayByHolidayIdAsync(existing);
 
             return result
                 ? Ok("Holiday updated successfully.")
@@ -77,12 +76,12 @@ namespace ResourceManagementAPI.Controllers
 
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteHoliday([FromBody] HolidayRequest request)
+        public async Task<IActionResult> DeleteHolidayByHolidayId([FromBody] HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
                 return BadRequest("HolidayId is required.");
 
-            var result = await _service.DeleteHolidayAsync(request);
+            var result = await _service.DeleteHolidayByHolidayIdAsync(request);
 
             return result
                 ? Ok("Holiday deleted successfully.")

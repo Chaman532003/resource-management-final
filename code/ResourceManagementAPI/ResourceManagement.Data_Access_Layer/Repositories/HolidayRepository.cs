@@ -22,7 +22,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Holiday?> GetHolidayByIdAsync(HolidayRequest request)
+        public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
                 return null;
@@ -40,14 +40,14 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> UpdateHolidayAsync(Holiday holiday)
+        public async Task<bool> UpdateHolidayByHolidayIdAsync(Holiday holiday)
         {
             _context.Holidays.Update(holiday);
             return await _context.SaveChangesAsync() > 0;
         }
 
         
-        public async Task<bool> DeleteHolidayAsync(HolidayRequest request)
+        public async Task<bool> DeleteHolidayByHolidayIdAsync(HolidayRequest request)
         {
             
 
