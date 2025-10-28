@@ -37,7 +37,7 @@ namespace ResourceManagement.Business_logic_layer.Services
 
         public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
         {
-            return await _repository.UpdateMyProfileAsync(empId, dto);
+            return await _repository.UpdateMyProfileAsync(dto);
         }
 
         public async Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData)
