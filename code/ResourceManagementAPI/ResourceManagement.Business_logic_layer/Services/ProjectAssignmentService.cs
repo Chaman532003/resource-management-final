@@ -31,7 +31,7 @@ namespace ResourceManagement.Business_logic_layer.Services
 
         public async Task<bool> AddProjectAssignmentAsync(ProjectAssignment assignment)
         {
-            return await _repository.AddAssignmentAsync(assignment);
+            return await _repository.AddProjectAssignmentAsync(assignment);
         }
 
         public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment)
