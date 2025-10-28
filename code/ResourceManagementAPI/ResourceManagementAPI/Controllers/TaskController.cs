@@ -32,13 +32,13 @@ namespace ResourceManagementAPI.Controllers
 
             return Ok(task);
         }
-
-        [HttpGet("Employee/{employeeId}")]
-        public async Task<IActionResult> GetTasksByEmployee(string employeeId)
+        [HttpPost("Employee")]
+        public async Task<IActionResult> GetTasksByEmployee([FromBody] EmployeeTaskRequestDto requestDto)
         {
-            var tasks = await _taskService.GetTasksByEmployeeAsync(employeeId);
+            var tasks = await _taskService.GetTasksByEmployeeAsync(requestDto);
             return Ok(tasks);
         }
+
 
         [HttpPost]
         public async Task<IActionResult> AddTask([FromBody] TaskDto dto)

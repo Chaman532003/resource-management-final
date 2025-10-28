@@ -23,4 +23,14 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
     {
         public string TaskId { get; set; } = null!;
     }
+
+    public class EmployeeTaskRequestDto
+    {
+        public string EmployeeId { get; set; } = null!;
+
+        //// Optional fields for flexibility (you can add as needed)
+        //public string? DepartmentId { get; set; }
+        //public string? ProjectId { get; set; }
+        //public string? Status { get; set; }
+    }
 }

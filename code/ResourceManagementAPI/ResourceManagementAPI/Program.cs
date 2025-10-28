@@ -1,6 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
 using ResourceManagement.Data_Access_Layer.Mappings;
-using ResourceManagementAPI.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 

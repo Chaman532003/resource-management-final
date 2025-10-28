@@ -8,7 +8,7 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     {
         Task<IEnumerable<TaskDto>> GetAllTasksAsync();
         Task<TaskDto?> GetTaskByIdAsync(TaskIdDto idDto);
-        Task<IEnumerable<TaskDto>> GetTasksByEmployeeAsync(string employeeId);
+        Task<IEnumerable<TaskDto>> GetTasksByEmployeeAsync(EmployeeTaskRequestDto requestDto);
         Task AddTaskAsync(TaskDto taskDto);
         Task UpdateTaskAsync(TaskDto taskDto);
         Task DeleteTaskAsync(TaskIdDto idDto);

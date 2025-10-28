@@ -32,11 +32,12 @@ namespace ResourceManagement.Business_logic_layer.Services
             return _mapper.Map<TaskDto?>(task);
         }
 
-        public async Task<IEnumerable<TaskDto>> GetTasksByEmployeeAsync(string employeeId)
+        public async Task<IEnumerable<TaskDto>> GetTasksByEmployeeAsync(EmployeeTaskRequestDto requestDto)
         {
-            var tasks = await _repository.GetTasksByEmployeeAsync(employeeId);
+            var tasks = await _repository.GetTasksByEmployeeAsync(requestDto);
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
+
 
         public async Task AddTaskAsync(TaskDto taskDto)
         {
