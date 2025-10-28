@@ -24,9 +24,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllAssignmentsAsync();
         }
 
-        public async Task<ProjectAssignment?> GetAssignmentByIdAsync(ProjectAssignmentRequest request)
+        public async Task<ProjectAssignment?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
-            return await _repository.GetAssignmentByIdAsync(request);
+            return await _repository.GetAssignmentByAssignmentIdAsync(request);
         }
 
         public async Task<bool> AddAssignmentAsync(ProjectAssignment assignment)
@@ -34,14 +34,14 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.AddAssignmentAsync(assignment);
         }
 
-        public async Task<bool> UpdateAssignmentAsync(ProjectAssignment assignment)
+        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment)
         {
-            return await _repository.UpdateAssignmentAsync(assignment);
+            return await _repository.UpdateAssignmentByAssignmentIdAsync(assignment);
         }
 
-        public async Task<bool> DeleteAssignmentAsync(ProjectAssignmentRequest request)
+        public async Task<bool> DeleteAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
-            return await _repository.DeleteAssignmentAsync(request);
+            return await _repository.DeleteAssignmentByAssignmentIdAsync(request);
         }
     }
 }

@@ -21,7 +21,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("get-all")]
-        public async Task<IActionResult> GetAllAssignments()
+        public async Task<IActionResult> GetAllAssignmentsAsync()
         {
             var assignments = await _service.GetAllAssignmentsAsync();
             var dtoList = _mapper.Map<IEnumerable<ProjectAssignmentDto>>(assignments);
@@ -29,12 +29,12 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("get-by-id")]
-        public async Task<IActionResult> GetAssignmentById([FromBody] ProjectAssignmentRequest request)
+        public async Task<IActionResult> GetAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AssignmentId))
                 return BadRequest("AssignmentId is required.");
 
-            var assignment = await _service.GetAssignmentByIdAsync(request);
+            var assignment = await _service.GetAssignmentByAssignmentIdAsync(request);
             if (assignment == null)
                 return NotFound("Assignment not found.");
 
@@ -43,7 +43,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPost("add")]
-        public async Task<IActionResult> AddAssignment([FromBody] ProjectAssignmentDto dto)
+        public async Task<IActionResult> AddAssignmentAsync([FromBody] ProjectAssignmentDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
@@ -55,28 +55,28 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPut("update")]
-        public async Task<IActionResult> UpdateAssignment([FromBody] ProjectAssignmentDto dto)
+        public async Task<IActionResult> UpdateAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.AssignmentId))
                 return BadRequest("AssignmentId is required.");
 
-            var existing = await _service.GetAssignmentByIdAsync(new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId });
+            var existing = await _service.GetAssignmentByAssignmentIdAsync(new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId });
             if (existing == null)
                 return NotFound("Assignment not found.");
 
             _mapper.Map(dto, existing);
 
-            var result = await _service.UpdateAssignmentAsync(existing);
+            var result = await _service.UpdateAssignmentByAssignmentIdAsync(existing);
             return result ? Ok("Assignment updated successfully.") : BadRequest("Failed to update assignment.");
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteAssignment([FromBody] ProjectAssignmentRequest request)
+        public async Task<IActionResult> DeleteAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AssignmentId))
                 return BadRequest("AssignmentId is required.");
 
-            var result = await _service.DeleteAssignmentAsync(request);
+            var result = await _service.DeleteAssignmentByAssignmentIdAsync(request);
             return result ? Ok("Assignment deleted successfully.") : NotFound("Assignment not found.");
         }
     }

@@ -29,7 +29,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<ProjectAssignment?> GetAssignmentByIdAsync(ProjectAssignmentRequest request)
+        public async Task<ProjectAssignment?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
             return await _context.ProjectAssignments
                 .AsNoTracking()
@@ -44,13 +44,13 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> UpdateAssignmentAsync(ProjectAssignment assignment)
+        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment)
         {
             _context.ProjectAssignments.Update(assignment);
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteAssignmentAsync(ProjectAssignmentRequest request)
+        public async Task<bool> DeleteAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
             var assignment = await _context.ProjectAssignments.FindAsync(request.AssignmentId);
             if (assignment == null) return false;

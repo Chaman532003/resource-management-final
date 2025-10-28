@@ -11,9 +11,9 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     public interface IProjectAssignmentService
     {
         Task<IEnumerable<ProjectAssignment>> GetAllAssignmentsAsync();
-        Task<ProjectAssignment?> GetAssignmentByIdAsync(ProjectAssignmentRequest request);
+        Task<ProjectAssignment?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request);
         Task<bool> AddAssignmentAsync(ProjectAssignment assignment);
-        Task<bool> UpdateAssignmentAsync(ProjectAssignment assignment);
-        Task<bool> DeleteAssignmentAsync(ProjectAssignmentRequest request);
+        Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment);
+        Task<bool> DeleteAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request);
     }
 }
