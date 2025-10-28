@@ -28,9 +28,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetHolidayById(string id)
+        public async Task<IActionResult> GetHolidayById(GenericArgument arg)
         {
-            var holiday = await _service.GetHolidayByIdAsync(id);
+            var holiday = await _service.GetHolidayAsync(arg.argument);
             if (holiday == null) return NotFound();
 
             var dto = _mapper.Map<HolidayDto>(holiday);
@@ -49,9 +49,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateHoliday(string id, [FromBody] HolidayDto dto)
+        public async Task<IActionResult> UpdateHoliday([FromBody] HolidayDto dto)
         {
-            var existing = await _service.GetHolidayByIdAsync(id);
+            var existing = await _service.GetHolidayAsync(dto.HolidayId);
             if (existing == null) return NotFound();
 
             _mapper.Map(dto, existing);
@@ -61,9 +61,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteHoliday(string id)
+        public async Task<IActionResult> DeleteHoliday(GenericArgument arg)
         {
-            var result = await _service.DeleteHolidayAsync(id);
+            var result = await _service.DeleteHolidayAsync(arg.argument);
             return result ? Ok("Deleted successfully") : NotFound("Holiday not found");
         }
     }

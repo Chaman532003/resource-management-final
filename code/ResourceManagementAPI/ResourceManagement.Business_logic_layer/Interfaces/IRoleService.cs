@@ -7,12 +7,12 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    internal interface IRoleService
+    public interface IRoleService
     {
         Task<IEnumerable<Role>> GetAllRoles();
         Task<Role> GetRoleById(string id);
         Task<Role> AddRole(Role role);
-        Task<Role> UpdateRole(string id, Role role);
+        Task<Role> UpdateRole( Role role);
         Task<bool> DeleteRole(string id);
     }
 }

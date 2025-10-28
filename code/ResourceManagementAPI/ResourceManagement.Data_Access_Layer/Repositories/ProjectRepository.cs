@@ -21,7 +21,7 @@ namespace ResourceManagementAPI.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Project?> GetByIdAsync(string id)
+        public async Task<Project?> GetAsync(string id)
         {
             return await _context.Projects
                 .Include(p => p.Dept)

@@ -41,10 +41,10 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var holiday = new Holiday { HolidayId = "H1", HolidayName = "New Year", HolidayDate = new DateOnly(2025, 1, 1) };
-            _mockRepository.Setup(r => r.GetHolidayByIdAsync("H1")).ReturnsAsync(holiday);
+            _mockRepository.Setup(r => r.GetHolidayAsync("H1")).ReturnsAsync(holiday);
 
             // Act
-            var result = await _service.GetHolidayByIdAsync("H1");
+            var result = await _service.GetHolidayAsync("H1");
 
             // Assert
             Assert.NotNull(result);
@@ -56,10 +56,10 @@ namespace ResourceManagement.Tests
         public async Task GetHolidayByIdAsync_InvalidId_ReturnsNull()
         {
             // Arrange
-            _mockRepository.Setup(r => r.GetHolidayByIdAsync("INVALID")).ReturnsAsync((Holiday?)null);
+            _mockRepository.Setup(r => r.GetHolidayAsync("INVALID")).ReturnsAsync((Holiday?)null);
 
             // Act
-            var result = await _service.GetHolidayByIdAsync("INVALID");
+            var result = await _service.GetHolidayAsync("INVALID");
 
             // Assert
             Assert.Null(result);

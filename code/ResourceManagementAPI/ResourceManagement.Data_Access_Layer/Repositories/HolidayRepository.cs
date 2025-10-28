@@ -21,12 +21,15 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Holiday?> GetHolidayByIdAsync(string id)
+        public async Task<Holiday?> GetHolidayAsync(string id )
         {
             return await _context.Holidays
                 .AsNoTracking()
                 .FirstOrDefaultAsync(h => h.HolidayId == id);
+
         }
+
+
 
         public async Task<bool> AddHolidayAsync(Holiday holiday)
         {

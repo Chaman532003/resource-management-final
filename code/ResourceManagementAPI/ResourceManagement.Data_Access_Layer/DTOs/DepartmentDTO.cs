@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ResourceManagement.Data_Access_Layer.DTOs
+﻿namespace ResourceManagement.Data_Access_Layer.DTOs
 {
-    internal class Departmentdto
+    public class DepartmentDTO
     {
+        public string DeptId { get; set; } = null!;
+        public string DeptName { get; set; } = null!;
+        public string? Description { get; set; }
+        public DateTime? CreatedAt { get; set; }
+
+        public int EmployeeCount { get; set; }
+        public int ProjectCount { get; set; }
     }
 }

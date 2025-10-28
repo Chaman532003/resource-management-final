@@ -15,6 +15,8 @@ namespace ResourceManagement.Business_logic_layer.Services
             _repository = repository;
         }
 
+     
+
         public async Task<Employee?> GetMyProfileAsync(string empId)
         {
             return await _repository.GetMyProfileAsync(empId);
@@ -33,9 +35,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.DeleteEmployeeAsync(empId);
         }
 
-        public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
+        public async Task<bool> UpdateMyProfileAsync( EmployeeProfileDto dto)
         {
-            return await _repository.UpdateMyProfileAsync(empId, dto);
+            return await _repository.UpdateMyProfileAsync(dto);
         }
 
         public async Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData)

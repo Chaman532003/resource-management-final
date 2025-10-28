@@ -28,9 +28,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<ProjectDto>> GetById(string id)
+        public async Task<ActionResult<ProjectDto>> GetById(GenericArgument arg)
         {
-            var project = await _service.GetByIdAsync(id);
+            var project = await _service.GetByAsync(arg.argument);
             if (project == null)
                 return NotFound();
 
