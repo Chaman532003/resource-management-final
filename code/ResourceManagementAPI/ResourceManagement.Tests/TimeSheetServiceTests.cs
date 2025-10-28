@@ -107,14 +107,14 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var ts = new Timesheet { TimesheetId = "TS1" };
-            _mockRepository.Setup(r => r.DeleteTimeSheetByTimesheetAsync(ts)).ReturnsAsync(true);
+            _mockRepository.Setup(r => r.DeleteTimeSheetByTimesheetIdAsync(ts)).ReturnsAsync(true);
 
             // Act
-            var result = await _service.DeleteTimeSheetByTimesheetAsync(ts);
+            var result = await _service.DeleteTimeSheetByTimesheetIdAsync(ts);
 
             // Assert
             Assert.True(result);
-            _mockRepository.Verify(r => r.DeleteTimeSheetByTimesheetAsync(ts), Times.Once);
+            _mockRepository.Verify(r => r.DeleteTimeSheetByTimesheetIdAsync(ts), Times.Once);
         }
 
         [Fact]
@@ -122,10 +122,10 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var ts = new Timesheet { TimesheetId = "INVALID" };
-            _mockRepository.Setup(r => r.DeleteTimeSheetByTimesheetAsync(ts)).ReturnsAsync(false);
+            _mockRepository.Setup(r => r.DeleteTimeSheetByTimesheetIdAsync(ts)).ReturnsAsync(false);
 
             // Act
-            var result = await _service.DeleteTimeSheetByTimesheetAsync(ts);
+            var result = await _service.DeleteTimeSheetByTimesheetIdAsync(ts);
 
             // Assert
             Assert.False(result);
