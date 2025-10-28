@@ -13,6 +13,6 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
         Task<Timesheet?> GetTimesheetByTimesheetIdAsync(Timesheet timesheet);
         Task<bool> AddAsync(Timesheet timesheet);
         Task<bool> UpdateTimeSheetByTimesheetIdAsync(Timesheet timesheet);
-        Task<bool> DeleteTimeSheetByTimesheetAsync(Timesheet timesheet);
+        Task<bool> DeleteTimeSheetByTimesheetIdAsync(Timesheet timesheet);
     }
 }

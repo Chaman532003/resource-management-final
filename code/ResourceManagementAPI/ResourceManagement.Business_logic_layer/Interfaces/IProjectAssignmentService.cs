@@ -12,7 +12,7 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     {
         Task<IEnumerable<ProjectAssignment>> GetAllAssignmentsAsync();
         Task<ProjectAssignment?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request);
-        Task<bool> AddAssignmentAsync(ProjectAssignment assignment);
+        Task<bool> AddProjectAssignmentAsync(ProjectAssignment assignment);
         Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment);
         Task<bool> DeleteAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request);
     }

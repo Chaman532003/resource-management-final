@@ -45,7 +45,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetAsync(Timesheet timesheet)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(Timesheet timesheet)
         {
             var existing = await _context.Timesheets.FindAsync(timesheet.TimesheetId);
             if (existing == null) return false;

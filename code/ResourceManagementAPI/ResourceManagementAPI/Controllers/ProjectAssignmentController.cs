@@ -21,7 +21,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("get-all")]
-        public async Task<IActionResult> GetAllAssignmentsAsync()
+        public async Task<IActionResult> GetAllAssignments()
         {
             var assignments = await _service.GetAllAssignmentsAsync();
             var dtoList = _mapper.Map<IEnumerable<ProjectAssignmentDto>>(assignments);
@@ -29,7 +29,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("get-by-id")]
-        public async Task<IActionResult> GetAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentRequest request)
+        public async Task<IActionResult> GetAssignmentByAssignmentId([FromBody] ProjectAssignmentRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AssignmentId))
                 return BadRequest("AssignmentId is required.");
@@ -43,19 +43,19 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPost("add")]
-        public async Task<IActionResult> AddAssignmentAsync([FromBody] ProjectAssignmentDto dto)
+        public async Task<IActionResult> AddProjectAssignment([FromBody] ProjectAssignmentDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
             var assignment = _mapper.Map<ProjectAssignment>(dto);
-            var result = await _service.AddAssignmentAsync(assignment);
+            var result = await _service.AddProjectAssignmentAsync(assignment);
 
             return result ? Ok("Assignment added successfully.") : BadRequest("Failed to add assignment.");
         }
 
         [HttpPut("update")]
-        public async Task<IActionResult> UpdateAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentDto dto)
+        public async Task<IActionResult> UpdateAssignmentByAssignmentId([FromBody] ProjectAssignmentDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.AssignmentId))
                 return BadRequest("AssignmentId is required.");
@@ -71,7 +71,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteAssignmentByAssignmentIdAsync([FromBody] ProjectAssignmentRequest request)
+        public async Task<IActionResult> DeleteAssignmentByAssignmentId([FromBody] ProjectAssignmentRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AssignmentId))
                 return BadRequest("AssignmentId is required.");

@@ -90,14 +90,14 @@ namespace ResourceManagement.Tests
                 Status = "Pending"
             };
 
-            _mockRepository.Setup(r => r.AddAssignmentAsync(It.IsAny<ProjectAssignment>())).ReturnsAsync(true);
+            _mockRepository.Setup(r => r.AddProjectAssignmentAsync(It.IsAny<ProjectAssignment>())).ReturnsAsync(true);
 
             // Act
-            var result = await _service.AddAssignmentAsync(assignment);
+            var result = await _service.AddProjectAssignmentAsync(assignment);
 
             // Assert
             Assert.True(result);
-            _mockRepository.Verify(r => r.AddAssignmentAsync(It.Is<ProjectAssignment>(a => a.AssignmentId == "A3")), Times.Once);
+            _mockRepository.Verify(r => r.AddProjectAssignmentAsync(It.Is<ProjectAssignment>(a => a.AssignmentId == "A3")), Times.Once);
         }
 
         [Fact]

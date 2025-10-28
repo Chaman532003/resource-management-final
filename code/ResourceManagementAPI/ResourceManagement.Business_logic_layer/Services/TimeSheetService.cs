@@ -39,9 +39,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.UpdateTimeSheetByTimesheetIdAsync(timesheet);
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetAsync(Timesheet timesheet)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(Timesheet timesheet)
         {
-            return await _repository.DeleteTimeSheetByTimesheetAsync(timesheet);
+            return await _repository.DeleteTimeSheetByTimesheetIdAsync(timesheet);
         }
 
     }

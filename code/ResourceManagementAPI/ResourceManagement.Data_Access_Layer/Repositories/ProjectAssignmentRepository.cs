@@ -38,7 +38,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .FirstOrDefaultAsync(pa => pa.AssignmentId == request.AssignmentId);
         }
 
-        public async Task<bool> AddAssignmentAsync(ProjectAssignment assignment)
+        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignment assignment)
         {
             await _context.ProjectAssignments.AddAsync(assignment);
             return await _context.SaveChangesAsync() > 0;

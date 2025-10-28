@@ -29,7 +29,7 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAssignmentByAssignmentIdAsync(request);
         }
 
-        public async Task<bool> AddAssignmentAsync(ProjectAssignment assignment)
+        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignment assignment)
         {
             return await _repository.AddAssignmentAsync(assignment);
         }

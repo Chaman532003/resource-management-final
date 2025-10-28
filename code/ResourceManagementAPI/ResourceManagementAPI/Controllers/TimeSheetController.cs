@@ -72,13 +72,13 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteTimeSheetByTimesheetAsync([FromBody] TimeSheetDto dto)
+        public async Task<IActionResult> DeleteTimeSheetByTimesheetIdAsync([FromBody] TimeSheetDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.TimesheetId))
                 return BadRequest("TimesheetId is required.");
 
             var entity = _mapper.Map<Timesheet>(dto);
-            var success = await _service.DeleteTimeSheetByTimesheetAsync(entity);
+            var success = await _service.DeleteTimeSheetByTimesheetIdAsync(entity);
 
             return success ? Ok("Timesheet deleted successfully.") : NotFound("Timesheet not found.");
         }
