@@ -39,9 +39,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _departmentRepository.GetDepartmentById(id);
         }
 
-        public async Task<Department> UpdateDepartment(string id, Department department)
+        public async Task<Department> UpdateDepartment(Department department)
         {
-            return await _departmentRepository.UpdateDepartment(id, department);
+            return await _departmentRepository.UpdateDepartment(department);
         } 
 }
 }

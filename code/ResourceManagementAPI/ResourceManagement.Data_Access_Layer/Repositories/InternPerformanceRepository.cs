@@ -21,7 +21,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             _dbSet = context.Set<InternPerformance>();
         }
 
-        public async Task<IEnumerable<InternPerformance>> GetAllAsync(string sortColumn, string sortOrder)
+        public async Task<IEnumerable<InternPerformance>> GetPerformancesAllAsync(string sortColumn, string sortOrder)
         {
             if (string.IsNullOrWhiteSpace(sortColumn))
                 sortColumn = "TechnicalScore";
@@ -35,7 +35,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<InternPerformance?> GetByIdAsync(string id)
+        public async Task<InternPerformance?> GetPerformanceByIdAsync(string id)
         {
             return await _dbSet
                 .Include(i => i.Intern)
@@ -43,7 +43,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .FirstOrDefaultAsync(x => x.PerfId == id);
         }
 
-        public async Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId)
+        public async Task<IEnumerable<InternPerformance>> GetPerformancesByInternIdAsync(string internId)
         {
             return await _dbSet
                 .Include(i => i.Intern)
@@ -52,16 +52,17 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<InternPerformance> AddAsync(InternPerformance entity)
+        public async Task<InternPerformance> CreatePerformanceAsync(InternPerformance entity)
         {
             _dbSet.Add(entity);
             await _context.SaveChangesAsync();
             return entity;
         }
 
-        public async Task<InternPerformance?> UpdateAsync(string id, InternPerformance entity)
+        public async Task<InternPerformance?> UpdatePerformanceAsync(InternPerformance entity)
         {
-            var existing = await _dbSet.FindAsync(id);
+     
+            var existing = await _dbSet.FirstOrDefaultAsync(p=>p.PerfId==entity.PerfId);
             if (existing == null)
                 return null;
 
@@ -70,7 +71,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return existing;
         }
 
-        public async Task<InternPerformance>DeleteAsync(string perfId)
+        public async Task<InternPerformance>DeletePerformanceAsync(string perfId)
         {
             var existing = await _dbSet.FindAsync(perfId);
             if (existing == null)

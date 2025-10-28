@@ -19,22 +19,24 @@ namespace ResourceManagement.Business_Logic_Layer.Services.Implementations
             _repository = repository;
         }
 
-        public Task<IEnumerable<InternPerformance>> GetAllAsync(string sortColumn, string sortOrder)
-            => _repository.GetAllAsync(sortColumn, sortOrder);
+        public Task<IEnumerable<InternPerformance>> GetAllPerformancesAsync(string sortColumn, string sortOrder)
+            => _repository.GetPerformancesAllAsync(sortColumn, sortOrder);
 
-        public Task<InternPerformance?> GetByIdAsync(string id)
-            => _repository.GetByIdAsync(id);
+        public Task<InternPerformance?> GetPerformanceByIdAsync(string id)
+            => _repository.GetPerformanceByIdAsync(id);
 
-        public Task<IEnumerable<InternPerformance>> GetByInternIdAsync(string internId)
-            => _repository.GetByInternIdAsync(internId);
+        public Task<IEnumerable<InternPerformance>> GetPerformancesByInternIdAsync(string internId)
+            => _repository.GetPerformancesByInternIdAsync(internId);
 
-        public Task<InternPerformance> AddAsync(InternPerformance entity)
-            => _repository.AddAsync(entity);
+        public Task<InternPerformance> CreatePerformanceAsync(InternPerformance entity)
+            => _repository.CreatePerformanceAsync(entity);
 
-        public Task<InternPerformance> UpdateAsync(string id, InternPerformance entity)
-            => _repository.UpdateAsync(id, entity);
+        public Task<InternPerformance> UpdatePerformanceAsync(InternPerformance entity)
+            => _repository.UpdatePerformanceAsync(entity);
 
-        public Task<InternPerformance> DeleteAsync(string id)
-            => _repository.DeleteAsync(id);
+        public Task<InternPerformance> DeletePerformanceAsync(string id)
+            => _repository.DeletePerformanceAsync(id);
+
+        
     }
 }

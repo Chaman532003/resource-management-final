@@ -45,10 +45,10 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateDepartment(string id, DepartmentDTO departmentDto)
+        public async Task<IActionResult> UpdateDepartment( DepartmentDTO departmentDto)
         {
             var department = _mapper.Map<Department>(departmentDto);
-            var updated = await _departmentService.UpdateDepartment(id, department);
+            var updated = await _departmentService.UpdateDepartment(department);
             var dto = _mapper.Map<DepartmentDTO>(updated);
             return Ok(dto);
         }

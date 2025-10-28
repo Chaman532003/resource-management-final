@@ -7,7 +7,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     {
         //  Profile
         Task<Employee?> GetMyProfileAsync(string empId);
-        Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
+        Task<bool> UpdateMyProfileAsync(EmployeeProfileDto dto);
 
         Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
         Task<bool> DeleteEmployeeAsync(string empId);

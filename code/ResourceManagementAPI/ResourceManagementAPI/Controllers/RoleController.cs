@@ -48,7 +48,7 @@ namespace ResourceManagementAPI.Controllers
         public async Task<IActionResult> UpdateRole(string id, RoleDTO roleDto)
         {
             var role = _mapper.Map<Role>(roleDto);
-            var updated = await _roleService.UpdateRole(id, role);
+            var updated = await _roleService.UpdateRole(role);
             var dto = _mapper.Map<RoleDTO>(updated);
             return Ok(dto);
         }

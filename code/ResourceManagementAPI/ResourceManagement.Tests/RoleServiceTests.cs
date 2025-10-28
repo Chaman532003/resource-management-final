@@ -92,10 +92,10 @@ namespace ResourceManagement.Tests
             // Arrange
             var roleId = "R001";
             var updatedRole = new Role { RoleId = roleId, RoleName = "Updated Admin" };
-            _mockRepository.Setup(r => r.UpdateRole(roleId, updatedRole)).ReturnsAsync(updatedRole);
+            _mockRepository.Setup(r => r.UpdateRole(updatedRole)).ReturnsAsync(updatedRole);
 
             // Act
-            var result = await _service.UpdateRole(roleId, updatedRole);
+            var result = await _service.UpdateRole( updatedRole);
 
             // Assert
             Assert.NotNull(result);

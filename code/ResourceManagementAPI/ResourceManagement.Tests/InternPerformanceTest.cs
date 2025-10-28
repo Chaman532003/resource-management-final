@@ -34,11 +34,11 @@ namespace ResourceManagement.Tests
                 new InternPerformance { PerfId = "PERF001", InternId = "INT001", OverallScore = 85 },
                 new InternPerformance { PerfId = "PERF002", InternId = "INT002", OverallScore = 90 }
             };
-            _mockRepository.Setup(r => r.GetAllAsync(sortColumn, sortOrder))
+            _mockRepository.Setup(r => r.GetPerformancesAllAsync(sortColumn, sortOrder))
                            .ReturnsAsync(performances);
 
            
-            var result = await _service.GetAllAsync(sortColumn, sortOrder);
+            var result = await _service.GetAllPerformancesAsync(sortColumn, sortOrder);
 
             
             Assert.NotNull(result);
@@ -48,11 +48,11 @@ namespace ResourceManagement.Tests
         [Fact]
         public async Task GetAllAsync_NoData_ReturnsEmptyList()
         {
-            _mockRepository.Setup(r => r.GetAllAsync(It.IsAny<string>(), It.IsAny<string>()))
+            _mockRepository.Setup(r => r.GetPerformancesAllAsync(It.IsAny<string>(), It.IsAny<string>()))
                            .ReturnsAsync(new List<InternPerformance>());
 
           
-            var result = await _service.GetAllAsync("PerfId", "desc");
+            var result = await _service.GetAllPerformancesAsync("PerfId", "desc");
 
            
             Assert.Empty(result);
@@ -64,10 +64,10 @@ namespace ResourceManagement.Tests
           
             var perfId = "PERF001";
             var performance = new InternPerformance { PerfId = perfId, InternId = "INT001" };
-            _mockRepository.Setup(r => r.GetByIdAsync(perfId)).ReturnsAsync(performance);
+            _mockRepository.Setup(r => r.GetPerformanceByIdAsync(perfId)).ReturnsAsync(performance);
 
            
-            var result = await _service.GetByIdAsync(perfId);
+            var result = await _service.GetPerformanceByIdAsync(perfId);
 
             
             Assert.NotNull(result);
@@ -79,11 +79,11 @@ namespace ResourceManagement.Tests
         {
             
             var invalidId = "INVALID";
-            _mockRepository.Setup(r => r.GetByIdAsync(invalidId))
+            _mockRepository.Setup(r => r.GetPerformanceByIdAsync(invalidId))
                            .ReturnsAsync((InternPerformance?)null);
 
           
-            var result = await _service.GetByIdAsync(invalidId);
+            var result = await _service.GetPerformanceByIdAsync(invalidId);
 
           
             Assert.Null(result);
@@ -99,11 +99,11 @@ namespace ResourceManagement.Tests
                 new InternPerformance { PerfId = "PERF001", InternId = internId },
                 new InternPerformance { PerfId = "PERF002", InternId = internId }
             };
-            _mockRepository.Setup(r => r.GetByInternIdAsync(internId))
+            _mockRepository.Setup(r => r.GetPerformancesByInternIdAsync(internId))
                            .ReturnsAsync(performances);
 
            
-            var result = await _service.GetByInternIdAsync(internId);
+            var result = await _service.GetPerformancesByInternIdAsync(internId);
 
             Assert.NotNull(result);
             Assert.Equal(2, result.Count());
@@ -112,11 +112,11 @@ namespace ResourceManagement.Tests
         [Fact]
         public async Task GetByInternIdAsync_NoMatches_ReturnsEmptyList()
         {
-            _mockRepository.Setup(r => r.GetByInternIdAsync(It.IsAny<string>()))
+            _mockRepository.Setup(r => r.GetPerformancesByInternIdAsync(It.IsAny<string>()))
                            .ReturnsAsync(new List<InternPerformance>());
 
             
-            var result = await _service.GetByInternIdAsync("UNKNOWN");
+            var result = await _service.GetPerformancesByInternIdAsync("UNKNOWN");
 
             
             Assert.Empty(result);
@@ -132,10 +132,10 @@ namespace ResourceManagement.Tests
                 InternId = "INT100",
                 TechnicalScore = 95
             };
-            _mockRepository.Setup(r => r.AddAsync(newPerf)).ReturnsAsync(newPerf);
+            _mockRepository.Setup(r => r.CreatePerformanceAsync(newPerf)).ReturnsAsync(newPerf);
 
            
-            var result = await _service.AddAsync(newPerf);
+            var result = await _service.CreatePerformanceAsync(newPerf);
 
            
             Assert.NotNull(result);
@@ -150,10 +150,10 @@ namespace ResourceManagement.Tests
           
             var perfId = "PERF001";
             var updatedPerf = new InternPerformance { PerfId = perfId, OverallScore = 90 };
-            _mockRepository.Setup(r => r.UpdateAsync(perfId, updatedPerf)).ReturnsAsync(updatedPerf);
+            _mockRepository.Setup(r => r.UpdatePerformanceAsync(updatedPerf)).ReturnsAsync(updatedPerf);
 
           
-            var result = await _service.UpdateAsync(perfId, updatedPerf);
+            var result = await _service.UpdatePerformanceAsync(updatedPerf);
 
            
             Assert.NotNull(result);
@@ -164,10 +164,10 @@ namespace ResourceManagement.Tests
         {
             var invalidId = "INVALID";
             var entity = new InternPerformance { PerfId = invalidId };
-            _mockRepository.Setup(r => r.UpdateAsync(invalidId, entity))
+            _mockRepository.Setup(r => r.UpdatePerformanceAsync(entity))
                            .ReturnsAsync((InternPerformance?)null);
 
-            var result = await _service.UpdateAsync(invalidId, entity);
+            var result = await _service.UpdatePerformanceAsync( entity);
 
             Assert.Null(result);
 
@@ -181,10 +181,10 @@ namespace ResourceManagement.Tests
             
             var perfId = "PERF001";
             var deleted = new InternPerformance { PerfId = perfId, InternId = "INT001" };
-            _mockRepository.Setup(r => r.DeleteAsync(perfId)).ReturnsAsync(deleted);
+            _mockRepository.Setup(r => r.DeletePerformanceAsync(perfId)).ReturnsAsync(deleted);
 
          
-            var result = await _service.DeleteAsync(perfId);
+            var result = await _service.DeletePerformanceAsync(perfId);
 
            
             Assert.NotNull(result);
@@ -195,11 +195,11 @@ namespace ResourceManagement.Tests
         public async Task DeleteAsync_InvalidId_ReturnsNull()
         {
             
-            _mockRepository.Setup(r => r.DeleteAsync("INVALID"))
+            _mockRepository.Setup(r => r.DeletePerformanceAsync("INVALID"))
                            .ReturnsAsync((InternPerformance?)null);
 
            
-            var result = await _service.DeleteAsync("INVALID");
+            var result = await _service.DeletePerformanceAsync("INVALID");
 
            
             Assert.Null(result);

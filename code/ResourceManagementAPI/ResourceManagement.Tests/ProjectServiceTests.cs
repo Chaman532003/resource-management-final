@@ -66,10 +66,10 @@ namespace ResourceManagement.Tests
                 Status = "Active",
                 Description = "Test Description"
             };
-            _mockRepository.Setup(r => r.GetByIdAsync(projId)).ReturnsAsync(project);
+            _mockRepository.Setup(r => r.GetAsync(projId)).ReturnsAsync(project);
 
             // Act
-            var result = await _service.GetByIdAsync(projId);
+            var result = await _service.GetByAsync(projId);
 
             // Assert
             Assert.NotNull(result);
@@ -82,10 +82,10 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var projId = "INVALID";
-            _mockRepository.Setup(r => r.GetByIdAsync(projId)).ReturnsAsync((Project?)null);
+            _mockRepository.Setup(r => r.GetAsync(projId)).ReturnsAsync((Project?)null);
 
             // Act
-            var result = await _service.GetByIdAsync(projId);
+            var result = await _service.GetByAsync(projId);
 
             // Assert
             Assert.Null(result);
