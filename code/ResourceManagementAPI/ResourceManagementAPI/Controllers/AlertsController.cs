@@ -28,7 +28,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpPost("get-by-id")]
+        [HttpGet("get-by-id")]
         public async Task<IActionResult> GetAlertByAlertId([FromBody] AlertRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.AlertId))

@@ -1,0 +1,18 @@
+﻿using ResourceManagement.Data_Access_Layer.Models;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace ResourceManagement.Data_Access_Layer.Interfaces
+{
+    public interface ITimeSheetRepository
+    {
+        Task<IEnumerable<Timesheet>> GetAllTimeSheetAsync();
+        Task<Timesheet?> GetTimesheetByTimesheetIdAsync(Timesheet timesheet);
+        Task<bool> AddAsync(Timesheet timesheet);
+        Task<bool> UpdateTimeSheetByTimesheetIdAsync(Timesheet timesheet);
+        Task<bool> DeleteTimeSheetByTimesheetAsync(Timesheet timesheet);
+    }
+}

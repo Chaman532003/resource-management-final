@@ -27,7 +27,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpPost("get-by-id")]
+        [HttpGet("get-by-id")]
         public async Task<IActionResult> GetHolidayByHolidayId([FromBody] HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
@@ -53,7 +53,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         
-        [HttpPost("update")]
+        [HttpPut("update")]
         public async Task<IActionResult> UpdateHolidayByHolidayId([FromBody] HolidayDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.HolidayId))
