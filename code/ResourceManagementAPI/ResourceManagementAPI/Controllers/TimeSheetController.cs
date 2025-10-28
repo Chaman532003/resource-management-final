@@ -42,7 +42,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPost("add")]
-        public async Task<IActionResult> AddAsync([FromBody] TimeSheetDto dto)
+        public async Task<IActionResult> AddTimesheetAsync([FromBody] TimeSheetDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
