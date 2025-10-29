@@ -40,9 +40,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _loginRepository.GetUserById(id);
         }
 
-        public async Task<User> UpdateUser(string id, User user)
+        public async Task<User> UpdateUser(User user)
         {
-            return await _loginRepository.UpdateUser(id, user);
+            return await _loginRepository.UpdateUser(user);
         }
     }
 }

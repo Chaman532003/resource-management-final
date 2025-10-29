@@ -1,7 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Models;
+using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -10,50 +11,94 @@ namespace ResourceManagementAPI.Controllers
     public class LoginController : ControllerBase
     {
         private readonly ILoginService _loginService;
+        private readonly IMapper _mapper;
 
-        public LoginController(ILoginService loginService)
+        public LoginController(ILoginService loginService, IMapper mapper)
         {
             _loginService = loginService;
+            _mapper = mapper;
         }
 
+        
         [HttpGet]
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await _loginService.GetAllUsers();
-            return Ok(users);
+            var dtoList = _mapper.Map<IEnumerable<UserDto>>(users);
+            return Ok(dtoList);
         }
 
         [HttpGet("{id}")]
-
         public async Task<IActionResult> GetUserById(string id)
         {
-            var users = await _loginService.GetUserById(id);
-            return Ok(users);
+            var user = await _loginService.GetUserById(id);
+            if (user == null)
+                return NotFound($"User with ID {id} not found.");
+
+            var dto = _mapper.Map<UserDto>(user);
+            return Ok(dto);
         }
 
         [HttpPost]
-
-        public async Task<IActionResult> AddUser(User user)
+        public async Task<IActionResult> AddUser([FromBody] UserDto userDto)
         {
-            var users = await _loginService.AddUser(user);
-            return Ok(users);
+            if (userDto == null)
+                return BadRequest("Invalid user data.");
+
+            var user = _mapper.Map<User>(userDto);
+            var addedUser = await _loginService.AddUser(user);
+            var dto = _mapper.Map<UserDto>(addedUser);
+
+            return CreatedAtAction(nameof(GetUserById), new { id = dto.UserId }, dto);
         }
 
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] UserLoginDto loginDto)
+        {
+            if (loginDto == null)
+                return BadRequest("Invalid login request.");
+
+            var users = await _loginService.GetAllUsers();
+            var matchedUser = users.FirstOrDefault(u =>
+                (u.Email == loginDto.Email || u.EmpId == loginDto.EmpId)
+                && u.Password == loginDto.Password);
+
+            if (matchedUser == null)
+                return Unauthorized("Invalid credentials.");
+
+            var dto = _mapper.Map<UserDto>(matchedUser);
+            return Ok(dto);
+        }
+
+      
         [HttpPut("{id}")]
-
-        public async Task<IActionResult> UpdateUser(string id, User user)
+        public async Task<IActionResult> UpdateUser([FromBody] UserLoginDto loginDto)
         {
-            var users = await _loginService.UpdateUser(id, user);
-            return Ok(users);
+            if (loginDto == null)
+                return BadRequest("Invalid user data.");
+
+            var user = await _loginService.GetUserById(loginDto.EmpId);
+            if (user == null)
+                return NotFound($"User with ID {loginDto.EmpId} not found.");
+
+            // Update password
+            user.Password = loginDto.Password;
+
+            var updatedUser = await _loginService.UpdateUser(user);
+            var dto = _mapper.Map<UserDto>(updatedUser);
+
+            return Ok(dto);
         }
 
+        
         [HttpDelete("{id}")]
-
         public async Task<IActionResult> DeleteUser(string id)
         {
-            var users = await _loginService.DeleteUser(id);
-            return Ok(users);
-        }
+            var deleted = await _loginService.DeleteUser(id);
+            if (!deleted)
+                return NotFound($"User with ID {id} not found.");
 
+            return Ok($"User with ID {id} deleted successfully.");
+        }
     }
 }
