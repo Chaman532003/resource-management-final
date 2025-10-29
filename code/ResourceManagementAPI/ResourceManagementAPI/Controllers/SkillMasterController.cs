@@ -29,7 +29,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         // GET: api/SkillMaster/{id}
-        [HttpGet("{id}")]
+        [HttpGet("skillmaster")]
         public async Task<IActionResult> GetSkillById(GenericArgument arg)
         {
             var skill = await _skillService.GetSkillById(arg.argument);
@@ -54,17 +54,17 @@ namespace ResourceManagementAPI.Controllers
         }
 
         // PUT: api/SkillMaster/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateSkill(GenericArgument arg, SkillMasterDto skillDto)
+        [HttpPut("skillmaster")]
+        public async Task<IActionResult> UpdateSkill(SkillMasterDto skillDto)
         {
-            if (skillDto == null || arg.argument != skillDto.SkillId)
+            if (skillDto == null)
                 return BadRequest("Skill ID mismatch.");
 
             var skill = _mapper.Map<SkillMaster>(skillDto);
-            var updated = await _skillService.UpdateSkill(arg.argument, skill);
+            var updated = await _skillService.UpdateSkill(skill);
 
             if (updated == null)
-                return NotFound($"Skill with ID {arg.argument} not found.");
+                return NotFound($"Skill with ID {skill.SkillId} not found.");
 
             var dto = _mapper.Map<SkillMasterDto>(updated);
             return Ok(dto);

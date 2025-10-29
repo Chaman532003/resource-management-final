@@ -35,9 +35,9 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return skill;
         }
 
-        public async Task<SkillMaster> UpdateSkill(string id, SkillMaster skill)
+        public async Task<SkillMaster> UpdateSkill(SkillMaster skill)
         {
-            var existingSkill = await _context.SkillMasters.FindAsync(id);
+            var existingSkill = await _context.SkillMasters.FirstOrDefaultAsync(s=>s.SkillId == skill.SkillId);
             if (existingSkill == null)
             {
                 return null;

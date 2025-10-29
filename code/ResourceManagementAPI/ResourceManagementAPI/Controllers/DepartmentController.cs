@@ -27,7 +27,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("department")]
         public async Task<IActionResult> GetDepartmentById(GenericArgument arg)
         {
             var department = await _departmentService.GetDepartmentById(arg.argument);
@@ -44,7 +44,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dto);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("department")]
         public async Task<IActionResult> UpdateDepartment( DepartmentDTO departmentDto)
         {
             var department = _mapper.Map<Department>(departmentDto);
@@ -53,7 +53,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dto);
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("department")]
         public async Task<IActionResult> DeleteDepartment(GenericArgument arg)
         {
             var deleted = await _departmentService.DeleteDepartment(arg.argument);

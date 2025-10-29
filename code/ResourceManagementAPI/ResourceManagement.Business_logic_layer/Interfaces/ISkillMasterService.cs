@@ -12,7 +12,7 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
         Task<IEnumerable<SkillMaster>> GetAllSkills();
         Task<SkillMaster> GetSkillById(string id);
         Task<SkillMaster> AddSkill(SkillMaster skill);
-        Task<SkillMaster> UpdateSkill(string id, SkillMaster skill);
+        Task<SkillMaster> UpdateSkill(SkillMaster skill);
         Task<bool> DeleteSkill(string id);
     }
 }

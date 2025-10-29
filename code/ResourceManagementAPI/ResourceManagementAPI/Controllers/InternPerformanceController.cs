@@ -32,7 +32,7 @@ namespace ResourceManagement.API.Controllers
             return Ok(dtos);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("InternPerformance")]
         public async Task<IActionResult> GetPerformanceById(GenericArgument arg)
         {
             var entity = await _service.GetPerformanceByIdAsync(arg.argument);
@@ -40,7 +40,7 @@ namespace ResourceManagement.API.Controllers
             return Ok(_mapper.Map<InternPerformanceDTO>(entity));
         }
 
-        [HttpGet("intern/{internId}")]
+        [HttpGet("intern")]
         public async Task<IActionResult> GetPerformancesByInternId(GenericArgument arg)
         {
             var list = await _service.GetPerformancesByInternIdAsync(arg.argument);
@@ -56,7 +56,7 @@ namespace ResourceManagement.API.Controllers
             return CreatedAtAction(nameof(GetPerformanceById), new { id = created.PerfId }, _mapper.Map<InternPerformanceDTO>(created));
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("InternPerformance")]
         public async Task<IActionResult> UpdatePerformance([FromBody] InternPerformanceDTO dto)
         {
             var entity = _mapper.Map<InternPerformance>(dto);
@@ -65,7 +65,7 @@ namespace ResourceManagement.API.Controllers
             return Ok(_mapper.Map<InternPerformanceDTO>(updated));
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("InternPerformance")]
         public async Task<IActionResult> DeletePerformance(GenericArgument arg)
         {
             var entity = await _service.DeletePerformanceAsync(arg.argument);

@@ -27,7 +27,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(result);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("payroll")]
         public async Task<IActionResult> GetById(string id)
         {
             var result = await _payrollService.GetPayRollByIdAsync(id);
@@ -35,7 +35,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(result);
         }
 
-        [HttpGet("employee/{employeeId}")]
+        [HttpGet("employee-payroll")]
         public async Task<IActionResult> GetByEmployee(string employeeId)
         {
             var result = await _payrollService.GetPayRollByEmployeeIdAsync(employeeId);
@@ -50,7 +50,7 @@ namespace ResourceManagementAPI.Controllers
             return CreatedAtAction(nameof(GetById), new { id = result.PayrollId }, result);
         }
 
-        [HttpPut("{id}")]
+        [HttpPut("payroll")]
         public async Task<IActionResult> Update(string id, [FromBody] PayrollDto dto)
         {
             var entity = _mapper.Map<Payroll>(dto);
@@ -58,7 +58,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(result);
         }
 
-        [HttpDelete("{id}")]
+        [HttpDelete("payroll")]
         public async Task<IActionResult> Delete(string id)
         {
             await _payrollService.DeletePayRollAsync(id);

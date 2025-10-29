@@ -29,7 +29,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         // GET: api/EmployeeSkill/{id}
-        [HttpGet("{id}")]
+        [HttpGet("EmpSkill")]
         public async Task<IActionResult> GetEmployeeSkillById(GenericArgument arg)
         {
             var empSkill = await _employeeSkillService.GetEmployeeSkillById(arg.argument);
@@ -55,24 +55,24 @@ namespace ResourceManagementAPI.Controllers
         }
 
         // PUT: api/EmployeeSkill/{id}
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateEmployeeSkill(GenericArgument arg, EmployeeSkillDto employeeSkillDto)
+        [HttpPut("EmpSkill")]
+        public async Task<IActionResult> UpdateEmployeeSkill(EmployeeSkillDto employeeSkillDto)
         {
-            if (employeeSkillDto == null || arg.argument != employeeSkillDto.EmpSkillId)
+            if (employeeSkillDto == null)
                 return BadRequest("EmployeeSkill ID mismatch.");
 
             var empSkill = _mapper.Map<EmployeeSkill>(employeeSkillDto);
             var updated = await _employeeSkillService.UpdateEmployeeSkill(empSkill);
 
             if (updated == null)
-                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
+                return NotFound($"EmployeeSkill with ID {employeeSkillDto.EmployeeId} not found.");
 
             var dto = _mapper.Map<EmployeeSkillDto>(updated);
             return Ok(dto);
         }
 
         // DELETE: api/EmployeeSkill/{id}
-        [HttpDelete("{id}")]
+        [HttpDelete("EmpSkill")]
         public async Task<IActionResult> DeleteEmployeeSkill(GenericArgument arg)
         {
             var deleted = await _employeeSkillService.DeleteEmployeeSkill(arg.argument);

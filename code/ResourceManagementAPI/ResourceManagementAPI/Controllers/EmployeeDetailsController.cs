@@ -19,7 +19,7 @@ namespace ResourceManagementAPI.Controllers
             _mapper = mapper;
         }
 
-        [HttpPost("profile/get")]
+        [HttpGet("profile/get")]
         public async Task<IActionResult> GetMyProfile([FromBody] EmployeeIdDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -66,7 +66,7 @@ namespace ResourceManagementAPI.Controllers
             return result ? Ok() : BadRequest();
         }
 
-        [HttpPost("payrolls")]
+        [HttpGet("payrolls")]
         public async Task<IActionResult> GetMyPayrolls([FromBody] EmployeeIdDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -75,7 +75,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(payrolls);
         }
 
-        [HttpPost("payrolls/get")]
+        [HttpGet("payrolls/get")]
         public async Task<IActionResult> GetMyPayslipById([FromBody] PayslipRequestDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -97,7 +97,7 @@ namespace ResourceManagementAPI.Controllers
             return File(pdfData, "application/pdf", $"payslip.pdf");
         }
 
-        [HttpPost("documents")]
+        [HttpGet("documents")]
         public async Task<IActionResult> GetMyDocuments([FromBody] EmployeeIdDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
@@ -126,7 +126,7 @@ namespace ResourceManagementAPI.Controllers
             return result ? Ok() : BadRequest();
         }
 
-        [HttpPost("skills")]
+        [HttpGet("skills")]
         public async Task<IActionResult> GetMySkills([FromBody] EmployeeIdDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);

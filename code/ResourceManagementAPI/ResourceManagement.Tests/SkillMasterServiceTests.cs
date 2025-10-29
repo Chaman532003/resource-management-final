@@ -93,10 +93,10 @@ namespace ResourceManagement.Tests
             // Arrange
             var skillId = "S001";
             var updatedSkill = new SkillMaster { SkillId = skillId, SkillName = "Updated Java" };
-            _mockRepository.Setup(r => r.UpdateSkill(skillId, updatedSkill)).ReturnsAsync(updatedSkill);
+            _mockRepository.Setup(r => r.UpdateSkill(updatedSkill)).ReturnsAsync(updatedSkill);
 
             // Act
-            var result = await _service.UpdateSkill(skillId, updatedSkill);
+            var result = await _service.UpdateSkill(updatedSkill);
 
             // Assert
             Assert.NotNull(result);

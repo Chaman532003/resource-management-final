@@ -38,9 +38,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _skillMasterRepository.GetSkillById(id);
         }
 
-        public async Task<SkillMaster> UpdateSkill(string id, SkillMaster skill)
+        public async Task<SkillMaster> UpdateSkill(SkillMaster skill)
         {
-            return await _skillMasterRepository.UpdateSkill(id, skill);
+            return await _skillMasterRepository.UpdateSkill(skill);
         }
     }
 }

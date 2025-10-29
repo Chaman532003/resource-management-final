@@ -28,7 +28,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpGet("{id}")]
+        [HttpGet("login-by-id")]
         public async Task<IActionResult> GetUserById(GenericArgument arg)
         {
             var user = await _loginService.GetUserById(arg.argument);
@@ -71,7 +71,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
       
-        [HttpPut("{id}")]
+        [HttpPut("login")]
         public async Task<IActionResult> UpdateUser([FromBody] UserLoginDto loginDto)
         {
             if (loginDto == null)
@@ -91,7 +91,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         
-        [HttpDelete("{id}")]
+        [HttpDelete("login")]
         public async Task<IActionResult> DeleteUser(GenericArgument arg)
         {
             var deleted = await _loginService.DeleteUser(arg.argument);
