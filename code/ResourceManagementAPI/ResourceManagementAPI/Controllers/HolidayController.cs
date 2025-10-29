@@ -37,6 +37,7 @@ namespace ResourceManagementAPI.Controllers
             if (holiday == null)
                 return NotFound("Holiday not found.");
 
+
             var dto = _mapper.Map<HolidayDto>(holiday);
             return Ok(dto);
         }
@@ -52,7 +53,8 @@ namespace ResourceManagementAPI.Controllers
             return result ? Ok("Holiday added successfully") : BadRequest("Failed to add holiday");
         }
 
-        
+
+
         [HttpPut("update")]
         public async Task<IActionResult> UpdateHolidayByHolidayId([FromBody] HolidayDto dto)
         {
@@ -65,6 +67,7 @@ namespace ResourceManagementAPI.Controllers
             if (existing == null)
                 return NotFound("Holiday not found.");
 
+
             _mapper.Map(dto, existing);
 
             var result = await _service.UpdateHolidayByHolidayIdAsync(existing);
@@ -73,6 +76,7 @@ namespace ResourceManagementAPI.Controllers
                 ? Ok("Holiday updated successfully.")
                 : BadRequest("Failed to update holiday.");
         }
+
 
 
         [HttpDelete("delete")]
@@ -86,6 +90,7 @@ namespace ResourceManagementAPI.Controllers
             return result
                 ? Ok("Holiday deleted successfully.")
                 : NotFound("Holiday not found.");
+
         }
     }
 }

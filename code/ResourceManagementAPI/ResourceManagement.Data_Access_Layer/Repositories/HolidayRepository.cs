@@ -23,6 +23,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
         }
 
         public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
+
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
                 return null;

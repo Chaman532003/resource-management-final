@@ -53,6 +53,7 @@ namespace ResourceManagement.Tests
             // Act
             var result = await _service.GetHolidayByHolidayIdAsync(request);
 
+
             // Assert
             Assert.NotNull(result);
             Assert.Equal("H1", result!.HolidayId);
@@ -63,11 +64,13 @@ namespace ResourceManagement.Tests
         public async Task GetHolidayByHolidayIdAsync_InvalidRequest_ReturnsNull()
         {
             // Arrange
+
             var request = new HolidayRequest { HolidayId = "INVALID" };
             _mockRepository.Setup(r => r.GetHolidayByHolidayIdAsync(request)).ReturnsAsync((Holiday?)null);
 
             // Act
             var result = await _service.GetHolidayByHolidayIdAsync(request);
+
 
             // Assert
             Assert.Null(result);
