@@ -30,11 +30,11 @@ namespace ResourceManagementAPI.Controllers
 
         // GET: api/EmployeeSkill/{id}
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetEmployeeSkillById(string id)
+        public async Task<IActionResult> GetEmployeeSkillById(GenericArgument arg)
         {
-            var empSkill = await _employeeSkillService.GetEmployeeSkillById(id);
+            var empSkill = await _employeeSkillService.GetEmployeeSkillById(arg.argument);
             if (empSkill == null)
-                return NotFound($"EmployeeSkill with ID {id} not found.");
+                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
 
             var dto = _mapper.Map<EmployeeSkillDto>(empSkill);
             return Ok(dto);
@@ -56,16 +56,16 @@ namespace ResourceManagementAPI.Controllers
 
         // PUT: api/EmployeeSkill/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateEmployeeSkill(string id, EmployeeSkillDto employeeSkillDto)
+        public async Task<IActionResult> UpdateEmployeeSkill(GenericArgument arg, EmployeeSkillDto employeeSkillDto)
         {
-            if (employeeSkillDto == null || id != employeeSkillDto.EmpSkillId)
+            if (employeeSkillDto == null || arg.argument != employeeSkillDto.EmpSkillId)
                 return BadRequest("EmployeeSkill ID mismatch.");
 
             var empSkill = _mapper.Map<EmployeeSkill>(employeeSkillDto);
             var updated = await _employeeSkillService.UpdateEmployeeSkill(empSkill);
 
             if (updated == null)
-                return NotFound($"EmployeeSkill with ID {id} not found.");
+                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
 
             var dto = _mapper.Map<EmployeeSkillDto>(updated);
             return Ok(dto);
@@ -73,13 +73,13 @@ namespace ResourceManagementAPI.Controllers
 
         // DELETE: api/EmployeeSkill/{id}
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteEmployeeSkill(string id)
+        public async Task<IActionResult> DeleteEmployeeSkill(GenericArgument arg)
         {
-            var deleted = await _employeeSkillService.DeleteEmployeeSkill(id);
+            var deleted = await _employeeSkillService.DeleteEmployeeSkill(arg.argument);
             if (!deleted)
-                return NotFound($"EmployeeSkill with ID {id} not found.");
+                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
 
-            return Ok($"EmployeeSkill with ID {id} deleted successfully.");
+            return Ok($"EmployeeSkill with ID {arg.argument} deleted successfully.");
         }
     }
 }

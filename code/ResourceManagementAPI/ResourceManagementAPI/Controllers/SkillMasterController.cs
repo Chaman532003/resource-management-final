@@ -30,11 +30,11 @@ namespace ResourceManagementAPI.Controllers
 
         // GET: api/SkillMaster/{id}
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetSkillById(string id)
+        public async Task<IActionResult> GetSkillById(GenericArgument arg)
         {
-            var skill = await _skillService.GetSkillById(id);
+            var skill = await _skillService.GetSkillById(arg.argument);
             if (skill == null)
-                return NotFound($"Skill with ID {id} not found.");
+                return NotFound($"Skill with ID {arg.argument} not found.");
 
             var dto = _mapper.Map<SkillMasterDto>(skill);
             return Ok(dto);
@@ -55,16 +55,16 @@ namespace ResourceManagementAPI.Controllers
 
         // PUT: api/SkillMaster/{id}
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateSkill(string id, SkillMasterDto skillDto)
+        public async Task<IActionResult> UpdateSkill(GenericArgument arg, SkillMasterDto skillDto)
         {
-            if (skillDto == null || id != skillDto.SkillId)
+            if (skillDto == null || arg.argument != skillDto.SkillId)
                 return BadRequest("Skill ID mismatch.");
 
             var skill = _mapper.Map<SkillMaster>(skillDto);
-            var updated = await _skillService.UpdateSkill(id, skill);
+            var updated = await _skillService.UpdateSkill(arg.argument, skill);
 
             if (updated == null)
-                return NotFound($"Skill with ID {id} not found.");
+                return NotFound($"Skill with ID {arg.argument} not found.");
 
             var dto = _mapper.Map<SkillMasterDto>(updated);
             return Ok(dto);
@@ -72,13 +72,13 @@ namespace ResourceManagementAPI.Controllers
 
         // DELETE: api/SkillMaster/{id}
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSkill(string id)
+        public async Task<IActionResult> DeleteSkill(GenericArgument arg)
         {
-            var deleted = await _skillService.DeleteSkill(id);
+            var deleted = await _skillService.DeleteSkill(arg.argument);
             if (!deleted)
-                return NotFound($"Skill with ID {id} not found.");
+                return NotFound($"Skill with ID {arg.argument} not found.");
 
-            return Ok($"Skill with ID {id} deleted successfully.");
+            return Ok($"Skill with ID {arg.argument} deleted successfully.");
         }
     }
 }
