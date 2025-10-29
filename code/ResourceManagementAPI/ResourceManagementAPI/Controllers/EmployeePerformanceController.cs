@@ -27,13 +27,13 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpGet("get-by-id/{id}")]
-        public async Task<IActionResult> GetPerformanceById(string id)
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetPerformanceById([FromBody] EmployeePerformanceRequest request)
         {
-            if (string.IsNullOrEmpty(id))
+            if (request == null || string.IsNullOrEmpty(request.EmpPerfId))
                 return BadRequest("EmpPerfId is required.");
 
-            var performance = await _service.GetEmployeePerformanceByPerformanceIdAsync(new EmployeePerformanceRequest { EmpPerfId = id });
+            var performance = await _service.GetEmployeePerformanceByPerformanceIdAsync(request);
             if (performance == null)
                 return NotFound("Performance record not found.");
 
@@ -58,7 +58,7 @@ namespace ResourceManagementAPI.Controllers
 
 
         [HttpPut("update")]
-        public async Task<IActionResult> UpdateEmployeePerformanceByPerformanceId([FromBody] EmployeePerformanceDto dto)
+        public async Task<IActionResult> UpdatePerformance([FromBody] EmployeePerformanceDto dto)
         {
             if (dto == null || string.IsNullOrEmpty(dto.EmpPerfId))
                 return BadRequest("EmpPerfId is required.");
@@ -76,14 +76,13 @@ namespace ResourceManagementAPI.Controllers
             return Ok("Performance updated successfully.");
         }
 
-
-        [HttpDelete("delete/{id}")]
-        public async Task<IActionResult> DeletePerformance(string id)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeletePerformance([FromBody] EmployeePerformanceRequest request)
         {
-            if (string.IsNullOrEmpty(id))
+            if (request == null || string.IsNullOrEmpty(request.EmpPerfId))
                 return BadRequest("EmpPerfId is required.");
 
-            var result = await _service.DeleteEmployeePerformanceByPerformanceIdAsync(new EmployeePerformanceRequest { EmpPerfId = id });
+            var result = await _service.DeleteEmployeePerformanceByPerformanceIdAsync(request);
 
             if (!result)
                 return NotFound("Performance record not found.");
