@@ -1,8 +1,12 @@
-﻿using Moq;
+﻿using System;
+using System.Collections.Generic;
+using Task =  System.Threading.Tasks.Task;
+using Moq;
 using ResourceManagement.Business_logic_layer.Services;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using Task = System.Threading.Tasks.Task;
+using Xunit;
 
 namespace ResourceManagement.Tests
 {
@@ -26,6 +30,7 @@ namespace ResourceManagement.Tests
                 new Alert { AlertId = "A1", EmployeeId = "EMP001", AlertType = "Info", Message = "Test Alert 1" },
                 new Alert { AlertId = "A2", EmployeeId = "EMP002", AlertType = "Warning", Message = "Test Alert 2" }
             };
+
             _mockRepository.Setup(r => r.GetAllAlertsAsync()).ReturnsAsync(alerts);
 
             // Act
@@ -37,14 +42,16 @@ namespace ResourceManagement.Tests
         }
 
         [Fact]
-        public async Task GetAlertByIdAsync_ValidId_ReturnsAlert()
+        public async Task GetAlertByAlertIdAsync_ValidRequest_ReturnsAlert()
         {
             // Arrange
+            var request = new AlertRequest { AlertId = "A1" };
             var alert = new Alert { AlertId = "A1", EmployeeId = "EMP001", AlertType = "Info", Message = "Test Alert 1" };
-            _mockRepository.Setup(r => r.GetAlertByIdAsync("A1")).ReturnsAsync(alert);
+
+            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request)).ReturnsAsync(alert);
 
             // Act
-            var result = await _service.GetAlertByIdAsync("A1");
+            var result = await _service.GetAlertByAlertIdAsync(request);
 
             // Assert
             Assert.NotNull(result);
@@ -53,13 +60,14 @@ namespace ResourceManagement.Tests
         }
 
         [Fact]
-        public async Task GetAlertByIdAsync_InvalidId_ReturnsNull()
+        public async Task GetAlertByAlertIdAsync_InvalidRequest_ReturnsNull()
         {
             // Arrange
-            _mockRepository.Setup(r => r.GetAlertByIdAsync("INVALID")).ReturnsAsync((Alert?)null);
+            var request = new AlertRequest { AlertId = "INVALID" };
+            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request)).ReturnsAsync((Alert?)null);
 
             // Act
-            var result = await _service.GetAlertByIdAsync("INVALID");
+            var result = await _service.GetAlertByAlertIdAsync(request);
 
             // Assert
             Assert.Null(result);
@@ -69,7 +77,14 @@ namespace ResourceManagement.Tests
         public async Task AddAlertAsync_ValidAlert_ReturnsTrue()
         {
             // Arrange
-            var alert = new Alert { AlertId = "A3", EmployeeId = "EMP003", AlertType = "Critical", Message = "Test Alert 3" };
+            var alert = new Alert
+            {
+                AlertId = "A3",
+                EmployeeId = "EMP003",
+                AlertType = "Critical",
+                Message = "Test Alert 3"
+            };
+
             _mockRepository.Setup(r => r.AddAlertAsync(It.IsAny<Alert>())).ReturnsAsync(true);
 
             // Act
@@ -77,31 +92,32 @@ namespace ResourceManagement.Tests
 
             // Assert
             Assert.True(result);
-            Assert.NotNull(alert.CreatedAt); // Ensure CreatedAt is set
+            Assert.NotEqual(default, alert.CreatedAt); // CreatedAt should be set
         }
 
         [Fact]
-        public async Task DeleteAlertAsync_ValidId_ReturnsTrue()
+        public async Task DeleteAlertByAlertIdAsync_ValidRequest_ReturnsTrue()
         {
             // Arrange
-            var id = "A1";
-            _mockRepository.Setup(r => r.DeleteAlertAsync(id)).ReturnsAsync(true);
+            var request = new AlertRequest { AlertId = "A1" };
+            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request)).ReturnsAsync(true);
 
             // Act
-            var result = await _service.DeleteAlertAsync(id);
+            var result = await _service.DeleteAlertByAlertIdAsync(request);
 
             // Assert
             Assert.True(result);
         }
 
         [Fact]
-        public async Task DeleteAlertAsync_EmptyId_ReturnsFalse()
+        public async Task DeleteAlertByAlertIdAsync_InvalidRequest_ReturnsFalse()
         {
             // Arrange
-            var id = "";
+            var request = new AlertRequest { AlertId = "INVALID" };
+            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request)).ReturnsAsync(false);
 
             // Act
-            var result = await _service.DeleteAlertAsync(id);
+            var result = await _service.DeleteAlertByAlertIdAsync(request);
 
             // Assert
             Assert.False(result);

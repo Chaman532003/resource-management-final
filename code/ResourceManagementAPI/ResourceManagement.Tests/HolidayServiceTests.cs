@@ -1,7 +1,11 @@
 ﻿using Moq;
 using ResourceManagement.Business_logic_layer.Services;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using Xunit;
+using System;
+using System.Collections.Generic;
 using Task = System.Threading.Tasks.Task;
 
 namespace ResourceManagement.Tests
@@ -26,6 +30,7 @@ namespace ResourceManagement.Tests
                 new Holiday { HolidayId = "H1", HolidayName = "New Year", HolidayDate = new DateOnly(2025, 1, 1) },
                 new Holiday { HolidayId = "H2", HolidayName = "Christmas", HolidayDate = new DateOnly(2025, 12, 25) }
             };
+
             _mockRepository.Setup(r => r.GetAllHolidaysAsync()).ReturnsAsync(holidays);
 
             // Act
@@ -37,14 +42,17 @@ namespace ResourceManagement.Tests
         }
 
         [Fact]
-        public async Task GetHolidayByIdAsync_ValidId_ReturnsHoliday()
+        public async Task GetHolidayByHolidayIdAsync_ValidRequest_ReturnsHoliday()
         {
             // Arrange
+            var request = new HolidayRequest { HolidayId = "H1" };
             var holiday = new Holiday { HolidayId = "H1", HolidayName = "New Year", HolidayDate = new DateOnly(2025, 1, 1) };
-            _mockRepository.Setup(r => r.GetHolidayAsync("H1")).ReturnsAsync(holiday);
+
+            _mockRepository.Setup(r => r.GetHolidayByHolidayIdAsync(request)).ReturnsAsync(holiday);
 
             // Act
-            var result = await _service.GetHolidayAsync("H1");
+            var result = await _service.GetHolidayByHolidayIdAsync(request);
+
 
             // Assert
             Assert.NotNull(result);
@@ -53,13 +61,16 @@ namespace ResourceManagement.Tests
         }
 
         [Fact]
-        public async Task GetHolidayByIdAsync_InvalidId_ReturnsNull()
+        public async Task GetHolidayByHolidayIdAsync_InvalidRequest_ReturnsNull()
         {
             // Arrange
-            _mockRepository.Setup(r => r.GetHolidayAsync("INVALID")).ReturnsAsync((Holiday?)null);
+
+            var request = new HolidayRequest { HolidayId = "INVALID" };
+            _mockRepository.Setup(r => r.GetHolidayByHolidayIdAsync(request)).ReturnsAsync((Holiday?)null);
 
             // Act
-            var result = await _service.GetHolidayAsync("INVALID");
+            var result = await _service.GetHolidayByHolidayIdAsync(request);
+
 
             // Assert
             Assert.Null(result);
@@ -69,7 +80,13 @@ namespace ResourceManagement.Tests
         public async Task AddHolidayAsync_ValidHoliday_ReturnsTrue()
         {
             // Arrange
-            var holiday = new Holiday { HolidayId = "H3", HolidayName = "Independence Day", HolidayDate = new DateOnly(2025, 8, 15) };
+            var holiday = new Holiday
+            {
+                HolidayId = "H3",
+                HolidayName = "Independence Day",
+                HolidayDate = new DateOnly(2025, 8, 15)
+            };
+
             _mockRepository.Setup(r => r.AddHolidayAsync(It.IsAny<Holiday>())).ReturnsAsync(true);
 
             // Act
@@ -77,45 +94,66 @@ namespace ResourceManagement.Tests
 
             // Assert
             Assert.True(result);
-            Assert.NotNull(holiday.CreatedAt); // Ensure CreatedAt is set
+            Assert.NotEqual(default, holiday.CreatedAt); // CreatedAt should be set
         }
 
         [Fact]
-        public async Task UpdateHolidayAsync_ValidHoliday_ReturnsTrue()
+        public async Task UpdateHolidayByHolidayIdAsync_ValidHoliday_ReturnsTrue()
         {
             // Arrange
-            var holiday = new Holiday { HolidayId = "H1", HolidayName = "Updated Holiday", HolidayDate = new DateOnly(2025, 5, 1) };
-            _mockRepository.Setup(r => r.UpdateHolidayAsync(holiday)).ReturnsAsync(true);
+            var holiday = new Holiday
+            {
+                HolidayId = "H1",
+                HolidayName = "Updated Holiday",
+                HolidayDate = new DateOnly(2025, 5, 1)
+            };
+
+            _mockRepository.Setup(r => r.UpdateHolidayByHolidayIdAsync(holiday)).ReturnsAsync(true);
 
             // Act
-            var result = await _service.UpdateHolidayAsync(holiday);
+            var result = await _service.UpdateHolidayByHolidayIdAsync(holiday);
 
             // Assert
             Assert.True(result);
         }
 
         [Fact]
-        public async Task DeleteHolidayAsync_ValidId_ReturnsTrue()
+        public async Task UpdateHolidayByHolidayIdAsync_InvalidHoliday_ReturnsFalse()
         {
             // Arrange
-            var id = "H1";
-            _mockRepository.Setup(r => r.DeleteHolidayAsync(id)).ReturnsAsync(true);
+            var holiday = new Holiday { HolidayId = "INVALID", HolidayName = "Unknown" };
+            _mockRepository.Setup(r => r.UpdateHolidayByHolidayIdAsync(holiday)).ReturnsAsync(false);
 
             // Act
-            var result = await _service.DeleteHolidayAsync(id);
+            var result = await _service.UpdateHolidayByHolidayIdAsync(holiday);
+
+            // Assert
+            Assert.False(result);
+        }
+
+        [Fact]
+        public async Task DeleteHolidayByHolidayIdAsync_ValidRequest_ReturnsTrue()
+        {
+            // Arrange
+            var request = new HolidayRequest { HolidayId = "H1" };
+            _mockRepository.Setup(r => r.DeleteHolidayByHolidayIdAsync(request)).ReturnsAsync(true);
+
+            // Act
+            var result = await _service.DeleteHolidayByHolidayIdAsync(request);
 
             // Assert
             Assert.True(result);
         }
 
         [Fact]
-        public async Task DeleteHolidayAsync_EmptyId_ReturnsFalse()
+        public async Task DeleteHolidayByHolidayIdAsync_InvalidRequest_ReturnsFalse()
         {
             // Arrange
-            var id = "";
+            var request = new HolidayRequest { HolidayId = "INVALID" };
+            _mockRepository.Setup(r => r.DeleteHolidayByHolidayIdAsync(request)).ReturnsAsync(false);
 
             // Act
-            var result = await _service.DeleteHolidayAsync(id);
+            var result = await _service.DeleteHolidayByHolidayIdAsync(request);
 
             // Assert
             Assert.False(result);

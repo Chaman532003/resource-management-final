@@ -10,7 +10,7 @@ using ResourceManagement.Data_Access_Layer.Interfaces;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    internal class LoginService : ILoginService
+    public class LoginService : ILoginService
     {
         private readonly ILoginRepository _loginRepository;
 
@@ -39,6 +39,7 @@ namespace ResourceManagement.Business_logic_layer.Services
         {
             return await _loginRepository.GetUserById(id);
         }
+
 
         public async Task<User> UpdateUser(User user)
         {

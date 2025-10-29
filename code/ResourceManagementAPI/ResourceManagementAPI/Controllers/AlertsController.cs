@@ -28,11 +28,15 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetAlertById(string id)
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetAlertByAlertId([FromBody] AlertRequest request)
         {
-            var alert = await _service.GetAlertByIdAsync(id);
-            if (alert == null) return NotFound("Alert not found");
+            if (request == null || string.IsNullOrEmpty(request.AlertId))
+                return BadRequest("AlertId is required.");
+
+            var alert = await _service.GetAlertByAlertIdAsync(request);
+            if (alert == null)
+                return NotFound("Alert not found.");
 
             var dto = _mapper.Map<AlertsDto>(alert);
             return Ok(dto);
@@ -49,11 +53,14 @@ namespace ResourceManagementAPI.Controllers
             return result ? Ok("Alert added successfully") : BadRequest("Failed to add alert");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteAlert(string id)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteAlertByAlertId([FromBody] AlertRequest request)
         {
-            var result = await _service.DeleteAlertAsync(id);
-            return result ? Ok("Alert deleted successfully") : NotFound("Alert not found");
+            if (request == null || string.IsNullOrEmpty(request.AlertId))
+                return BadRequest("AlertId is required.");
+
+            var result = await _service.DeleteAlertByAlertIdAsync(request);
+            return result ? Ok("Alert deleted successfully.") : NotFound("Alert not found.");
         }
     }
 }

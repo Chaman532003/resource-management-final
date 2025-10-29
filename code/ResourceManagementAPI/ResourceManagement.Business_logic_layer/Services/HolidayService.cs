@@ -1,4 +1,5 @@
 ﻿using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
 
@@ -18,10 +19,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.GetAllHolidaysAsync();
         }
 
-        public async Task<Holiday?> GetHolidayAsync(string id)
+        public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
         {
-            return await _repository.GetHolidayAsync(id);
+            return await _repository.GetHolidayByHolidayIdAsync(request);
         }
+
 
         public async Task<bool> AddHolidayAsync(Holiday holiday)
         {
@@ -29,14 +31,15 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.AddHolidayAsync(holiday);
         }
 
-        public async Task<bool> UpdateHolidayAsync(Holiday holiday)
+        public async Task<bool> UpdateHolidayByHolidayIdAsync(Holiday holiday)
         {
-            return await _repository.UpdateHolidayAsync(holiday);
+            return await _repository.UpdateHolidayByHolidayIdAsync(holiday);
         }
 
-        public async Task<bool> DeleteHolidayAsync(string id)
+        public async Task<bool> DeleteHolidayByHolidayIdAsync(HolidayRequest request)
         {
-            return await _repository.DeleteHolidayAsync(id);
+            return await _repository.DeleteHolidayByHolidayIdAsync(request);
         }
+        
     }
 }

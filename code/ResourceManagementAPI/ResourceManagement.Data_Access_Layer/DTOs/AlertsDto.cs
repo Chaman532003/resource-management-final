@@ -15,4 +15,8 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
         public bool? IsRead { get; set; }
         public DateTime? CreatedAt { get; set; }
     }
+    public class AlertRequest
+    {
+        public string AlertId { get; set; } = null!;
+    }
 }

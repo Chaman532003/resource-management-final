@@ -11,10 +11,11 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     public interface IHolidayService
     {
         Task<IEnumerable<Holiday>> GetAllHolidaysAsync();
-        Task<Holiday?> GetHolidayAsync(string id);
+        Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request);
+
         Task<bool> AddHolidayAsync(Holiday holiday);
-        Task<bool> UpdateHolidayAsync(Holiday holiday);
-        Task<bool> DeleteHolidayAsync(string id);
+        Task<bool> UpdateHolidayByHolidayIdAsync(Holiday holiday);
+        Task<bool> DeleteHolidayByHolidayIdAsync(HolidayRequest request);
 
     }
 }
