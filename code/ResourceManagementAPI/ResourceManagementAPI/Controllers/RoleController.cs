@@ -28,9 +28,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetRoleById(string id)
+        public async Task<IActionResult> GetRoleById(GenericArgument arg)
         {
-            var role = await _roleService.GetRoleById(id);
+            var role = await _roleService.GetRoleById(arg.argument);
             var dto = _mapper.Map<RoleDTO>(role);
             return Ok(dto);
         }
@@ -45,7 +45,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateRole(string id, RoleDTO roleDto)
+        public async Task<IActionResult> UpdateRole(GenericArgument arg, RoleDTO roleDto)
         {
             var role = _mapper.Map<Role>(roleDto);
             var updated = await _roleService.UpdateRole(role);
@@ -54,9 +54,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteRole(string id)
+        public async Task<IActionResult> DeleteRole(GenericArgument arg)
         {
-            var deleted = await _roleService.DeleteRole(id);
+            var deleted = await _roleService.DeleteRole(arg.argument);
             return Ok(deleted);
         }
     }

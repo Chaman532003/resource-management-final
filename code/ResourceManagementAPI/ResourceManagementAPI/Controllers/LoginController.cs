@@ -29,11 +29,11 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetUserById(string id)
+        public async Task<IActionResult> GetUserById(GenericArgument arg)
         {
-            var user = await _loginService.GetUserById(id);
+            var user = await _loginService.GetUserById(arg.argument);
             if (user == null)
-                return NotFound($"User with ID {id} not found.");
+                return NotFound($"User with ID {arg.argument} not found.");
 
             var dto = _mapper.Map<UserDto>(user);
             return Ok(dto);
@@ -92,13 +92,14 @@ namespace ResourceManagementAPI.Controllers
 
         
         [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteUser(string id)
+        public async Task<IActionResult> DeleteUser(GenericArgument arg)
         {
-            var deleted = await _loginService.DeleteUser(id);
+            var deleted = await _loginService.DeleteUser(arg.argument);
             if (!deleted)
-                return NotFound($"User with ID {id} not found.");
+                return NotFound($"User with ID {arg.argument} not found.");
 
-            return Ok($"User with ID {id} deleted successfully.");
+            return Ok($"User with ID {arg.argument} deleted successfully.");
+
         }
     }
 }
