@@ -18,7 +18,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         System.Threading.Tasks.Task DeleteAsync(string id);
         System.Threading.Tasks.Task SaveAsync();
     }
-    }
+}
 
 
 
