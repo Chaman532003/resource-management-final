@@ -6,27 +6,23 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     public interface IEmployeeDetailsRepository
     {
         //  Profile
-        Task<Employee?> GetMyProfileAsync(string empId);
+        Task<Employee?> GetMyProfileAsync(EmployeeIdDto dto);
         Task<bool> UpdateMyProfileAsync(EmployeeProfileDto dto);
-
         Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
-        Task<bool> DeleteEmployeeAsync(string empId);
-
-        Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData);
-
-
+        Task<bool> DeleteEmployeeAsync(EmployeeIdDto dto);
+        Task<bool> UploadMyProfilePhotoAsync(ProfilePhotoUploadDto dto);
 
         //  Payslips
-        Task<IEnumerable<Payroll>> GetMyPayrollsAsync(string empId);
-        Task<Payroll?> GetMyPayslipByIdAsync(string empId, string payrollId);
-        Task<byte[]?> DownloadMyPayslipAsync(string empId, string payrollId);
+        Task<IEnumerable<Payroll>> GetMyPayrollsAsync(EmployeeIdDto dto);
+        Task<Payroll?> GetMyPayslipByIdAsync(PayslipRequestDto dto);
+        Task<byte[]?> DownloadMyPayslipAsync(PayslipRequestDto dto);
 
         //  Documents
-        Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(string empId);
-        Task<byte[]?> DownloadMyDocumentAsync(string empId, string documentType);
-        Task<bool> UploadMyDocumentAsync(string empId, string documentType, byte[] document);
+        Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(EmployeeIdDto dto);
+        Task<byte[]?> DownloadMyDocumentAsync(DocumentRequestDto dto);
+        Task<bool> UploadMyDocumentAsync(EmployeeDocumentUploadDto dto);
 
         //  Skills
-        Task<IEnumerable<EmployeeSkill>> GetMySkillsAsync(string empId);
+        Task<IEnumerable<EmployeeSkill>> GetMySkillsAsync(EmployeeIdDto dto);
     }
 }

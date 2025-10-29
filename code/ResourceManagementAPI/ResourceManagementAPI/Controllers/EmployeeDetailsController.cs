@@ -19,14 +19,15 @@ namespace ResourceManagementAPI.Controllers
             _mapper = mapper;
         }
 
-        [HttpGet("{empId}/profile")]
-        public async Task<IActionResult> GetMyProfile(string empId)
+        [HttpPost("profile/get")]
+        public async Task<IActionResult> GetMyProfile([FromBody] EmployeeIdDto dto)
         {
-            var employee = await _service.GetMyProfileAsync(empId);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var employee = await _service.GetMyProfileAsync(dto);
             if (employee == null) return NotFound();
 
-            var profileDto = _mapper.Map<EmployeeProfileDto>(employee);
-            return Ok(profileDto);
+            return Ok(employee);
         }
 
         [HttpPost("profile")]
@@ -35,100 +36,103 @@ namespace ResourceManagementAPI.Controllers
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
             var empId = await _service.CreateEmployeeAsync(dto);
-            return CreatedAtAction(nameof(GetMyProfile), new { empId }, new { EmpId = empId });
+            return Ok(new { EmpId = empId });
         }
 
-        [HttpDelete("{empId}")]
-        public async Task<IActionResult> DeleteEmployee(string empId)
-        {
-            var result = await _service.DeleteEmployeeAsync(empId);
-            return result ? NoContent() : NotFound();
-        }
-
-        [HttpPut("{empId}/profile")]
-        public async Task<IActionResult> UpdateMyProfile(string empId, [FromBody] EmployeeProfileDto dto)
+        [HttpPut("profile")]
+        public async Task<IActionResult> UpdateMyProfile([FromBody] EmployeeProfileDto dto)
         {
             if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            var result = await _service.UpdateMyProfileAsync(empId, dto);
+            var result = await _service.UpdateMyProfileAsync(dto);
             return result ? Ok() : BadRequest();
         }
 
-        [HttpPost("{empId}/profile/photo")]
-        public async Task<IActionResult> UploadMyProfilePhoto(string empId, IFormFile photo)
+        [HttpDelete("profile")]
+        public async Task<IActionResult> DeleteEmployee([FromBody] EmployeeIdDto dto)
         {
-            if (photo == null || photo.Length == 0) return BadRequest("No photo provided");
+            if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            using var memoryStream = new MemoryStream();
-            await photo.CopyToAsync(memoryStream);
-            var photoData = memoryStream.ToArray();
+            var result = await _service.DeleteEmployeeAsync(dto);
+            return result ? NoContent() : NotFound();
+        }
 
-            var result = await _service.UploadMyProfilePhotoAsync(empId, photoData);
+        [HttpPost("profile/photo")]
+        public async Task<IActionResult> UploadMyProfilePhoto([FromBody] ProfilePhotoUploadDto dto)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var result = await _service.UploadMyProfilePhotoAsync(dto);
             return result ? Ok() : BadRequest();
         }
 
-        [HttpGet("{empId}/payrolls")]
-        public async Task<IActionResult> GetMyPayrolls(string empId)
+        [HttpPost("payrolls")]
+        public async Task<IActionResult> GetMyPayrolls([FromBody] EmployeeIdDto dto)
         {
-            var payrolls = await _service.GetMyPayrollsAsync(empId);
-            var payrollDtos = _mapper.Map<IEnumerable<PayrollDto>>(payrolls);
-            return Ok(payrollDtos);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var payrolls = await _service.GetMyPayrollsAsync(dto);
+            return Ok(payrolls);
         }
 
-        [HttpGet("{empId}/payrolls/{payrollId}")]
-        public async Task<IActionResult> GetMyPayslipById(string empId, string payrollId)
+        [HttpPost("payrolls/get")]
+        public async Task<IActionResult> GetMyPayslipById([FromBody] PayslipRequestDto dto)
         {
-            var payroll = await _service.GetMyPayslipByIdAsync(empId, payrollId);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var payroll = await _service.GetMyPayslipByIdAsync(dto);
             if (payroll == null) return NotFound();
 
-            var payrollDto = _mapper.Map<PayrollDto>(payroll);
-            return Ok(payrollDto);
+            return Ok(payroll);
         }
 
-        [HttpGet("{empId}/payrolls/{payrollId}/download")]
-        public async Task<IActionResult> DownloadMyPayslip(string empId, string payrollId)
+        [HttpPost("payrolls/download")]
+        public async Task<IActionResult> DownloadMyPayslip([FromBody] PayslipRequestDto dto)
         {
-            var pdfData = await _service.DownloadMyPayslipAsync(empId, payrollId);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var pdfData = await _service.DownloadMyPayslipAsync(dto);
             if (pdfData == null) return NotFound();
 
-            return File(pdfData, "application/pdf", $"payslip_{payrollId}.pdf");
+            return File(pdfData, "application/pdf", $"payslip.pdf");
         }
 
-        [HttpGet("{empId}/documents")]
-        public async Task<IActionResult> GetMyDocuments(string empId)
+        [HttpPost("documents")]
+        public async Task<IActionResult> GetMyDocuments([FromBody] EmployeeIdDto dto)
         {
-            var documents = await _service.GetMyDocumentsAsync(empId);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var documents = await _service.GetMyDocumentsAsync(dto);
             return Ok(documents);
         }
 
-        [HttpGet("{empId}/documents/{documentType}/download")]
-        public async Task<IActionResult> DownloadMyDocument(string empId, string documentType)
+        [HttpPost("documents/download")]
+        public async Task<IActionResult> DownloadMyDocument([FromBody] DocumentRequestDto dto)
         {
-            var documentData = await _service.DownloadMyDocumentAsync(empId, documentType);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var documentData = await _service.DownloadMyDocumentAsync(dto);
             if (documentData == null) return NotFound();
 
-            return File(documentData, "application/octet-stream", $"{documentType}.pdf");
+            return File(documentData, "application/octet-stream", "document.pdf");
         }
 
-        [HttpPost("{empId}/documents/{documentType}")]
-        public async Task<IActionResult> UploadMyDocument(string empId, string documentType, IFormFile document)
+        [HttpPost("documents/upload")]
+        public async Task<IActionResult> UploadMyDocument([FromBody] EmployeeDocumentUploadDto dto)
         {
-            if (document == null || document.Length == 0) return BadRequest("No document provided");
+            if (!ModelState.IsValid) return BadRequest(ModelState);
 
-            using var memoryStream = new MemoryStream();
-            await document.CopyToAsync(memoryStream);
-            var documentData = memoryStream.ToArray();
-
-            var result = await _service.UploadMyDocumentAsync(empId, documentType, documentData);
+            var result = await _service.UploadMyDocumentAsync(dto);
             return result ? Ok() : BadRequest();
         }
 
-        [HttpGet("{empId}/skills")]
-        public async Task<IActionResult> GetMySkills(string empId)
+        [HttpPost("skills")]
+        public async Task<IActionResult> GetMySkills([FromBody] EmployeeIdDto dto)
         {
-            var skills = await _service.GetMySkillsAsync(empId);
-            var skillDtos = _mapper.Map<IEnumerable<SkillDto>>(skills);
-            return Ok(skillDtos);
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+
+            var skills = await _service.GetMySkillsAsync(dto);
+            return Ok(skills);
         }
     }
 }
