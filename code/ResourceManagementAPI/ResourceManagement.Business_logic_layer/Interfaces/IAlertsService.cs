@@ -7,7 +7,7 @@ using System.Text;
 using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
-{
+{ 
     public interface IAlertsService
     {
         Task<IEnumerable<Alert>> GetAllAlertsAsync();

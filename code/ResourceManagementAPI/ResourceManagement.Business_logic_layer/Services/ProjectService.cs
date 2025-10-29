@@ -1,44 +1,47 @@
-﻿using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Data_Access_Layer.Interfaces;
-using ResourceManagement.Data_Access_Layer.Models;
+﻿using AutoMapper;
+using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
+using ResourceManagement.Data_Access_Layer.Interfaces; 
+using Task = System.Threading.Tasks.Task;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
     public class ProjectService : IProjectService
     {
         private readonly IProjectRepository _repository;
+        private readonly IMapper _mapper;
 
-        public ProjectService(IProjectRepository repository)
+        public ProjectService(IProjectRepository repository, IMapper mapper)
         {
             _repository = repository;
+            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<Project>> GetAllAsync()
+        public async Task<IEnumerable<ProjectDto>> GetAllProjectsAsync()
         {
-            return await _repository.GetAllAsync();
+            var projects = await _repository.GetAllProjectsAsync();
+            return _mapper.Map<IEnumerable<ProjectDto>>(projects);
         }
 
-        public async Task<Project?> GetByAsync(string id)
+        public async Task<ProjectDto?> GetProjectByIdAsync(ProjectIdDto idDto)
         {
-            return await _repository.GetAsync(id);
+            var project = await _repository.GetProjectByIdAsync(idDto);
+            return _mapper.Map<ProjectDto?>(project);
         }
 
-        public async System.Threading.Tasks.Task AddAsync(Project project)
+        public async Task AddProjectAsync(ProjectDto projectDto)
         {
-            await _repository.AddAsync(project);
-            await _repository.SaveAsync();
+            await _repository.AddProjectAsync(projectDto);
         }
 
-        public async System.Threading.Tasks.Task UpdateAsync(Project project)
+        public async Task UpdateProjectAsync(ProjectDto projectDto)
         {
-            await _repository.UpdateAsync(project);
-            await _repository.SaveAsync();
+            await _repository.UpdateProjectAsync(projectDto);
         }
 
-        public async System.Threading.Tasks.Task DeleteAsync(string id)
+        public async Task DeleteProjectAsync(ProjectIdDto idDto)
         {
-            await _repository.DeleteAsync(id);
-            await _repository.SaveAsync();
+            await _repository.DeleteProjectAsync(idDto);
         }
     }
 }

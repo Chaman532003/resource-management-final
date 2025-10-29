@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.DTOs
 {
@@ -16,5 +12,10 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
         public DateOnly? StartDate { get; set; }
         public DateOnly? EndDate { get; set; }
         public string? Status { get; set; }
+    }
+
+    public class ProjectIdDto
+    {
+        public string ProjId { get; set; } = null!;
     }
 }
