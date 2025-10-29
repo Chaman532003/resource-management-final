@@ -60,15 +60,21 @@ namespace ResourceManagementAPI.Controllers
             if (dto == null || string.IsNullOrEmpty(dto.AssignmentId))
                 return BadRequest("AssignmentId is required.");
 
-            var existing = await _service.GetAssignmentByAssignmentIdAsync(new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId });
+            var existing = await _service.GetAssignmentByAssignmentIdAsync(
+                new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId }
+            );
+
             if (existing == null)
                 return NotFound("Assignment not found.");
 
-            _mapper.Map(dto, existing);
-
+            _mapper.Map(dto, existing); 
             var result = await _service.UpdateAssignmentByAssignmentIdAsync(existing);
-            return result ? Ok("Assignment updated successfully.") : BadRequest("Failed to update assignment.");
+
+            return result
+                ? Ok("Assignment updated successfully.")
+                : BadRequest("Failed to update assignment.");
         }
+
 
         [HttpDelete("delete")]
         public async Task<IActionResult> DeleteAssignmentByAssignmentId([FromBody] ProjectAssignmentRequest request)

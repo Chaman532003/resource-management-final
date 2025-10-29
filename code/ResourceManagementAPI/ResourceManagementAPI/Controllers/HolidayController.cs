@@ -27,7 +27,7 @@ namespace ResourceManagementAPI.Controllers
             return Ok(dtoList);
         }
 
-        [HttpGet("get-by-id")]
+        [HttpPost("get-by-id")]
         public async Task<IActionResult> GetHolidayByHolidayId([FromBody] HolidayRequest request)
         {
             if (request == null || string.IsNullOrEmpty(request.HolidayId))
@@ -37,23 +37,21 @@ namespace ResourceManagementAPI.Controllers
             if (holiday == null)
                 return NotFound("Holiday not found.");
 
-
             var dto = _mapper.Map<HolidayDto>(holiday);
             return Ok(dto);
         }
 
-        [HttpPost]
+        [HttpPost("add")]
         public async Task<IActionResult> AddHoliday([FromBody] HolidayDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
             var holiday = _mapper.Map<Holiday>(dto);
             var result = await _service.AddHolidayAsync(holiday);
 
-            return result ? Ok("Holiday added successfully") : BadRequest("Failed to add holiday");
+            return result ? Ok("Holiday added successfully.") : BadRequest("Failed to add holiday.");
         }
-
-
 
         [HttpPut("update")]
         public async Task<IActionResult> UpdateHolidayByHolidayId([FromBody] HolidayDto dto)
@@ -61,22 +59,15 @@ namespace ResourceManagementAPI.Controllers
             if (dto == null || string.IsNullOrEmpty(dto.HolidayId))
                 return BadRequest("HolidayId is required.");
 
-            var request = new HolidayRequest { HolidayId = dto.HolidayId };
-
-            var existing = await _service.GetHolidayByHolidayIdAsync(request);
+            var existing = await _service.GetHolidayByHolidayIdAsync(new HolidayRequest { HolidayId = dto.HolidayId });
             if (existing == null)
                 return NotFound("Holiday not found.");
 
-
-            _mapper.Map(dto, existing);
-
+            _mapper.Map(dto, existing); 
             var result = await _service.UpdateHolidayByHolidayIdAsync(existing);
 
-            return result
-                ? Ok("Holiday updated successfully.")
-                : BadRequest("Failed to update holiday.");
+            return result ? Ok("Holiday updated successfully.") : BadRequest("Failed to update holiday.");
         }
-
 
 
         [HttpDelete("delete")]
@@ -87,10 +78,7 @@ namespace ResourceManagementAPI.Controllers
 
             var result = await _service.DeleteHolidayByHolidayIdAsync(request);
 
-            return result
-                ? Ok("Holiday deleted successfully.")
-                : NotFound("Holiday not found.");
-
+            return result ? Ok("Holiday deleted successfully.") : NotFound("Holiday not found.");
         }
     }
 }

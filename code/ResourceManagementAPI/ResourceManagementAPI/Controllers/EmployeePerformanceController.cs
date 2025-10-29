@@ -56,6 +56,7 @@ namespace ResourceManagementAPI.Controllers
             return CreatedAtAction(nameof(GetPerformanceById), new { id = entity.EmpPerfId }, dto);
         }
 
+
         [HttpPut("update")]
         public async Task<IActionResult> UpdateEmployeePerformanceByPerformanceId([FromBody] EmployeePerformanceDto dto)
         {
@@ -74,7 +75,8 @@ namespace ResourceManagementAPI.Controllers
 
             return Ok("Performance updated successfully.");
         }
-        
+
+
         [HttpDelete("delete/{id}")]
         public async Task<IActionResult> DeletePerformance(string id)
         {

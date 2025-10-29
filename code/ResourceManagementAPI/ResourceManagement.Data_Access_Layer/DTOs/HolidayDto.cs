@@ -8,8 +8,8 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
 {
     public class HolidayDto
     {
-        public string HolidayId { get; set; } = null!;
-        public string HolidayName { get; set; } = null!;
+        public string? HolidayId { get; set; } 
+        public string? HolidayName { get; set; } 
         public DateOnly HolidayDate { get; set; }
         public string? Country { get; set; }
         public string? CreatedBy { get; set; }
