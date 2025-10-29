@@ -28,17 +28,17 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(string id)
+        public async Task<IActionResult> GetById(GenericArgument arg)
         {
-            var result = await _payrollService.GetPayRollByIdAsync(id);
+            var result = await _payrollService.GetPayRollByIdAsync(arg.argument);
             if (result == null) return NotFound();
             return Ok(result);
         }
 
         [HttpGet("employee/{employeeId}")]
-        public async Task<IActionResult> GetByEmployee(string employeeId)
+        public async Task<IActionResult> GetByEmployee(GenericArgument arg)
         {
-            var result = await _payrollService.GetPayRollByEmployeeIdAsync(employeeId);
+            var result = await _payrollService.GetPayRollByEmployeeIdAsync(arg.argument);
             return Ok(result);
         }
 
@@ -51,7 +51,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(string id, [FromBody] PayrollDto dto)
+        public async Task<IActionResult> Update([FromBody] PayrollDto dto)
         {
             var entity = _mapper.Map<Payroll>(dto);
             var result = await _payrollService.UpdatePayRollAsync(entity);
@@ -59,9 +59,9 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(string id)
+        public async Task<IActionResult> Delete(GenericArgument arg)
         {
-            await _payrollService.DeletePayRollAsync(id);
+            await _payrollService.DeletePayRollAsync(arg.argument);
             return NoContent();
         }
     }
