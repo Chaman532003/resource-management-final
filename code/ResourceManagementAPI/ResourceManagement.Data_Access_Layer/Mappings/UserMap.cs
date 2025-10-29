@@ -1,12 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using AutoMapper;
+using ResourceManagement.Data_Access_Layer.DTOs;
+using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagement.Data_Access_Layer.Mappings
 {
-    internal class UserMap
+    public class UserMap : Profile
     {
+        public UserMap()
+        {
+            
+            CreateMap<User, UserDto>().ReverseMap();
+
+           
+            CreateMap<User, UserLoginDto>().ReverseMap();
+        }
     }
 }

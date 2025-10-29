@@ -7,7 +7,7 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
         Task<IEnumerable<User>> GetAllUsers();
         Task<User> GetUserById(string id);
         Task<User> AddUser(User user);
-        Task<User> UpdateUser(string id, User user);
+        Task<User> UpdateUser(User user);
         Task<bool> DeleteUser(string id);
     }
 }

@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ResourceManagement.Data_Access_Layer.DTOs
+﻿namespace ResourceManagement.Data_Access_Layer.DTOs
 {
-    internal class UserLoginDTO
+    public class UserLoginDto
     {
+        public string? Email { get; set; }
+        public string? EmpId { get; set; }
+        public string Password { get; set; } = null!;
     }
 }
