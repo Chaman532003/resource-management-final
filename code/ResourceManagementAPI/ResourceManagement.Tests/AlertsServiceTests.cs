@@ -48,7 +48,7 @@ namespace ResourceManagement.Tests
             var request = new AlertRequest { AlertId = "A1" };
             var alert = new Alert { AlertId = "A1", EmployeeId = "EMP001", AlertType = "Info", Message = "Test Alert 1" };
 
-            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request)).ReturnsAsync(alert);
+            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request.AlertId)).ReturnsAsync(alert);
 
             // Act
             var result = await _service.GetAlertByAlertIdAsync(request);
@@ -64,7 +64,7 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var request = new AlertRequest { AlertId = "INVALID" };
-            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request)).ReturnsAsync((Alert?)null);
+            _mockRepository.Setup(r => r.GetAlertByAlertIdAsync(request.AlertId)).ReturnsAsync((Alert?)null);
 
             // Act
             var result = await _service.GetAlertByAlertIdAsync(request);
@@ -77,7 +77,7 @@ namespace ResourceManagement.Tests
         public async Task AddAlertAsync_ValidAlert_ReturnsTrue()
         {
             // Arrange
-            var alert = new Alert
+            var alert = new AlertsDto
             {
                 AlertId = "A3",
                 EmployeeId = "EMP003",
@@ -100,7 +100,7 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var request = new AlertRequest { AlertId = "A1" };
-            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request)).ReturnsAsync(true);
+            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request.AlertId)).ReturnsAsync(true);
 
             // Act
             var result = await _service.DeleteAlertByAlertIdAsync(request);
@@ -114,7 +114,7 @@ namespace ResourceManagement.Tests
         {
             // Arrange
             var request = new AlertRequest { AlertId = "INVALID" };
-            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request)).ReturnsAsync(false);
+            _mockRepository.Setup(r => r.DeleteAlertByAlertIdAsync(request.AlertId)).ReturnsAsync(false);
 
             // Act
             var result = await _service.DeleteAlertByAlertIdAsync(request);

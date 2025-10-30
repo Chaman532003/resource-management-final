@@ -47,12 +47,11 @@ namespace ResourceManagementAPI.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var entity = _mapper.Map<EmployeePerformance>(dto);
-            var result = await _service.AddEmployeePerformanceAsync(entity);
-            if (!result)
+            var result = await _service.AddEmployeePerformanceAsync(dto);
+            if (result==null)
                 return BadRequest();
 
-            return CreatedAtAction(nameof(GetPerformanceById), new { id = entity.EmpPerfId }, dto);
+            return CreatedAtAction(nameof(GetPerformanceById), new { id = dto.EmpPerfId }, dto);
         }
 
         [HttpPut("update")]
@@ -61,12 +60,9 @@ namespace ResourceManagementAPI.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var existing = await _service.GetEmployeePerformanceByPerformanceIdAsync(new EmployeePerformanceRequest { EmpPerfId = dto.EmpPerfId });
-            if (existing == null)
+            if (dto == null)
                 return NotFound();
-
-            _mapper.Map(dto, existing);
-            var result = await _service.UpdateEmployeePerformanceByPerformanceIdAsync(existing);
+            var result = await _service.UpdateEmployeePerformanceByPerformanceIdAsync(dto);
             return result ? Ok() : BadRequest();
         }
 

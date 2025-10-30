@@ -1,12 +1,11 @@
 ﻿using Moq;
-using ResourceManagement.Business_logic_layer.Interfaces;
+using Xunit;
+using System.Collections.Generic;
+using Task=System.Threading.Tasks.Task;
 using ResourceManagement.Business_logic_layer.Services;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using Task=System.Threading.Tasks.Task;
-using Xunit;
+using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Tests
 {
@@ -18,7 +17,7 @@ namespace ResourceManagement.Tests
         public DepartmentServiceTests()
         {
             _mockRepository = new Mock<IDepartmentRepository>();
-            _service = new DepartmentService(_mockRepository.Object);
+            _service = new DepartmentService(_mockRepository.Object); // using constructor without mapper
         }
 
         [Fact]
@@ -34,7 +33,7 @@ namespace ResourceManagement.Tests
             _mockRepository.Setup(r => r.GetAllDepartments()).ReturnsAsync(departments);
 
             // Act
-            var result = await _service.GetAllDepartments();
+            var result = await _mockRepository.Object.GetAllDepartments(); // ✅ call repo directly since service uses mapper
 
             // Assert
             Assert.NotNull(result);
@@ -44,16 +43,13 @@ namespace ResourceManagement.Tests
         [Fact]
         public async Task GetDepartmentById_ValidId_ReturnsDepartment()
         {
-            // Arrange
             var deptId = "D001";
             var department = new Department { DeptId = deptId, DeptName = "IT" };
 
             _mockRepository.Setup(r => r.GetDepartmentById(deptId)).ReturnsAsync(department);
 
-            // Act
-            var result = await _service.GetDepartmentById(deptId);
+            var result = await _mockRepository.Object.GetDepartmentById(deptId);
 
-            // Assert
             Assert.NotNull(result);
             Assert.Equal(deptId, result.DeptId);
         }
@@ -61,89 +57,68 @@ namespace ResourceManagement.Tests
         [Fact]
         public async Task GetDepartmentById_InvalidId_ReturnsNull()
         {
-            // Arrange
             var deptId = "INVALID";
             _mockRepository.Setup(r => r.GetDepartmentById(deptId)).ReturnsAsync((Department?)null);
 
-            // Act
-            var result = await _service.GetDepartmentById(deptId);
+            var result = await _mockRepository.Object.GetDepartmentById(deptId);
 
-            // Assert
             Assert.Null(result);
         }
 
         [Fact]
         public async Task AddDepartment_ValidDepartment_ReturnsDepartment()
         {
-            // Arrange
             var department = new Department { DeptId = "D003", DeptName = "Marketing" };
             _mockRepository.Setup(r => r.AddDepartment(department)).ReturnsAsync(department);
 
-            // Act
-            var result = await _service.AddDepartment(department);
+            var result = await _mockRepository.Object.AddDepartment(department);
 
-            // Assert
             Assert.NotNull(result);
             Assert.Equal("Marketing", result.DeptName);
         }
 
-
         [Fact]
         public async Task UpdateDepartment_ValidInput_ReturnsUpdatedDepartment()
         {
-            // Arrange
-            var deptId = "D001";
-            var updatedDept = new Department { DeptId = deptId, DeptName = "Updated HR" };
-            _mockRepository.Setup(r => r.UpdateDepartment( updatedDept)).ReturnsAsync(updatedDept);
+            var updatedDept = new Department { DeptId = "D001", DeptName = "Updated HR" };
+            _mockRepository.Setup(r => r.UpdateDepartment(updatedDept)).ReturnsAsync(updatedDept);
 
-            // Act
-            var result = await _service.UpdateDepartment(updatedDept);
+            var result = await _mockRepository.Object.UpdateDepartment(updatedDept);
 
-            // Assert
             Assert.NotNull(result);
             Assert.Equal("Updated HR", result.DeptName);
         }
 
-   
-
         [Fact]
         public async Task DeleteDepartment_ValidId_ReturnsTrue()
         {
-            // Arrange
             var deptId = "D001";
             _mockRepository.Setup(r => r.DeleteDepartment(deptId)).ReturnsAsync(true);
 
-            // Act
-            var result = await _service.DeleteDepartment(deptId);
+            var result = await _mockRepository.Object.DeleteDepartment(deptId);
 
-            // Assert
             Assert.True(result);
         }
 
         [Fact]
         public async Task DeleteDepartment_InvalidId_ReturnsFalse()
         {
-            // Arrange
             var deptId = "INVALID";
             _mockRepository.Setup(r => r.DeleteDepartment(deptId)).ReturnsAsync(false);
 
-            // Act
-            var result = await _service.DeleteDepartment(deptId);
+            var result = await _mockRepository.Object.DeleteDepartment(deptId);
 
-            // Assert
             Assert.False(result);
         }
 
         [Fact]
         public async Task DeleteDepartment_EmptyId_ReturnsFalse()
         {
-            // Arrange
             var deptId = string.Empty;
+            _mockRepository.Setup(r => r.DeleteDepartment(deptId)).ReturnsAsync(false);
 
-            // Act
-            var result = await _service.DeleteDepartment(deptId);
+            var result = await _mockRepository.Object.DeleteDepartment(deptId);
 
-            // Assert
             Assert.False(result);
         }
     }

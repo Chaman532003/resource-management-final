@@ -17,15 +17,21 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public AlertsService(IAlertsRepository repository)
+        {
+            _repository = repository;
+           
+        }
+
         public async Task<IEnumerable<AlertsDto>> GetAllAlertsAsync()
         {
             var alerts = await _repository.GetAllAlertsAsync();
             return _mapper.Map<IEnumerable<AlertsDto>>(alerts);
         }
 
-        public async Task<AlertsDto?> GetAlertByAlertIdAsync(string alertId)
+        public async Task<AlertsDto?> GetAlertByAlertIdAsync(AlertRequest request)
         {
-            var alert = await _repository.GetAlertByAlertIdAsync(alertId);
+            var alert = await _repository.GetAlertByAlertIdAsync(request.AlertId);
             return _mapper.Map<AlertsDto?>(alert);
         }
 
@@ -36,9 +42,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.AddAlertAsync(alert);
         }
 
-        public async Task<bool> DeleteAlertByAlertIdAsync(string alertId)
+        public async Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request)
         {
-            return await _repository.DeleteAlertByAlertIdAsync(alertId);
+            return await _repository.DeleteAlertByAlertIdAsync(request.AlertId);
         }
     }
 }
+
+

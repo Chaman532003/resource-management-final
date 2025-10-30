@@ -22,43 +22,54 @@ namespace ResourceManagementAPI.Controllers
             return Ok(result);
         }
 
-
         [HttpGet("payroll")]
-        public async Task<IActionResult> GetById(GenericArgument arg)
+        public async Task<IActionResult> GetById([FromBody] GenericArgument arg)
         {
-            var result = await _payrollService.GetPayRollByIdAsync(arg.argument);
-            if (result == null) return NotFound();
+            var result = await _payrollService.GetPayRollByIdAsync(arg);
+            if (result == null)
+                return NotFound($"Payroll with ID {arg.argument} not found.");
+
             return Ok(result);
         }
 
-
         [HttpGet("employee-payroll")]
-        public async Task<IActionResult> GetByEmployee(GenericArgument arg)
+        public async Task<IActionResult> GetByEmployee([FromBody] GenericArgument arg)
         {
-            var result = await _payrollService.GetPayRollByEmployeeIdAsync(arg.argument);
+            var result = await _payrollService.GetPayRollByEmployeeIdAsync(arg);
             return Ok(result);
         }
 
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] PayrollDto dto)
         {
-            var result = await _payrollService.CreatePayRollAsync(dto);
-            return CreatedAtAction(nameof(GetById), new { id = result.PayrollId }, result);
+
+            if (dto == null)
+                return BadRequest("Invalid payroll data.");
+
+            var created = await _payrollService.CreatePayRollAsync(dto);
+            return CreatedAtAction(nameof(GetById), new { id = created.PayrollId }, created);
+
         }
 
         [HttpPut("payroll")]
         public async Task<IActionResult> Update([FromBody] PayrollDto dto)
         {
-            var result = await _payrollService.UpdatePayRollAsync(dto);
-            return Ok(result);
+
+            var updated = await _payrollService.UpdatePayRollAsync(dto);
+            if (updated == null)
+                return NotFound($"Payroll with ID {dto.PayrollId} not found.");
+
+            return Ok(updated);
         }
 
-
         [HttpDelete("payroll")]
-        public async Task<IActionResult> Delete(GenericArgument arg)
+        public async Task<IActionResult> Delete([FromBody] GenericArgument arg)
         {
-            await _payrollService.DeletePayRollAsync(arg.argument);
-            return NoContent();
+            var deleted = await _payrollService.DeletePayRollAsync(arg);
+            if (!deleted)
+                return NotFound($"Payroll with ID {arg.argument} not found.");
+
+            return Ok($"Payroll with ID {arg.argument} deleted successfully.");
         }
     }
 }

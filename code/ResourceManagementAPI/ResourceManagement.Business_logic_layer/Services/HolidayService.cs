@@ -16,6 +16,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             _repository = repository;
             _mapper = mapper;
         }
+        public HolidayService(IHolidayRepository repository)
+        {
+            _repository = repository;
+            
+        }
 
         public async Task<IEnumerable<HolidayDto>> GetAllHolidaysAsync()
         {

@@ -17,6 +17,12 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public RoleService(IRoleRepository roleRepository)
+        {
+            _roleRepository = roleRepository;
+           
+        }
+
         public async Task<RoleDTO> AddRole(RoleDTO roleDto)
         {
             var role = _mapper.Map<Role>(roleDto);
@@ -24,9 +30,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return _mapper.Map<RoleDTO>(added);
         }
 
-        public async Task<bool> DeleteRole(string id)
+        public async Task<bool> DeleteRole(GenericArgument argument)
         {
-            return await _roleRepository.DeleteRole(id);
+            return await _roleRepository.DeleteRole(argument.argument);
         }
 
         public async Task<IEnumerable<RoleDTO>> GetAllRoles()
@@ -35,9 +41,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return _mapper.Map<IEnumerable<RoleDTO>>(roles);
         }
 
-        public async Task<RoleDTO> GetRoleById(string id)
+        public async Task<RoleDTO> GetRoleById(GenericArgument argument)
         {
-            var role = await _roleRepository.GetRoleById(id);
+            var role = await _roleRepository.GetRoleById(argument.argument);
             return _mapper.Map<RoleDTO>(role);
         }
 

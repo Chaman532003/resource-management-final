@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
-    internal class EmployeeSkillRepository : IEmployeeSkillRepository
+    public class EmployeeSkillRepository : IEmployeeSkillRepository
     {
         private readonly ResourceManagementDbContext _context;
 

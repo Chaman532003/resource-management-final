@@ -16,6 +16,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             _employeeSkillRepository = employeeSkillRepository;
             _mapper = mapper;
         }
+        public EmployeeSkillService(IEmployeeSkillRepository employeeSkillRepository)
+        {
+            _employeeSkillRepository = employeeSkillRepository;
+          
+        }
 
         public async Task<IEnumerable<EmployeeSkillDto>> GetAllEmployeeSkills()
         {

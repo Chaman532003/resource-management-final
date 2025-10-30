@@ -17,6 +17,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public DepartmentService(IDepartmentRepository departmentRepository)
+        {
+            _departmentRepository = departmentRepository;
+          
+        }
         public async Task<IEnumerable<DepartmentDTO>> GetAllDepartments()
         {
             var departments = await _departmentRepository.GetAllDepartments();

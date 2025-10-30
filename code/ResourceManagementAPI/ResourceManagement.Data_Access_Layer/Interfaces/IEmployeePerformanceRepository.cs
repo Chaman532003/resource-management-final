@@ -11,9 +11,9 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     public interface IEmployeePerformanceRepository
     {
         Task<IEnumerable<EmployeePerformance>> GetAllEmployeePerformancesAsync();
-        Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(string id);
+        Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest dto);
         Task<EmployeePerformance>  AddEmployeePerformanceAsync(EmployeePerformance performance);
         Task<bool> UpdateEmployeePerformanceByPerformanceIdAsync(EmployeePerformance performance);
-        Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(string id );
+        Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest dto );
     }
 }

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
-    internal class SkillMasterRepository : ISkillMasterRepository
+    public class SkillMasterRepository : ISkillMasterRepository
     {
         private readonly ResourceManagementDbContext _context;
 

@@ -1,198 +1,135 @@
-﻿using Moq;
-using ResourceManagement.Business_logic_layer.Services;
-using ResourceManagement.Business_Logic_Layer.Services.Implementations;
+﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
 using ResourceManagement.Data_Access_Layer.Repositories;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Task=System.Threading.Tasks.Task;
 using Xunit;
-using Task = System.Threading.Tasks.Task;
 
-namespace ResourceManagement.Tests
+namespace ResourceManagement.Tests.Repositories
 {
-    public class PayRollTest
+    public class PayrollRepositoryTests
     {
-        private readonly Mock<IPayRollRepository> _mockRepository;
-        private readonly PayRollService _service;
+        private readonly ResourceManagementDbContext _context;
+        private readonly IPayRollRepository _repository;
 
-        public PayRollTest()
+        public PayrollRepositoryTests()
         {
-            _mockRepository = new Mock<IPayRollRepository>();
-            _service = new PayRollService(_mockRepository.Object);
+            var options = new DbContextOptionsBuilder<ResourceManagementDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            _context = new ResourceManagementDbContext(options);
+            _repository = new PayRollRepository(_context);
         }
 
         [Fact]
-        public async Task GetAllAsync_ReturnsPayrollList()
+        public async Task CreatePayRoll_ShouldAddPayrollRecord()
         {
             // Arrange
-            var sortColumn = "NetPay";
-            var sortOrder = "asc";
-            var payrolls = new List<Payroll>
+            var payroll = new Payroll
             {
-                new Payroll { PayrollId = "PAY001", EmployeeId = "EMP001", NetPay = 50000 },
-                new Payroll { PayrollId = "PAY002", EmployeeId = "EMP002", NetPay = 60000 }
-            };
-
-            _mockRepository.Setup(r => r.GetAllPayRollAsync())
-                           .ReturnsAsync(payrolls);
-
-            // Act
-            var result = await _service.GetAllPayRollAsync();
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal(2, result.Count());
-        }
-
-        [Fact]
-        public async Task GetAllAsync_NoData_ReturnsEmptyList()
-        {
-            _mockRepository.Setup(r => r.GetAllPayRollAsync())
-                           .ReturnsAsync(new List<Payroll>());
-
-            var result = await _service.GetAllPayRollAsync();
-
-            Assert.Empty(result);
-        }
-
-        [Fact]
-        public async Task GetByIdAsync_ValidId_ReturnsPayroll()
-        {
-            var payrollId = "PAY001";
-            var payroll = new Payroll { PayrollId = payrollId, EmployeeId = "EMP001", NetPay = 45000 };
-
-            _mockRepository.Setup(r => r.GetPayRollByIdAsync(payrollId))
-                           .ReturnsAsync(payroll);
-
-            var result = await _service.GetPayRollByIdAsync(payrollId);
-
-            Assert.NotNull(result);
-            Assert.Equal(payrollId, result!.PayrollId);
-        }
-
-        [Fact]
-        public async Task GetByIdAsync_InvalidId_ReturnsNull()
-        {
-            _mockRepository.Setup(r => r.GetPayRollByIdAsync("INVALID"))
-                           .ReturnsAsync((Payroll?)null);
-
-            var result = await _service.GetPayRollByIdAsync("INVALID");
-
-            Assert.Null(result);
-        }
-
-        [Fact]
-        public async Task GetByEmployeeIdAsync_ValidEmployee_ReturnsList()
-        {
-            var employeeId = "EMP001";
-            var payrolls = new List<Payroll>
-            {
-                new Payroll { PayrollId = "PAY001", EmployeeId = employeeId },
-                new Payroll { PayrollId = "PAY002", EmployeeId = employeeId }
-            };
-
-            _mockRepository.Setup(r => r.GetPayRollByEmployeeIdAsync(employeeId))
-                           .ReturnsAsync(payrolls);
-
-            var result = await _service.GetPayRollByEmployeeIdAsync(employeeId);
-
-            Assert.NotNull(result);
-            Assert.Equal(2, result.Count());
-        }
-
-        [Fact]
-        public async Task GetByEmployeeIdAsync_NoMatches_ReturnsEmptyList()
-        {
-            _mockRepository.Setup(r => r.GetPayRollByEmployeeIdAsync(It.IsAny<string>()))
-                           .ReturnsAsync(new List<Payroll>());
-
-            var result = await _service.GetPayRollByEmployeeIdAsync("UNKNOWN");
-
-            Assert.Empty(result);
-        }
-
-        [Fact]
-        public async Task AddAsync_ValidEntity_ReturnsCreatedPayroll()
-        {
-            var newPayroll = new Payroll
-            {
-                PayrollId = "PAY999",
-                EmployeeId = "EMP100",
+                PayrollId = "P001",
+                EmployeeId = "E001",
                 BasicSalary = 40000,
-                NetPay = 38000
+                Bonus = 5000,
+                Deductions = 2000,
+               
             };
 
-            _mockRepository.Setup(r => r.CreatePayRollAsync(newPayroll))
-                           .ReturnsAsync(newPayroll);
-
-            var result = await _service.CreatePayRollAsync(newPayroll);
-
-            Assert.NotNull(result);
-            Assert.Equal("PAY999", result.PayrollId);
-        }
-
-        [Fact]
-        public async Task UpdateAsync_ValidEntity_ReturnsUpdatedPayroll()
-        {
-            // Arrange
-            var payrollId = "PAY001";
-            var existing = new Payroll { PayrollId = payrollId, BasicSalary = 35000 };
-            var updated = new Payroll { PayrollId = payrollId, BasicSalary = 40000 };
-
-            _mockRepository.Setup(r => r.GetPayRollByIdAsync(payrollId))
-                           .ReturnsAsync(existing);
-
-            _mockRepository.Setup(r => r.UpdatePayRollAsync(updated))
-                           .ReturnsAsync(updated);
-
             // Act
-            var result = await _service.UpdatePayRollAsync(updated);
+            await _repository.CreatePayRollAsync(payroll);
+            var result = await _repository.GetPayRollByIdAsync("P001");
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(40000, result.BasicSalary);
+            Assert.Equal("E001", result.EmployeeId);
+           
         }
 
         [Fact]
-        public async Task UpdateAsync_InvalidId_ReturnsNull()
+        public async Task UpdatePayRoll_ShouldModifyExistingRecord()
         {
-            var invalid = new Payroll { PayrollId = "INVALID" };
+            // Arrange
+            var payroll = new Payroll
+            {
+                PayrollId = "P002",
+                EmployeeId = "E002",
+                BasicSalary = 30000,
+                Bonus = 2000,
+                Deductions = 1000,
+                
+            };
+            await _repository.CreatePayRollAsync(payroll);
 
-            _mockRepository.Setup(r => r.UpdatePayRollAsync(invalid))
-                           .ReturnsAsync((Payroll?)null);
+            payroll.Bonus = 4000;
+          
 
-            var result = await _service.UpdatePayRollAsync(invalid);
+            // Act
+            await _repository.UpdatePayRollAsync(payroll);
+            var updated = await _repository.GetPayRollByIdAsync("P002");
 
-            Assert.Null(result);
+            // Assert
+            Assert.NotNull(updated);
+            Assert.Equal(4000, updated.Bonus);
+          
         }
 
         [Fact]
-        public async Task DeleteAsync_ValidId_ReturnsDeletedPayroll()
+        public async Task DeletePayRoll_ShouldRemoveRecord()
         {
-            var payrollId = "PAY001";
-            var deleted = new Payroll { PayrollId = payrollId, EmployeeId = "EMP001" };
+            // Arrange
+            var payroll = new Payroll
+            {
+                PayrollId = "P003",
+                EmployeeId = "E003",
+                BasicSalary = 50000,
+                Bonus = 3000,
+                Deductions = 1000,
+               
+            };
+            await _repository.CreatePayRollAsync(payroll);
 
-            _mockRepository.Setup(r => r.DeletePayRollAsync(payrollId))
-                           .ReturnsAsync(deleted);
+            // Act
+            await _repository.DeletePayRollAsync("P003");
+            var deleted = await _repository.GetPayRollByIdAsync("P003");
 
-            var result = await _service.DeletePayRollAsync(payrollId);
+            // Assert
+            Assert.Null(deleted);
+        }
 
+        [Fact]
+        public async Task GetPayRollByEmployeeId_ShouldReturnAllRecordsForEmployee()
+        {
+            // Arrange
+            var payroll1 = new Payroll
+            {
+                PayrollId = "P004",
+                EmployeeId = "E004",
+                BasicSalary = 25000,
+                Bonus = 2000,
+                Deductions = 500,
+                
+            };
+            var payroll2 = new Payroll
+            {
+                PayrollId = "P005",
+                EmployeeId = "E004",
+                BasicSalary = 27000,
+                Bonus = 3000,
+                Deductions = 1000,
+                
+            };
+
+            await _repository.CreatePayRollAsync(payroll1);
+            await _repository.CreatePayRollAsync(payroll2);
+
+            // Act
+            var result = await _repository.GetPayRollByEmployeeIdAsync("E004");
+
+            // Assert
             Assert.NotNull(result);
-            Assert.Equal(payrollId, result.PayrollId);
-        }
-
-        [Fact]
-        public async Task DeleteAsync_InvalidId_ReturnsNull()
-        {
-            _mockRepository.Setup(r => r.DeletePayRollAsync("INVALID"))
-                           .ReturnsAsync((Payroll?)null);
-
-            var result = await _service.DeletePayRollAsync("INVALID");
-
-            Assert.Null(result);
+            Assert.Equal(2, result.Count());
         }
     }
 }

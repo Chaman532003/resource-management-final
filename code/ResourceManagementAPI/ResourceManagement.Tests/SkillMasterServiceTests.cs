@@ -1,144 +1,160 @@
-﻿using Moq;
-using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Business_logic_layer.Services;
+﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
+using ResourceManagement.Data_Access_Layer.Repositories;
 using System.Collections.Generic;
-using Task = System.Threading.Tasks.Task;
+using System.Linq;
+using Task=System.Threading.Tasks.Task;
 using Xunit;
 
 namespace ResourceManagement.Tests
 {
-    public class SkillMasterServiceTests
+    public class SkillMasterRepositoryTests
     {
-        private readonly Mock<ISkillMasterRepository> _mockRepository;
-        private readonly SkillMasterService _service;
-
-        public SkillMasterServiceTests()
+        private async Task<ResourceManagementDbContext> GetDbContextAsync()
         {
-            _mockRepository = new Mock<ISkillMasterRepository>();
-            _service = new SkillMasterService(_mockRepository.Object);
+            var options = new DbContextOptionsBuilder<ResourceManagementDbContext>()
+                .UseInMemoryDatabase(databaseName: System.Guid.NewGuid().ToString())
+                .Options;
+
+            var context = new ResourceManagementDbContext(options);
+            await context.Database.EnsureCreatedAsync();
+            return context;
         }
 
         [Fact]
-        public async Task GetAllSkills_ReturnsListOfSkills()
+        public async Task AddSkill_ShouldAddSkill()
         {
             // Arrange
-            var skills = new List<SkillMaster>
-            {
-                new SkillMaster { SkillId = "S001", SkillName = "C#" },
-                new SkillMaster { SkillId = "S002", SkillName = "Angular" }
-            };
+            var context = await GetDbContextAsync();
+            var repo = new SkillMasterRepository(context);
 
-            _mockRepository.Setup(r => r.GetAllSkills()).ReturnsAsync(skills);
+            var skill = new SkillMaster { SkillId = "S001", SkillName = "C#", Category = "Backend" };
 
             // Act
-            var result = await _service.GetAllSkills();
+            var result = await repo.AddSkill(skill);
+            var added = await context.SkillMasters.FindAsync("S001");
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(2, ((List<SkillMaster>)result).Count);
+            Assert.Equal("C#", added.SkillName);
         }
 
         [Fact]
-        public async Task GetSkillById_ValidId_ReturnsSkill()
+        public async Task GetAllSkills_ShouldReturnAllSkills()
         {
             // Arrange
-            var skillId = "S001";
-            var skill = new SkillMaster { SkillId = skillId, SkillName = "React" };
+            var context = await GetDbContextAsync();
+            context.SkillMasters.AddRange(
+                new SkillMaster { SkillId = "S001", SkillName = "Java" },
+                new SkillMaster { SkillId = "S002", SkillName = "React" }
+            );
+            await context.SaveChangesAsync();
 
-            _mockRepository.Setup(r => r.GetSkillById(skillId)).ReturnsAsync(skill);
+            var repo = new SkillMasterRepository(context);
 
             // Act
-            var result = await _service.GetSkillById(skillId);
+            var result = await repo.GetAllSkills();
+
+            // Assert
+            Assert.Equal(2, result.Count());
+        }
+
+        [Fact]
+        public async Task GetSkillById_ShouldReturnCorrectSkill()
+        {
+            // Arrange
+            var context = await GetDbContextAsync();
+            context.SkillMasters.Add(new SkillMaster { SkillId = "S010", SkillName = "Angular" });
+            await context.SaveChangesAsync();
+
+            var repo = new SkillMasterRepository(context);
+
+            // Act
+            var result = await repo.GetSkillById("S010");
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal(skillId, result.SkillId);
+            Assert.Equal("Angular", result.SkillName);
         }
 
         [Fact]
-        public async Task GetSkillById_InvalidId_ReturnsNull()
+        public async Task GetSkillById_InvalidId_ShouldReturnNull()
         {
             // Arrange
-            var skillId = "INVALID";
-            _mockRepository.Setup(r => r.GetSkillById(skillId)).ReturnsAsync((SkillMaster?)null);
+            var context = await GetDbContextAsync();
+            var repo = new SkillMasterRepository(context);
 
             // Act
-            var result = await _service.GetSkillById(skillId);
+            var result = await repo.GetSkillById("INVALID");
 
             // Assert
             Assert.Null(result);
         }
 
         [Fact]
-        public async Task AddSkill_ValidSkill_ReturnsSkill()
+        public async Task UpdateSkill_ShouldUpdateExistingSkill()
         {
             // Arrange
-            var skill = new SkillMaster { SkillId = "S003", SkillName = "Python" };
-            _mockRepository.Setup(r => r.AddSkill(skill)).ReturnsAsync(skill);
+            var context = await GetDbContextAsync();
+            var skill = new SkillMaster { SkillId = "S100", SkillName = "Old Name", Category = "Test" };
+            context.SkillMasters.Add(skill);
+            await context.SaveChangesAsync();
+
+            var repo = new SkillMasterRepository(context);
+            skill.SkillName = "Updated Name";
 
             // Act
-            var result = await _service.AddSkill(skill);
+            var result = await repo.UpdateSkill(skill);
+            var updated = await context.SkillMasters.FindAsync("S100");
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal("Python", result.SkillName);
+            Assert.Equal("Updated Name", updated.SkillName);
         }
 
         [Fact]
-        public async Task UpdateSkill_ValidInput_ReturnsUpdatedSkill()
+        public async Task UpdateSkill_InvalidId_ShouldReturnNull()
         {
             // Arrange
-            var skillId = "S001";
-            var updatedSkill = new SkillMaster { SkillId = skillId, SkillName = "Updated Java" };
-            _mockRepository.Setup(r => r.UpdateSkill(updatedSkill)).ReturnsAsync(updatedSkill);
+            var context = await GetDbContextAsync();
+            var repo = new SkillMasterRepository(context);
+            var skill = new SkillMaster { SkillId = "S999", SkillName = "Nonexistent" };
 
             // Act
-            var result = await _service.UpdateSkill(updatedSkill);
+            var result = await repo.UpdateSkill(skill);
 
             // Assert
-            Assert.NotNull(result);
-            Assert.Equal("Updated Java", result.SkillName);
+            Assert.Null(result);
         }
 
         [Fact]
-        public async Task DeleteSkill_ValidId_ReturnsTrue()
+        public async Task DeleteSkill_ValidId_ShouldReturnTrue()
         {
             // Arrange
-            var skillId = "S001";
-            _mockRepository.Setup(r => r.DeleteSkill(skillId)).ReturnsAsync(true);
+            var context = await GetDbContextAsync();
+            context.SkillMasters.Add(new SkillMaster { SkillId = "S005", SkillName = "Python" });
+            await context.SaveChangesAsync();
+
+            var repo = new SkillMasterRepository(context);
 
             // Act
-            var result = await _service.DeleteSkill(skillId);
+            var result = await repo.DeleteSkill("S005");
 
             // Assert
             Assert.True(result);
+            Assert.Empty(context.SkillMasters);
         }
 
         [Fact]
-        public async Task DeleteSkill_InvalidId_ReturnsFalse()
+        public async Task DeleteSkill_InvalidId_ShouldReturnFalse()
         {
             // Arrange
-            var skillId = "INVALID";
-            _mockRepository.Setup(r => r.DeleteSkill(skillId)).ReturnsAsync(false);
+            var context = await GetDbContextAsync();
+            var repo = new SkillMasterRepository(context);
 
             // Act
-            var result = await _service.DeleteSkill(skillId);
-
-            // Assert
-            Assert.False(result);
-        }
-
-        [Fact]
-        public async Task DeleteSkill_EmptyId_ReturnsFalse()
-        {
-            // Arrange
-            var skillId = string.Empty;
-
-            // Act
-            var result = await _service.DeleteSkill(skillId);
+            var result = await repo.DeleteSkill("INVALID");
 
             // Assert
             Assert.False(result);

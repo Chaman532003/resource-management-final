@@ -1,7 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using AutoMapper;
+using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using System.Linq;
+using ResourceManagement.Data_Access_Layer.Models;
+using System.Threading.Tasks;
+
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -14,6 +18,13 @@ namespace ResourceManagementAPI.Controllers
         public LoginController(ILoginService loginService)
         {
             _loginService = loginService;
+
+        }
+        public LoginController(ILoginService loginService, IMapper mapper, IEmailService emailService)
+        {
+            _loginService = loginService;
+           
+
         }
 
         [HttpGet]
@@ -24,7 +35,7 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpGet("login-by-id")]
-        public async Task<IActionResult> GetUserById(GenericArgument arg)
+        public async Task<IActionResult> GetUserById([FromBody] GenericArgument arg)
         {
             var user = await _loginService.GetUserById(arg.argument);
             if (user == null)
@@ -39,8 +50,11 @@ namespace ResourceManagementAPI.Controllers
             if (userDto == null)
                 return BadRequest("Invalid user data.");
 
+
             var addedUser = await _loginService.AddUser(userDto);
             return CreatedAtAction(nameof(GetUserById), new { id = addedUser.UserId }, addedUser);
+
+ 
         }
 
         [HttpPost("login")]
@@ -63,20 +77,16 @@ namespace ResourceManagementAPI.Controllers
         [HttpPut("login")]
         public async Task<IActionResult> UpdateUser([FromBody] UserLoginDto loginDto)
         {
-            if (loginDto == null)
-                return BadRequest("Invalid user data.");
-
-            var user = await _loginService.GetUserById(loginDto.EmpId);
-            if (user == null)
+            var updatedUser = await _loginService.UpdateUser(loginDto);
+            if (updatedUser == null)
                 return NotFound($"User with ID {loginDto.EmpId} not found.");
 
-            user.Password = loginDto.Password;
-            var updatedUser = await _loginService.UpdateUser(user);
+           
             return Ok(updatedUser);
         }
 
         [HttpDelete("login")]
-        public async Task<IActionResult> DeleteUser(GenericArgument arg)
+        public async Task<IActionResult> DeleteUser([FromBody] GenericArgument arg)
         {
             var deleted = await _loginService.DeleteUser(arg.argument);
             if (!deleted)

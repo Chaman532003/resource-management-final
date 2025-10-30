@@ -1,158 +1,126 @@
-﻿using Moq;
-using ResourceManagement.Business_logic_layer.Services;
+﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
+using ResourceManagement.Data_Access_Layer.Repositories;
 using System;
-using System.Collections.Generic;
-using Task= System.Threading.Tasks.Task;
+using System.Linq;
+using Task=System.Threading.Tasks.Task;
 using Xunit;
 
 namespace ResourceManagement.Tests
 {
-    public class EmployeeSkillServiceTests
+    public class EmployeeSkillRepositoryTests
     {
-        private readonly Mock<IEmployeeSkillRepository> _mockRepository;
-        private readonly EmployeeSkillService _service;
+        private readonly ResourceManagementDbContext _context;
+        private readonly EmployeeSkillRepository _repository;
 
-        public EmployeeSkillServiceTests()
+        public EmployeeSkillRepositoryTests()
         {
-            _mockRepository = new Mock<IEmployeeSkillRepository>();
-            _service = new EmployeeSkillService(_mockRepository.Object);
+            var options = new DbContextOptionsBuilder<ResourceManagementDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            _context = new ResourceManagementDbContext(options);
+            _repository = new EmployeeSkillRepository(_context);
         }
 
         [Fact]
-        public async Task GetAllEmployeeSkills_ReturnsListOfEmployeeSkills()
+        public async Task AddEmployeeSkill_AddsRecord()
         {
-            // Arrange
-            var empSkills = new List<EmployeeSkill>
-            {
-                new EmployeeSkill { EmpSkillId = "ES001", EmployeeId = "E001", SkillId = "S001", ProficiencyLevel = "Beginner" },
-                new EmployeeSkill { EmpSkillId = "ES002", EmployeeId = "E002", SkillId = "S002", ProficiencyLevel = "Expert" }
-            };
-
-            _mockRepository.Setup(r => r.GetAllEmployeeSkills()).ReturnsAsync(empSkills);
-
-            // Act
-            var result = await _service.GetAllEmployeeSkills();
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal(2, ((List<EmployeeSkill>)result).Count);
-        }
-
-        [Fact]
-        public async Task GetEmployeeSkillById_ValidId_ReturnsEmployeeSkill()
-        {
-            // Arrange
-            var empSkillId = "ES001";
-            var empSkill = new EmployeeSkill { EmpSkillId = empSkillId, EmployeeId = "E001", SkillId = "S001", ProficiencyLevel = "Intermediate" };
-
-            _mockRepository.Setup(r => r.GetEmployeeSkillById(empSkillId)).ReturnsAsync(empSkill);
-
-            // Act
-            var result = await _service.GetEmployeeSkillById(empSkillId);
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal(empSkillId, result.EmpSkillId);
-        }
-
-        [Fact]
-        public async Task GetEmployeeSkillById_InvalidId_ReturnsNull()
-        {
-            // Arrange
-            var empSkillId = "INVALID";
-            _mockRepository.Setup(r => r.GetEmployeeSkillById(empSkillId)).ReturnsAsync((EmployeeSkill?)null);
-
-            // Act
-            var result = await _service.GetEmployeeSkillById(empSkillId);
-
-            // Assert
-            Assert.Null(result);
-        }
-
-        [Fact]
-        public async Task AddEmployeeSkill_ValidData_ReturnsEmployeeSkill()
-        {
-            // Arrange
-            var empSkill = new EmployeeSkill
-            {
-                EmpSkillId = "ES003",
-                EmployeeId = "E003",
-                SkillId = "S003",
-                ProficiencyLevel = "Advanced"
-            };
-
-            _mockRepository.Setup(r => r.AddEmployeeSkill(empSkill)).ReturnsAsync(empSkill);
-
-            // Act
-            var result = await _service.AddEmployeeSkill(empSkill);
-
-            // Assert
-            Assert.NotNull(result);
-            Assert.Equal("Advanced", result.ProficiencyLevel);
-        }
-
-        [Fact]
-        public async Task UpdateEmployeeSkill_ValidInput_ReturnsUpdatedEmployeeSkill()
-        {
-            // Arrange
-            var updatedSkill = new EmployeeSkill
+            var skill = new EmployeeSkill
             {
                 EmpSkillId = "ES001",
                 EmployeeId = "E001",
                 SkillId = "S001",
-                ProficiencyLevel = "Expert"
+                ProficiencyLevel = "Beginner",
+               
             };
 
-            _mockRepository.Setup(r => r.UpdateEmployeeSkill(updatedSkill)).ReturnsAsync(updatedSkill);
+            var added = await _repository.AddEmployeeSkill(skill);
 
-            // Act
-            var result = await _service.UpdateEmployeeSkill(updatedSkill);
+            Assert.NotNull(added);
+            Assert.Equal("ES001", added.EmpSkillId);
+            Assert.Equal(1, _context.EmployeeSkills.Count());
+        }
 
-            // Assert
+        [Fact]
+        public async Task GetAllEmployeeSkills_ReturnsAll()
+        {
+            _context.EmployeeSkills.AddRange(
+                new EmployeeSkill { EmpSkillId = "ES001", EmployeeId = "E001", SkillId = "S001", ProficiencyLevel = "Beginner" },
+                new EmployeeSkill { EmpSkillId = "ES002", EmployeeId = "E002", SkillId = "S002", ProficiencyLevel = "Expert" }
+            );
+            await _context.SaveChangesAsync();
+
+            var result = await _repository.GetAllEmployeeSkills();
+
             Assert.NotNull(result);
-            Assert.Equal("Expert", result.ProficiencyLevel);
+            Assert.Equal(2, result.Count());
         }
 
         [Fact]
-        public async Task DeleteEmployeeSkill_ValidId_ReturnsTrue()
+        public async Task GetEmployeeSkillById_Existing_ReturnsSkill()
         {
-            // Arrange
-            var empSkillId = "ES001";
-            _mockRepository.Setup(r => r.DeleteEmployeeSkill(empSkillId)).ReturnsAsync(true);
+            var skill = new EmployeeSkill
+            {
+                EmpSkillId = "ES001",
+                EmployeeId = "E001",
+                SkillId = "S001",
+                ProficiencyLevel = "Intermediate"
+            };
+            _context.EmployeeSkills.Add(skill);
+            await _context.SaveChangesAsync();
 
-            // Act
-            var result = await _service.DeleteEmployeeSkill(empSkillId);
+            var result = await _repository.GetEmployeeSkillById("ES001");
 
-            // Assert
+            Assert.NotNull(result);
+            Assert.Equal("ES001", result.EmpSkillId);
+            Assert.Equal("Intermediate", result.ProficiencyLevel);
+        }
+
+        [Fact]
+        public async Task UpdateEmployeeSkill_UpdatesAndReturnsUpdated()
+        {
+            var skill = new EmployeeSkill
+            {
+                EmpSkillId = "ES001",
+                EmployeeId = "E001",
+                SkillId = "S001",
+                ProficiencyLevel = "Beginner"
+            };
+            _context.EmployeeSkills.Add(skill);
+            await _context.SaveChangesAsync();
+
+            skill.ProficiencyLevel = "Advanced";
+            var updated = await _repository.UpdateEmployeeSkill(skill);
+
+            Assert.NotNull(updated);
+            Assert.Equal("Advanced", _context.EmployeeSkills.First().ProficiencyLevel);
+        }
+
+        [Fact]
+        public async Task DeleteEmployeeSkill_Existing_ReturnsTrueAndRemoves()
+        {
+            var skill = new EmployeeSkill
+            {
+                EmpSkillId = "ES001",
+                EmployeeId = "E001",
+                SkillId = "S001",
+                ProficiencyLevel = "Beginner"
+            };
+            _context.EmployeeSkills.Add(skill);
+            await _context.SaveChangesAsync();
+
+            var result = await _repository.DeleteEmployeeSkill("ES001");
+
             Assert.True(result);
+            Assert.Empty(_context.EmployeeSkills);
         }
 
         [Fact]
-        public async Task DeleteEmployeeSkill_InvalidId_ReturnsFalse()
+        public async Task DeleteEmployeeSkill_NonExisting_ReturnsFalse()
         {
-            // Arrange
-            var empSkillId = "INVALID";
-            _mockRepository.Setup(r => r.DeleteEmployeeSkill(empSkillId)).ReturnsAsync(false);
-
-            // Act
-            var result = await _service.DeleteEmployeeSkill(empSkillId);
-
-            // Assert
-            Assert.False(result);
-        }
-
-        [Fact]
-        public async Task DeleteEmployeeSkill_EmptyId_ReturnsFalse()
-        {
-            // Arrange
-            var empSkillId = string.Empty;
-
-            // Act
-            var result = await _service.DeleteEmployeeSkill(empSkillId);
-
-            // Assert
+            var result = await _repository.DeleteEmployeeSkill("NON_EXISTENT");
             Assert.False(result);
         }
     }

@@ -21,6 +21,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public TaskService(ITaskRepository repository)
+        {
+            _repository = repository;
+        }
+
         public async Task<IEnumerable<TaskDto>> GetAllTasksAsync()
         {
             var tasks = await _repository.GetAllTasksAsync();

@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
+using System.Threading.Tasks;
+
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -18,22 +20,26 @@ namespace ResourceManagementAPI.Controllers
         [HttpGet("get-all")]
         public async Task<IActionResult> GetAllTimeSheetAsync()
         {
+
             var timesheets = await _service.GetAllTimeSheetAsync();
             return Ok(timesheets);
+
         }
 
         [HttpGet("get-by-id")]
-        public async Task<IActionResult> GetTimesheetByTimesheetIdAsync([FromBody] GenericArgument request)
+        public async Task<IActionResult> GetTimesheetByTimesheetIdAsync([FromBody] TimesheetRequest request)
         {
-            if (request == null || string.IsNullOrEmpty(request.argument))
+            if (request == null || string.IsNullOrEmpty(request.TimesheetId))
                 return BadRequest("TimesheetId is required.");
 
-            var result = await _service.GetTimesheetByTimesheetIdAsync(request.argument);
+
+            var result = await _service.GetTimesheetByTimesheetIdAsync(request);
 
             if (result == null)
                 return NotFound("Timesheet not found.");
 
             return Ok(result);
+
         }
 
         [HttpPost("add")]
@@ -59,12 +65,13 @@ namespace ResourceManagementAPI.Controllers
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteTimeSheetByTimesheetIdAsync([FromBody] GenericArgument request)
+        public async Task<IActionResult> DeleteTimeSheetByTimesheetIdAsync([FromBody] TimesheetRequest request)
         {
-            if (request == null || string.IsNullOrEmpty(request.argument))
+            if (request == null || string.IsNullOrEmpty(request.TimesheetId))
                 return BadRequest("TimesheetId is required.");
 
-            var success = await _service.DeleteTimeSheetByTimesheetIdAsync(request.argument);
+            var success = await _service.DeleteTimeSheetByTimesheetIdAsync(request);
+
 
             return success ? Ok("Timesheet deleted successfully.") : NotFound("Timesheet not found.");
         }

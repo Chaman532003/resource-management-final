@@ -17,6 +17,11 @@ namespace ResourceManagement.Business_logic_layer.Services
             _repository = repository;
             _mapper = mapper;
         }
+        public EmployeePerformanceService(IEmployeePerformanceRepository repository)
+        {
+            _repository = repository;
+           
+        }
 
         public async Task<IEnumerable<EmployeePerformance>> GetAllEmployeePerformancesAsync()
         {
@@ -25,13 +30,15 @@ namespace ResourceManagement.Business_logic_layer.Services
 
         public async Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest dto)
         {
+            var employeePerformanceDto= _mapper.Map<EmployeePerformanceDto>(dto);
             return await _repository.GetEmployeePerformanceByPerformanceIdAsync(dto);
         }
 
-        public async Task AddEmployeePerformanceAsync(EmployeePerformanceDto performance)
+        public async Task<EmployeePerformance?> AddEmployeePerformanceAsync(EmployeePerformanceDto performance)
         {
             var performanceModel=_mapper.Map<EmployeePerformance>(performance);
-             await _repository.AddEmployeePerformanceAsync(performanceModel);
+            await _repository.AddEmployeePerformanceAsync(performanceModel);
+            return performanceModel;
         }
 
         public async Task<bool> UpdateEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceDto performance)
@@ -45,7 +52,7 @@ namespace ResourceManagement.Business_logic_layer.Services
         {
 
 
-            var result=await _repository.DeleteEmployeePerformanceByPerformanceIdAsync(dto.EmpPerfId);
+            var result=await _repository.DeleteEmployeePerformanceByPerformanceIdAsync(dto);
             return result ? true : false;
         }
     }

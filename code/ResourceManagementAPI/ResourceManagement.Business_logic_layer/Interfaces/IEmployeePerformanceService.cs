@@ -7,7 +7,7 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     {
         Task<IEnumerable<EmployeePerformance>> GetAllEmployeePerformancesAsync();
         Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest dto);
-        Task<bool> AddEmployeePerformanceAsync(EmployeePerformanceDto performancedto);
+        Task<EmployeePerformance?> AddEmployeePerformanceAsync(EmployeePerformanceDto performancedto);
         Task<bool> UpdateEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceDto performance);
         Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest dto);
     }

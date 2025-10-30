@@ -17,15 +17,21 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public TimeSheetService(ITimeSheetRepository repository)
+        {
+            _repository = repository;
+           
+        }
+
         public async Task<IEnumerable<TimeSheetDto>> GetAllTimeSheetAsync()
         {
             var timesheets = await _repository.GetAllTimeSheetAsync();
             return _mapper.Map<IEnumerable<TimeSheetDto>>(timesheets);
         }
 
-        public async Task<TimeSheetDto?> GetTimesheetByTimesheetIdAsync(string timesheetId)
+        public async Task<TimeSheetDto?> GetTimesheetByTimesheetIdAsync(TimesheetRequest req)
         {
-            var timesheet = await _repository.GetTimesheetByTimesheetIdAsync(timesheetId);
+            var timesheet = await _repository.GetTimesheetByTimesheetIdAsync(req.TimesheetId);
             return _mapper.Map<TimeSheetDto?>(timesheet);
         }
 
@@ -41,9 +47,9 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.UpdateTimeSheetByTimesheetIdAsync(timesheet);
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(string timesheetId)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(TimesheetRequest request)
         {
-            return await _repository.DeleteTimeSheetByTimesheetIdAsync(timesheetId);
+            return await _repository.DeleteTimeSheetByTimesheetIdAsync(request.TimesheetId);
         }
     }
 }

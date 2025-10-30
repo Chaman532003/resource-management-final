@@ -6,6 +6,7 @@ using ResourceManagement.Data_Access_Layer.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+
 namespace ResourceManagement.Business_logic_layer.Services
 {
     public class ProjectAssignmentService : IProjectAssignmentService
@@ -19,28 +20,40 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public ProjectAssignmentService(IProjectAssignmentRepository repository)
+        {
+            _repository = repository;
+            
+        }
+
         public async Task<IEnumerable<ProjectAssignmentDto>> GetAllAssignmentsAsync()
         {
             var assignments = await _repository.GetAllAssignmentsAsync();
             return _mapper.Map<IEnumerable<ProjectAssignmentDto>>(assignments);
         }
-
         public async Task<ProjectAssignmentDto?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
             var assignment = await _repository.GetAssignmentByAssignmentIdAsync(request);
-            return _mapper.Map<ProjectAssignmentDto>(assignment);
+            return assignment == null ? null : _mapper.Map<ProjectAssignmentDto>(assignment);
         }
 
-        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignmentDto assignmentDto)
+        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignmentDto dto)
         {
-            var assignment = _mapper.Map<ProjectAssignment>(assignmentDto);
-            return await _repository.AddProjectAssignmentAsync(assignment);
+            var entity = _mapper.Map<ProjectAssignment>(dto);
+            return await _repository.AddProjectAssignmentAsync(entity);
         }
 
-        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignmentDto assignmentDto)
+        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignmentDto dto)
         {
-            var assignment = _mapper.Map<ProjectAssignment>(assignmentDto);
-            return await _repository.UpdateAssignmentByAssignmentIdAsync(assignment);
+            var existing = await _repository.GetAssignmentByAssignmentIdAsync(
+                new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId }
+            );
+
+            if (existing == null)
+                return false;
+
+            var entity = _mapper.Map<ProjectAssignment>(dto);
+            return await _repository.UpdateAssignmentByAssignmentIdAsync(entity);
         }
 
         public async Task<bool> DeleteAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)

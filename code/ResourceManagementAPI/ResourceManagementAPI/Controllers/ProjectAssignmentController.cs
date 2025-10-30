@@ -51,6 +51,7 @@ namespace ResourceManagementAPI.Controllers
             if (dto == null || string.IsNullOrEmpty(dto.AssignmentId))
                 return BadRequest("AssignmentId is required.");
 
+
             var existing = await _service.GetAssignmentByAssignmentIdAsync(
                 new ProjectAssignmentRequest { AssignmentId = dto.AssignmentId }
             );
@@ -60,6 +61,7 @@ namespace ResourceManagementAPI.Controllers
 
             var result = await _service.UpdateAssignmentByAssignmentIdAsync(dto);
             return result ? Ok("Assignment updated successfully.") : BadRequest("Failed to update assignment.");
+
         }
 
         [HttpDelete("delete")]
@@ -73,4 +75,3 @@ namespace ResourceManagementAPI.Controllers
         }
     }
 }
-

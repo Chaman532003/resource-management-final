@@ -1,140 +1,146 @@
-﻿using AutoMapper;
-using Moq;
-using ResourceManagement.Business_logic_layer.Services;
-using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Interfaces;
+﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Models;
-using Xunit;
+using ResourceManagement.Data_Access_Layer.Repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using Task = System.Threading.Tasks.Task;
+using Task=System.Threading.Tasks.Task;
+using Xunit;
 
-namespace ResourceManagement.Tests
+namespace ResourceManagement.Tests.Repositories
 {
-    public class TaskServiceTests
+    public class TaskRepositoryTests
     {
-        private readonly Mock<ITaskRepository> _mockRepository;
-        private readonly Mock<IMapper> _mockMapper;
-        private readonly TaskService _service;
+        private readonly ResourceManagementDbContext _context;
+        private readonly TaskRepository _repository;
 
-        public TaskServiceTests()
+        public TaskRepositoryTests()
         {
-            _mockRepository = new Mock<ITaskRepository>();
-            _mockMapper = new Mock<IMapper>();
-            _service = new TaskService(_mockRepository.Object, _mockMapper.Object);
+            var options = new DbContextOptionsBuilder<ResourceManagementDbContext>()
+                .UseInMemoryDatabase(databaseName: Guid.NewGuid().ToString())
+                .Options;
+
+            _context = new ResourceManagementDbContext(options);
+            _repository = new TaskRepository(_context);
         }
 
         [Fact]
-        public async Task GetAllTasksAsync_ShouldReturnMappedTasks()
+        public async Task AddTaskAsync_ShouldAddTask()
         {
             // Arrange
-            var tasks = new List<ResourceManagement.Data_Access_Layer.Models.Task>
+            var task = new ResourceManagement.Data_Access_Layer.Models.Task
             {
-                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T1", Title = "Task 1" },
-                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T2", Title = "Task 2" }
+                TaskId = "T1",
+                Title = "Test Task",
+                AssignedTo = "E1",
+                AssignedBy = "E2"
             };
 
-            var mappedTasks = new List<TaskDto>
-            {
-                new TaskDto { TaskId = "T1", Title = "Task 1" },
-                new TaskDto { TaskId = "T2", Title = "Task 2" }
-            };
-
-            _mockRepository.Setup(r => r.GetAllTasksAsync()).ReturnsAsync(tasks);
-            _mockMapper.Setup(m => m.Map<IEnumerable<TaskDto>>(tasks)).Returns(mappedTasks);
-
             // Act
-            var result = await _service.GetAllTasksAsync();
-
-            // Assert
-            Assert.Equal(2, result.Count());
-            Assert.Equal("T1", result.First().TaskId);
-        }
-
-        [Fact]
-        public async Task GetTaskByIdAsync_ShouldReturnMappedTask_WhenExists()
-        {
-            // Arrange
-            var idDto = new TaskIdDto { TaskId = "T1" };
-            var task = new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T1", Title = "Sample Task" };
-            var mappedTask = new TaskDto { TaskId = "T1", Title = "Sample Task" };
-
-            _mockRepository.Setup(r => r.GetTaskByIdAsync(idDto)).ReturnsAsync(task);
-            _mockMapper.Setup(m => m.Map<TaskDto?>(task)).Returns(mappedTask);
-
-            // Act
-            var result = await _service.GetTaskByIdAsync(idDto);
+            await _repository.AddTaskAsync(task);
+            var result = await _context.Tasks.FirstOrDefaultAsync(t => t.TaskId == "T1");
 
             // Assert
             Assert.NotNull(result);
-            Assert.Equal("T1", result!.TaskId);
+            Assert.Equal("Test Task", result.Title);
         }
 
         [Fact]
-        public async Task GetTasksByEmployeeAsync_ShouldReturnMappedTasks()
+        public async Task GetAllTasksAsync_ShouldReturnAllTasks()
         {
             // Arrange
-            var requestDto = new EmployeeTaskRequestDto { EmployeeId = "E1" };
-
-            var tasks = new List<ResourceManagement.Data_Access_Layer.Models.Task>
-            {
-                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T1", Title = "Employee Task 1" }
-            };
-
-            var mappedTasks = new List<TaskDto>
-            {
-                new TaskDto { TaskId = "T1", Title = "Employee Task 1" }
-            };
-
-            _mockRepository.Setup(r => r.GetTasksByEmployeeAsync(requestDto)).ReturnsAsync(tasks);
-            _mockMapper.Setup(m => m.Map<IEnumerable<TaskDto>>(tasks)).Returns(mappedTasks);
+            _context.Tasks.AddRange(
+                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T1", Title = "Task 1" },
+                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T2", Title = "Task 2" }
+            );
+            await _context.SaveChangesAsync();
 
             // Act
-            var result = await _service.GetTasksByEmployeeAsync(requestDto);
+            var result = await _repository.GetAllTasksAsync();
+
+            // Assert
+            Assert.Equal(2, result.Count());
+        }
+
+        [Fact]
+        public async Task GetTaskByIdAsync_ShouldReturnTask_WhenExists()
+        {
+            // Arrange
+            var task = new ResourceManagement.Data_Access_Layer.Models.Task
+            {
+                TaskId = "T1",
+                Title = "Existing Task"
+            };
+            _context.Tasks.Add(task);
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetTaskByIdAsync("T1");
+
+            // Assert
+            Assert.NotNull(result);
+            Assert.Equal("Existing Task", result.Title);
+        }
+
+        [Fact]
+        public async Task GetTasksByEmployeeAsync_ShouldReturnTasksForEmployee()
+        {
+            // Arrange
+            var employee = new Employee { EmpId = "E1", Name = "John" };
+
+            _context.Tasks.AddRange(
+                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T1", Title = "Task 1", AssignedTo = "E1" },
+                new ResourceManagement.Data_Access_Layer.Models.Task { TaskId = "T2", Title = "Task 2", AssignedTo = "E2" }
+            );
+            await _context.SaveChangesAsync();
+
+            // Act
+            var result = await _repository.GetTasksByEmployeeAsync(employee);
 
             // Assert
             Assert.Single(result);
-            Assert.Equal("T1", result.First().TaskId);
+            Assert.Equal("E1", result.First().AssignedTo);
         }
 
         [Fact]
-        public async Task AddTaskAsync_ShouldCallRepository()
+        public async Task UpdateTaskAsync_ShouldUpdateExistingTask()
         {
             // Arrange
-            var taskDto = new TaskDto { TaskId = "T1", Title = "New Task" };
+            var task = new ResourceManagement.Data_Access_Layer.Models.Task
+            {
+                TaskId = "T1",
+                Title = "Old Title"
+            };
+            _context.Tasks.Add(task);
+            await _context.SaveChangesAsync();
 
             // Act
-            await _service.AddTaskAsync(taskDto);
+            task.Title = "Updated Title";
+            var result = await _repository.UpdateTaskAsync(task);
 
             // Assert
-            _mockRepository.Verify(r => r.AddTaskAsync(taskDto), Times.Once);
+            Assert.NotNull(result);
+            Assert.Equal("Updated Title", result.Title);
         }
 
         [Fact]
-        public async Task UpdateTaskAsync_ShouldCallRepository()
+        public async Task DeleteTaskAsync_ShouldRemoveTask()
         {
             // Arrange
-            var taskDto = new TaskDto { TaskId = "T1", Title = "Updated Task" };
+            var task = new ResourceManagement.Data_Access_Layer.Models.Task
+            {
+                TaskId = "T1",
+                Title = "To Delete"
+            };
+            _context.Tasks.Add(task);
+            await _context.SaveChangesAsync();
 
             // Act
-            await _service.UpdateTaskAsync(taskDto);
+            await _repository.DeleteTaskAsync("T1");
+            var result = await _context.Tasks.FirstOrDefaultAsync(t => t.TaskId == "T1");
 
             // Assert
-            _mockRepository.Verify(r => r.UpdateTaskAsync(taskDto), Times.Once);
-        }
-
-        [Fact]
-        public async Task DeleteTaskAsync_ShouldCallRepository()
-        {
-            // Arrange
-            var idDto = new TaskIdDto { TaskId = "T1" };
-
-            // Act
-            await _service.DeleteTaskAsync(idDto);
-
-            // Assert
-            _mockRepository.Verify(r => r.DeleteTaskAsync(idDto), Times.Once);
+            Assert.Null(result);
         }
     }
 }

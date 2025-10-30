@@ -22,11 +22,11 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Timesheet?> GetTimesheetByTimesheetIdAsync(TimesheetRequest request)
+        public async Task<Timesheet?> GetTimesheetByTimesheetIdAsync(string id)
         {
             return await _context.Timesheets
                 .AsNoTracking()
-                .FirstOrDefaultAsync(ts => ts.TimesheetId == request.TimesheetId);
+                .FirstOrDefaultAsync(ts => ts.TimesheetId == id);
         }
 
         public async Task<bool> AddTimeSheetAsync(Timesheet timesheet)
@@ -41,9 +41,9 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(TimesheetRequest request)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(string id)
         {
-            var existing = await _context.Timesheets.FindAsync(request.TimesheetId);
+            var existing = await _context.Timesheets.FindAsync(id);
             if (existing == null) return false;
 
             _context.Timesheets.Remove(existing);

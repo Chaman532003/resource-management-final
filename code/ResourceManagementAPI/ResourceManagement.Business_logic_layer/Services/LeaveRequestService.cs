@@ -17,6 +17,12 @@ namespace ResourceManagement.Business_logic_layer.Services
             _mapper = mapper;
         }
 
+        public LeaveRequestService(ILeaveRequestRepository leaveRequestRepository)
+        {
+            _leaveRequestRepository = leaveRequestRepository;
+           
+        }
+
         public async Task<IEnumerable<LeaveRequestDto>> GetAllLeaveRequests()
         {
             var leaveRequests = await _leaveRequestRepository.GetAllLeaveRequests();

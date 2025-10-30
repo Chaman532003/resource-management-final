@@ -15,39 +15,61 @@ namespace ResourceManagementAPI.Controllers
             _roleService = roleService;
         }
 
-        [HttpGet]
+        [HttpGet("get-all")]
         public async Task<IActionResult> GetAllRoles()
         {
+
             var roles = await _roleService.GetAllRoles();
+
             return Ok(roles);
         }
 
-        [HttpGet("role-by-id")]
-        public async Task<IActionResult> GetRoleById(GenericArgument arg)
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetRoleById([FromBody] GenericArgument argument)
         {
-            var role = await _roleService.GetRoleById(arg.argument);
+
+            var role = await _roleService.GetRoleById(argument);
+
+            if (string.IsNullOrEmpty(argument.argument))
+                return BadRequest("Role ID is required.");
+
+          
             return Ok(role);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AddRole(RoleDTO roleDto)
+        [HttpPost("add")]
+        public async Task<IActionResult> AddRole([FromBody] RoleDTO dto)
         {
-            var added = await _roleService.AddRole(roleDto);
+
+
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var added = await _roleService.AddRole(dto);
+
             return Ok(added);
         }
 
-        [HttpPut("role")]
-        public async Task<IActionResult> UpdateRole(GenericArgument arg, RoleDTO roleDto)
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateRole([FromBody] RoleDTO dto)
         {
-            var updated = await _roleService.UpdateRole(roleDto);
-            return Ok(updated);
+
+            if (dto == null || string.IsNullOrEmpty(dto.RoleId))
+                return BadRequest("Role ID is required.");
+
+            var updated = await _roleService.UpdateRole(dto);
+            return updated == null ? NotFound("Role not found.") : Ok(updated);
+
         }
 
-        [HttpDelete("role")]
-        public async Task<IActionResult> DeleteRole(GenericArgument arg)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteRole([FromBody] GenericArgument argument)
         {
-            var deleted = await _roleService.DeleteRole(arg.argument);
-            return Ok(deleted);
+            if (string.IsNullOrEmpty(argument.argument))
+                return BadRequest("Role ID is required.");
+
+            var deleted = await _roleService.DeleteRole(argument);
+            return deleted ? Ok("Role deleted successfully.") : NotFound("Role not found.");
         }
     }
 }

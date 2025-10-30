@@ -1,10 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Linq.Dynamic.Core;
 
@@ -61,8 +59,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
         public async Task<InternPerformance?> UpdatePerformanceAsync(InternPerformance entity)
         {
-     
-            var existing = await _dbSet.FirstOrDefaultAsync(p=>p.PerfId==entity.PerfId);
+            var existing = await _dbSet.FirstOrDefaultAsync(p => p.PerfId == entity.PerfId);
             if (existing == null)
                 return null;
 
@@ -71,7 +68,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return existing;
         }
 
-        public async Task<InternPerformance>DeletePerformanceAsync(string perfId)
+        public async Task<InternPerformance?> DeletePerformanceAsync(string perfId)
         {
             var existing = await _dbSet.FindAsync(perfId);
             if (existing == null)

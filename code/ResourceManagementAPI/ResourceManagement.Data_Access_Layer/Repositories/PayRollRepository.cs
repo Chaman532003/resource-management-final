@@ -1,6 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Models;
 using ResourceManagement.Data_Access_Layer.Interfaces;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
@@ -44,23 +47,32 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return payroll;
         }
 
-        public async Task<Payroll> UpdatePayRollAsync(Payroll payroll)
+        public async Task<Payroll?> UpdatePayRollAsync(Payroll payroll)
         {
-            _context.Payrolls.Update(payroll);
+            var existing = await _context.Payrolls
+                .FirstOrDefaultAsync(p => p.PayrollId == payroll.PayrollId);
+
+            if (existing == null)
+                return null;
+
+            _context.Entry(existing).CurrentValues.SetValues(payroll);
             await _context.SaveChangesAsync();
-            return payroll;
+
+            return existing;
         }
 
-        public async Task<Payroll> DeletePayRollAsync(string payrollId)
+        public async Task<Payroll?> DeletePayRollAsync(string payrollId)
         {
-            var entity = await GetPayRollByIdAsync(payrollId);
-            if (entity == null)
-                throw new KeyNotFoundException("Payroll record not found");
+            var existing = await _context.Payrolls
+                .FirstOrDefaultAsync(p => p.PayrollId == payrollId);
 
-            _context.Payrolls.Remove(entity);
+            if (existing == null)
+                return null;
+
+            _context.Payrolls.Remove(existing);
             await _context.SaveChangesAsync();
 
-            return entity;
+            return existing;
         }
     }
 }

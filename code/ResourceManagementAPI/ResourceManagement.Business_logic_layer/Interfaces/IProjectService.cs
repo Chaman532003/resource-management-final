@@ -1,6 +1,4 @@
 ﻿using ResourceManagement.Data_Access_Layer.DTOs;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
@@ -8,8 +6,8 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
     {
         Task<IEnumerable<ProjectDto>> GetAllProjectsAsync();
         Task<ProjectDto?> GetProjectByIdAsync(ProjectIdDto idDto);
-        Task AddProjectAsync(ProjectDto projectDto);
-        Task UpdateProjectAsync(ProjectDto projectDto);
-        Task DeleteProjectAsync(ProjectIdDto idDto);
+        Task<ProjectDto?> AddProjectAsync(ProjectDto dto);
+        Task<bool> UpdateProjectAsync(ProjectDto dto);
+        Task<bool> DeleteProjectAsync(ProjectIdDto idDto);
     }
 }

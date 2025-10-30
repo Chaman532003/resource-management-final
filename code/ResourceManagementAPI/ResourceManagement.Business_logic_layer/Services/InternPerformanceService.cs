@@ -17,6 +17,12 @@ namespace ResourceManagement.Business_Logic_Layer.Services.Implementations
             _mapper = mapper;
         }
 
+        public InternPerformanceService(IInternPerformanceRepository repository)
+        {
+            _repository = repository;
+           
+        }
+
         public async Task<IEnumerable<InternPerformanceDTO>> GetAllPerformancesAsync(string sortColumn, string sortOrder)
         {
             var list = await _repository.GetPerformancesAllAsync(sortColumn, sortOrder);

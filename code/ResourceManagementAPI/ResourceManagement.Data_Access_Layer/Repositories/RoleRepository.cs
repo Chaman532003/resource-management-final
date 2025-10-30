@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
-    internal class RoleRepository : IRoleRepository
+   public class RoleRepository : IRoleRepository
     {
         private readonly ResourceManagementDbContext _context;
 
