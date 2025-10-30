@@ -4,16 +4,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using Task=System.Threading.Tasks.Task;
 
 namespace ResourceManagement.Data_Access_Layer.Interfaces
 {
     public interface IEmployeePerformanceRepository
     {
         Task<IEnumerable<EmployeePerformance>> GetAllEmployeePerformancesAsync();
-        Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest request);
-        Task<bool> AddEmployeePerformanceAsync(EmployeePerformance performance);
+        Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(string id);
+        Task<EmployeePerformance>  AddEmployeePerformanceAsync(EmployeePerformance performance);
         Task<bool> UpdateEmployeePerformanceByPerformanceIdAsync(EmployeePerformance performance);
-        Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest request);
+        Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(string id );
     }
 }

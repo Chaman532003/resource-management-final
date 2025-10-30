@@ -1,9 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Business_logic_layer.Services;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -12,53 +9,60 @@ namespace ResourceManagementAPI.Controllers
     public class DepartmentController : ControllerBase
     {
         private readonly IDepartmentService _departmentService;
-        private readonly IMapper _mapper;
 
-        public DepartmentController(IDepartmentService departmentService, IMapper mapper)
+        public DepartmentController(IDepartmentService departmentService)
         {
             _departmentService = departmentService;
-            _mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllDepartments()
         {
-            var departments = await _departmentService.GetAllDepartments();
-            var dtoList = _mapper.Map<IEnumerable<DepartmentDTO>>(departments);
+            var dtoList = await _departmentService.GetAllDepartments();
             return Ok(dtoList);
         }
 
         [HttpGet("department")]
-        public async Task<IActionResult> GetDepartmentById(GenericArgument arg)
+        public async Task<IActionResult> GetDepartmentById([FromBody] GenericArgument arg)
         {
-            var department = await _departmentService.GetDepartmentById(arg.argument);
-            var dto = _mapper.Map<DepartmentDTO>(department);
+            if (arg == null || string.IsNullOrEmpty(arg.argument))
+                return BadRequest("Department ID is required.");
+
+            var dto = await _departmentService.GetDepartmentById(arg.argument);
+            if (dto == null)
+                return NotFound("Department not found.");
+
             return Ok(dto);
         }
 
         [HttpPost]
-        public async Task<IActionResult> AddDepartment(DepartmentDTO departmentDto)
+        public async Task<IActionResult> AddDepartment([FromBody] DepartmentDTO departmentDto)
         {
-            var department = _mapper.Map<Department>(departmentDto);
-            var added = await _departmentService.AddDepartment(department);
-            var dto = _mapper.Map<DepartmentDTO>(added);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var dto = await _departmentService.AddDepartment(departmentDto);
             return Ok(dto);
         }
 
         [HttpPut("department")]
-        public async Task<IActionResult> UpdateDepartment( DepartmentDTO departmentDto)
+        public async Task<IActionResult> UpdateDepartment([FromBody] DepartmentDTO departmentDto)
         {
-            var department = _mapper.Map<Department>(departmentDto);
-            var updated = await _departmentService.UpdateDepartment(department);
-            var dto = _mapper.Map<DepartmentDTO>(updated);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var dto = await _departmentService.UpdateDepartment(departmentDto);
             return Ok(dto);
         }
 
         [HttpDelete("department")]
-        public async Task<IActionResult> DeleteDepartment(GenericArgument arg)
+        public async Task<IActionResult> DeleteDepartment([FromBody] GenericArgument arg)
         {
+            if (arg == null || string.IsNullOrEmpty(arg.argument))
+                return BadRequest("Department ID is required.");
+
             var deleted = await _departmentService.DeleteDepartment(arg.argument);
-            return Ok(deleted);
+            return deleted ? Ok("Department deleted successfully.") : NotFound("Department not found.");
         }
     }
 }

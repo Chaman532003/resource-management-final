@@ -1,17 +1,14 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Business_Logic_Layer.Services.Interfaces
 {
     public interface IInternPerformanceService
     {
-
-        Task<IEnumerable<InternPerformance>> GetAllPerformancesAsync(string sortColumn, string sortOrder);
-        Task<InternPerformance?> GetPerformanceByIdAsync(string id);
-        Task<IEnumerable<InternPerformance>> GetPerformancesByInternIdAsync(string internId);
-        Task<InternPerformance> CreatePerformanceAsync(InternPerformance entity);
-        Task<InternPerformance?> UpdatePerformanceAsync(InternPerformance entity);
-        Task<InternPerformance> DeletePerformanceAsync(string id);
-
-    
+        Task<IEnumerable<InternPerformanceDTO>> GetAllPerformancesAsync(string sortColumn, string sortOrder);
+        Task<InternPerformanceDTO?> GetPerformanceByIdAsync(string id);
+        Task<IEnumerable<InternPerformanceDTO>> GetPerformancesByInternIdAsync(string internId);
+        Task<InternPerformanceDTO> CreatePerformanceAsync(InternPerformanceDTO dto);
+        Task<InternPerformanceDTO?> UpdatePerformanceAsync(InternPerformanceDTO dto);
+        Task<InternPerformanceDTO?> DeletePerformanceAsync(string id);
     }
 }

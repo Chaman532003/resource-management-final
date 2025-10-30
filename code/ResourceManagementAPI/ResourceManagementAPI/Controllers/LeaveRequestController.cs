@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,56 +9,46 @@ namespace ResourceManagementAPI.Controllers
     public class LeaveRequestController : ControllerBase
     {
         private readonly ILeaveRequestService _leaveRequestService;
-        private readonly IMapper _mapper;
 
-        public LeaveRequestController(ILeaveRequestService leaveRequestService, IMapper mapper)
+        public LeaveRequestController(ILeaveRequestService leaveRequestService)
         {
             _leaveRequestService = leaveRequestService;
-            _mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllLeaveRequests()
         {
-            var leaveRequests = await _leaveRequestService.GetAllLeaveRequests();
-            var dtoList = _mapper.Map<IEnumerable<LeaveRequestDto>>(leaveRequests);
-            return Ok(dtoList);
+            var result = await _leaveRequestService.GetAllLeaveRequests();
+            return Ok(result);
         }
 
         [HttpPost("by-id")]
         public async Task<IActionResult> GetLeaveRequestById([FromBody] LeaveRequestIdDto request)
         {
-            var leaveRequest = await _leaveRequestService.GetLeaveRequestById(request.Id);
-            if (leaveRequest == null) return NotFound();
-            
-            var dto = _mapper.Map<LeaveRequestDto>(leaveRequest);
-            return Ok(dto);
+            var result = await _leaveRequestService.GetLeaveRequestById(request.Id);
+            if (result == null) return NotFound();
+            return Ok(result);
         }
 
         [HttpPost("by-employee")]
         public async Task<IActionResult> GetLeaveRequestsByEmployeeId([FromBody] EmployeeIdDto request)
         {
-            var leaveRequests = await _leaveRequestService.GetLeaveRequestsByEmployeeId(request.EmpId);
-            var dtoList = _mapper.Map<IEnumerable<LeaveRequestDto>>(leaveRequests);
-            return Ok(dtoList);
+            var result = await _leaveRequestService.GetLeaveRequestsByEmployeeId(request.EmpId);
+            return Ok(result);
         }
 
         [HttpPost]
         public async Task<IActionResult> AddLeaveRequest(LeaveRequestDto leaveRequestDto)
         {
-            var leaveRequest = _mapper.Map<LeaveRequest>(leaveRequestDto);
-            var added = await _leaveRequestService.AddLeaveRequest(leaveRequest);
-            var dto = _mapper.Map<LeaveRequestDto>(added);
-            return Ok(dto);
+            var result = await _leaveRequestService.AddLeaveRequest(leaveRequestDto);
+            return Ok(result);
         }
 
         [HttpPut]
         public async Task<IActionResult> UpdateLeaveRequest(LeaveRequestDto leaveRequestDto)
         {
-            var leaveRequest = _mapper.Map<LeaveRequest>(leaveRequestDto);
-            var updated = await _leaveRequestService.UpdateLeaveRequest(leaveRequest);
-            var dto = _mapper.Map<LeaveRequestDto>(updated);
-            return Ok(dto);
+            var result = await _leaveRequestService.UpdateLeaveRequest(leaveRequestDto);
+            return Ok(result);
         }
 
         [HttpDelete]

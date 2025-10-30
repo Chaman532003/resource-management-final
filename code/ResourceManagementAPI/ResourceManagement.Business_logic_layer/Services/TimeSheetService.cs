@@ -1,4 +1,5 @@
-﻿using ResourceManagement.Business_logic_layer.Interfaces;
+﻿using AutoMapper;
+using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
@@ -8,35 +9,41 @@ namespace ResourceManagement.Business_logic_layer.Services
     public class TimeSheetService : ITimeSheetService
     {
         private readonly ITimeSheetRepository _repository;
+        private readonly IMapper _mapper;
 
-        public TimeSheetService(ITimeSheetRepository repository)
+        public TimeSheetService(ITimeSheetRepository repository, IMapper mapper)
         {
             _repository = repository;
+            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<Timesheet>> GetAllTimeSheetAsync()
+        public async Task<IEnumerable<TimeSheetDto>> GetAllTimeSheetAsync()
         {
-            return await _repository.GetAllTimeSheetAsync();
+            var timesheets = await _repository.GetAllTimeSheetAsync();
+            return _mapper.Map<IEnumerable<TimeSheetDto>>(timesheets);
         }
 
-        public async Task<Timesheet?> GetTimesheetByTimesheetIdAsync(TimesheetRequest request)
+        public async Task<TimeSheetDto?> GetTimesheetByTimesheetIdAsync(string timesheetId)
         {
-            return await _repository.GetTimesheetByTimesheetIdAsync(request);
+            var timesheet = await _repository.GetTimesheetByTimesheetIdAsync(timesheetId);
+            return _mapper.Map<TimeSheetDto?>(timesheet);
         }
 
-        public async Task<bool> AddTimeSheetAsync(Timesheet timesheet)
+        public async Task<bool> AddTimeSheetAsync(TimeSheetDto timesheetDto)
         {
+            var timesheet = _mapper.Map<Timesheet>(timesheetDto);
             return await _repository.AddTimeSheetAsync(timesheet);
         }
 
-        public async Task<bool> UpdateTimeSheetByTimesheetIdAsync(Timesheet timesheet)
+        public async Task<bool> UpdateTimeSheetByTimesheetIdAsync(TimeSheetDto timesheetDto)
         {
+            var timesheet = _mapper.Map<Timesheet>(timesheetDto);
             return await _repository.UpdateTimeSheetByTimesheetIdAsync(timesheet);
         }
 
-        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(TimesheetRequest request)
+        public async Task<bool> DeleteTimeSheetByTimesheetIdAsync(string timesheetId)
         {
-            return await _repository.DeleteTimeSheetByTimesheetIdAsync(request);
+            return await _repository.DeleteTimeSheetByTimesheetIdAsync(timesheetId);
         }
     }
 }

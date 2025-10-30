@@ -6,6 +6,7 @@ using ResourceManagement.Data_Access_Layer.Models;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using Task = System.Threading.Tasks.Task;
+using EntityTask=ResourceManagement.Data_Access_Layer.Models.Task;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
@@ -28,30 +29,33 @@ namespace ResourceManagement.Business_logic_layer.Services
 
         public async Task<TaskDto?> GetTaskByIdAsync(TaskIdDto idDto)
         {
-            var task = await _repository.GetTaskByIdAsync(idDto);
+            var task = await _repository.GetTaskByIdAsync(idDto.TaskId);
             return _mapper.Map<TaskDto?>(task);
         }
 
         public async Task<IEnumerable<TaskDto>> GetTasksByEmployeeAsync(EmployeeTaskRequestDto requestDto)
         {
-            var tasks = await _repository.GetTasksByEmployeeAsync(requestDto);
+            var request = _mapper.Map<Employee>(requestDto);
+            var tasks = await _repository.GetTasksByEmployeeAsync(request);
             return _mapper.Map<IEnumerable<TaskDto>>(tasks);
         }
 
 
         public async Task AddTaskAsync(TaskDto taskDto)
         {
-            await _repository.AddTaskAsync(taskDto);
+            var task = _mapper.Map<EntityTask>(taskDto);
+            await _repository.AddTaskAsync(task);
         }
 
         public async Task UpdateTaskAsync(TaskDto taskDto)
         {
-            await _repository.UpdateTaskAsync(taskDto);
+            var task = _mapper.Map<EntityTask>(taskDto);
+            await _repository.UpdateTaskAsync(task);
         }
 
         public async Task DeleteTaskAsync(TaskIdDto idDto)
         {
-            await _repository.DeleteTaskAsync(idDto);
+            await _repository.DeleteTaskAsync(idDto.TaskId);
         }
     }
 }

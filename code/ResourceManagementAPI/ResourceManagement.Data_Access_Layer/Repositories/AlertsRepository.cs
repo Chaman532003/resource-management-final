@@ -27,14 +27,14 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Alert?> GetAlertByAlertIdAsync(AlertRequest request)
+        public async Task<Alert?> GetAlertByAlertIdAsync(string id )
         {
-            if (request == null || string.IsNullOrEmpty(request.AlertId))
+            if (id == null || string.IsNullOrEmpty(id))
                 return null;
 
             return await _context.Alerts
                 .AsNoTracking()
-                .FirstOrDefaultAsync(a => a.AlertId == request.AlertId);
+                .FirstOrDefaultAsync(a => a.AlertId == id);
         }
 
         public async Task<bool> AddAlertAsync(Alert alert)
@@ -43,13 +43,13 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request)
+        public async Task<bool> DeleteAlertByAlertIdAsync(string id )
         {
-            if (request == null || string.IsNullOrEmpty(request.AlertId))
+            if (id== null || string.IsNullOrEmpty(id))
                 return false;
 
             var alert = await _context.Alerts
-                .FirstOrDefaultAsync(a => a.AlertId == request.AlertId);
+                .FirstOrDefaultAsync(a => a.AlertId == id);
 
             if (alert == null) return false;
 

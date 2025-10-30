@@ -15,12 +15,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
     public class TaskRepository : ITaskRepository
     {
         private readonly ResourceManagementDbContext _context;
-        private readonly IMapper _mapper;
 
-        public TaskRepository(ResourceManagementDbContext context, IMapper mapper)
+        public TaskRepository(ResourceManagementDbContext context)
         {
             _context = context;
-            _mapper = mapper;
         }
 
         public async Task<IEnumerable<EntityTask>> GetAllTasksAsync()
@@ -32,19 +30,19 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<EntityTask?> GetTaskByIdAsync(TaskIdDto idDto)
+        public async Task<EntityTask?> GetTaskByIdAsync(string id)
         {
             return await _context.Tasks
                 .Include(t => t.Project)
                 .Include(t => t.AssignedToNavigation)
                 .Include(t => t.AssignedByNavigation)
-                .FirstOrDefaultAsync(t => t.TaskId == idDto.TaskId);
+                .FirstOrDefaultAsync(t => t.TaskId == id);
         }
 
-        public async Task<IEnumerable<EntityTask>> GetTasksByEmployeeAsync(EmployeeTaskRequestDto requestDto)
+        public async Task<IEnumerable<EntityTask>> GetTasksByEmployeeAsync(Employee request)
         {
             return await _context.Tasks
-                .Where(t => t.AssignedTo == requestDto.EmployeeId)
+                .Where(t => t.AssignedTo == request.EmpId)
                 .Include(t => t.Project)
                 .Include(t => t.AssignedToNavigation)
                 .Include(t => t.AssignedByNavigation)
@@ -52,29 +50,29 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
         }
 
 
-        public async Task AddTaskAsync(TaskDto taskDto)
+        public async Task AddTaskAsync(EntityTask task)
         {
-            var taskEntity = _mapper.Map<EntityTask>(taskDto);
-            await _context.Tasks.AddAsync(taskEntity);
+            await _context.Tasks.AddAsync(task);
             await _context.SaveChangesAsync();
         }
 
-        public async Task UpdateTaskAsync(TaskDto taskDto)
+        public async Task<EntityTask> UpdateTaskAsync(EntityTask task)
         {
             var existingTask = await _context.Tasks
-                .FirstOrDefaultAsync(t => t.TaskId == taskDto.TaskId);
+                .FirstOrDefaultAsync(t => t.TaskId == task.TaskId);
 
             if (existingTask != null)
             {
-                _mapper.Map(taskDto, existingTask);
+                
                 await _context.SaveChangesAsync();
             }
+            return existingTask;
         }
 
-        public async Task DeleteTaskAsync(TaskIdDto idDto)
+        public async Task DeleteTaskAsync(string id)
         {
             var taskEntity = await _context.Tasks
-                .FirstOrDefaultAsync(t => t.TaskId == idDto.TaskId);
+                .FirstOrDefaultAsync(t => t.TaskId == id);
 
             if (taskEntity != null)
             {

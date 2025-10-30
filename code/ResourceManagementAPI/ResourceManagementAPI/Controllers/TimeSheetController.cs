@@ -1,8 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,34 +9,31 @@ namespace ResourceManagementAPI.Controllers
     public class TimeSheetController : ControllerBase
     {
         private readonly ITimeSheetService _service;
-        private readonly IMapper _mapper;
 
-        public TimeSheetController(ITimeSheetService service, IMapper mapper)
+        public TimeSheetController(ITimeSheetService service)
         {
             _service = service;
-            _mapper = mapper;
         }
 
         [HttpGet("get-all")]
         public async Task<IActionResult> GetAllTimeSheetAsync()
         {
             var timesheets = await _service.GetAllTimeSheetAsync();
-            var dtoList = _mapper.Map<IEnumerable<TimeSheetDto>>(timesheets);
-            return Ok(dtoList);
+            return Ok(timesheets);
         }
 
         [HttpGet("get-by-id")]
-        public async Task<IActionResult> GetTimesheetByTimesheetIdAsync([FromBody] TimesheetRequest request)
+        public async Task<IActionResult> GetTimesheetByTimesheetIdAsync([FromBody] GenericArgument request)
         {
-            if (request == null || string.IsNullOrEmpty(request.TimesheetId))
+            if (request == null || string.IsNullOrEmpty(request.argument))
                 return BadRequest("TimesheetId is required.");
 
-            var result = await _service.GetTimesheetByTimesheetIdAsync(request);
+            var result = await _service.GetTimesheetByTimesheetIdAsync(request.argument);
 
             if (result == null)
                 return NotFound("Timesheet not found.");
 
-            return Ok(_mapper.Map<TimeSheetDto>(result));
+            return Ok(result);
         }
 
         [HttpPost("add")]
@@ -47,8 +42,7 @@ namespace ResourceManagementAPI.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var entity = _mapper.Map<Timesheet>(dto);
-            var success = await _service.AddTimeSheetAsync(entity);
+            var success = await _service.AddTimeSheetAsync(dto);
 
             return success ? Ok("Timesheet added successfully.") : BadRequest("Failed to add timesheet.");
         }
@@ -59,26 +53,18 @@ namespace ResourceManagementAPI.Controllers
             if (dto == null || string.IsNullOrEmpty(dto.TimesheetId))
                 return BadRequest("TimesheetId is required.");
 
-            var existing = await _service.GetTimesheetByTimesheetIdAsync(
-                new TimesheetRequest { TimesheetId = dto.TimesheetId }
-            );
-
-            if (existing == null)
-                return NotFound("Timesheet not found.");
-
-            _mapper.Map(dto, existing);
-            var success = await _service.UpdateTimeSheetByTimesheetIdAsync(existing);
+            var success = await _service.UpdateTimeSheetByTimesheetIdAsync(dto);
 
             return success ? Ok("Timesheet updated successfully.") : BadRequest("Failed to update timesheet.");
         }
 
         [HttpDelete("delete")]
-        public async Task<IActionResult> DeleteTimeSheetByTimesheetIdAsync([FromBody] TimesheetRequest request)
+        public async Task<IActionResult> DeleteTimeSheetByTimesheetIdAsync([FromBody] GenericArgument request)
         {
-            if (request == null || string.IsNullOrEmpty(request.TimesheetId))
+            if (request == null || string.IsNullOrEmpty(request.argument))
                 return BadRequest("TimesheetId is required.");
 
-            var success = await _service.DeleteTimeSheetByTimesheetIdAsync(request);
+            var success = await _service.DeleteTimeSheetByTimesheetIdAsync(request.argument);
 
             return success ? Ok("Timesheet deleted successfully.") : NotFound("Timesheet not found.");
         }

@@ -22,15 +22,15 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Holiday?> GetHolidayByHolidayIdAsync(HolidayRequest request)
+        public async Task<Holiday?> GetHolidayByHolidayIdAsync(string id )
 
         {
-            if (request == null || string.IsNullOrEmpty(request.HolidayId))
+            if (id == null || string.IsNullOrEmpty(id))
                 return null;
 
             return await _context.Holidays
                 .AsNoTracking()
-                .FirstOrDefaultAsync(h => h.HolidayId == request.HolidayId);
+                .FirstOrDefaultAsync(h => h.HolidayId == id);
         }
 
 
@@ -47,12 +47,12 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
         }
 
         
-        public async Task<bool> DeleteHolidayByHolidayIdAsync(HolidayRequest request)
+        public async Task<bool> DeleteHolidayByHolidayIdAsync(string id)
         {
             
 
             var holiday = await _context.Holidays
-                .FirstOrDefaultAsync(h => h.HolidayId == request.HolidayId);
+                .FirstOrDefaultAsync(h => h.HolidayId == id);
 
             if (holiday == null) return false;
 

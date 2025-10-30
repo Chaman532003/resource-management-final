@@ -1,9 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -12,20 +9,17 @@ namespace ResourceManagementAPI.Controllers
     public class ProjectAssignmentController : ControllerBase
     {
         private readonly IProjectAssignmentService _service;
-        private readonly IMapper _mapper;
 
-        public ProjectAssignmentController(IProjectAssignmentService service, IMapper mapper)
+        public ProjectAssignmentController(IProjectAssignmentService service)
         {
             _service = service;
-            _mapper = mapper;
         }
 
         [HttpGet("get-all")]
         public async Task<IActionResult> GetAllAssignments()
         {
             var assignments = await _service.GetAllAssignmentsAsync();
-            var dtoList = _mapper.Map<IEnumerable<ProjectAssignmentDto>>(assignments);
-            return Ok(dtoList);
+            return Ok(assignments);
         }
 
         [HttpGet("get-by-id")]
@@ -38,8 +32,7 @@ namespace ResourceManagementAPI.Controllers
             if (assignment == null)
                 return NotFound("Assignment not found.");
 
-            var dto = _mapper.Map<ProjectAssignmentDto>(assignment);
-            return Ok(dto);
+            return Ok(assignment);
         }
 
         [HttpPost("add")]
@@ -48,9 +41,7 @@ namespace ResourceManagementAPI.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var assignment = _mapper.Map<ProjectAssignment>(dto);
-            var result = await _service.AddProjectAssignmentAsync(assignment);
-
+            var result = await _service.AddProjectAssignmentAsync(dto);
             return result ? Ok("Assignment added successfully.") : BadRequest("Failed to add assignment.");
         }
 
@@ -67,14 +58,9 @@ namespace ResourceManagementAPI.Controllers
             if (existing == null)
                 return NotFound("Assignment not found.");
 
-            _mapper.Map(dto, existing); 
-            var result = await _service.UpdateAssignmentByAssignmentIdAsync(existing);
-
-            return result
-                ? Ok("Assignment updated successfully.")
-                : BadRequest("Failed to update assignment.");
+            var result = await _service.UpdateAssignmentByAssignmentIdAsync(dto);
+            return result ? Ok("Assignment updated successfully.") : BadRequest("Failed to update assignment.");
         }
-
 
         [HttpDelete("delete")]
         public async Task<IActionResult> DeleteAssignmentByAssignmentId([FromBody] ProjectAssignmentRequest request)

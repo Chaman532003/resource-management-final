@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,12 +9,10 @@ namespace ResourceManagementAPI.Controllers
     public class SkillMasterController : ControllerBase
     {
         private readonly ISkillMasterService _skillService;
-        private readonly IMapper _mapper;
 
-        public SkillMasterController(ISkillMasterService skillService, IMapper mapper)
+        public SkillMasterController(ISkillMasterService skillService)
         {
             _skillService = skillService;
-            _mapper = mapper;
         }
 
         // GET: api/SkillMaster
@@ -24,8 +20,7 @@ namespace ResourceManagementAPI.Controllers
         public async Task<IActionResult> GetAllSkills()
         {
             var skills = await _skillService.GetAllSkills();
-            var dtoList = _mapper.Map<IEnumerable<SkillMasterDto>>(skills);
-            return Ok(dtoList);
+            return Ok(skills);
         }
 
         // GET: api/SkillMaster/{id}
@@ -36,8 +31,7 @@ namespace ResourceManagementAPI.Controllers
             if (skill == null)
                 return NotFound($"Skill with ID {arg.argument} not found.");
 
-            var dto = _mapper.Map<SkillMasterDto>(skill);
-            return Ok(dto);
+            return Ok(skill);
         }
 
         // POST: api/SkillMaster
@@ -47,10 +41,8 @@ namespace ResourceManagementAPI.Controllers
             if (skillDto == null)
                 return BadRequest("Invalid skill data.");
 
-            var skill = _mapper.Map<SkillMaster>(skillDto);
-            var added = await _skillService.AddSkill(skill);
-            var dto = _mapper.Map<SkillMasterDto>(added);
-            return CreatedAtAction(nameof(GetSkillById), new { id = dto.SkillId }, dto);
+            var added = await _skillService.AddSkill(skillDto);
+            return CreatedAtAction(nameof(GetSkillById), new { id = added.SkillId }, added);
         }
 
         // PUT: api/SkillMaster/{id}
@@ -60,14 +52,12 @@ namespace ResourceManagementAPI.Controllers
             if (skillDto == null)
                 return BadRequest("Skill ID mismatch.");
 
-            var skill = _mapper.Map<SkillMaster>(skillDto);
-            var updated = await _skillService.UpdateSkill(skill);
+            var updated = await _skillService.UpdateSkill(skillDto);
 
             if (updated == null)
-                return NotFound($"Skill with ID {skill.SkillId} not found.");
+                return NotFound($"Skill with ID {skillDto.SkillId} not found.");
 
-            var dto = _mapper.Map<SkillMasterDto>(updated);
-            return Ok(dto);
+            return Ok(updated);
         }
 
         // DELETE: api/SkillMaster/{id}

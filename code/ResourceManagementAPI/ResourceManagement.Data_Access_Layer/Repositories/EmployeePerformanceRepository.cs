@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
+using Task=System.Threading.Tasks.Task;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
@@ -29,19 +29,20 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest request)
+        public async Task<EmployeePerformance?> GetEmployeePerformanceByPerformanceIdAsync(string id )
         {
             return await _context.EmployeePerformances
                 .AsNoTracking()
                 .Include(ep => ep.Employee)
                 .Include(ep => ep.EvaluatedByNavigation)
-                .FirstOrDefaultAsync(ep => ep.EmpPerfId == request.EmpPerfId);
+                .FirstOrDefaultAsync(ep => ep.EmpPerfId == id);
         }
 
-        public async Task<bool> AddEmployeePerformanceAsync(EmployeePerformance performance)
+        public async Task<EmployeePerformance> AddEmployeePerformanceAsync(EmployeePerformance performance)
         {
             await _context.EmployeePerformances.AddAsync(performance);
-            return await _context.SaveChangesAsync() > 0;
+            await _context.SaveChangesAsync();
+            return performance;
         }
 
         public async Task<bool> UpdateEmployeePerformanceByPerformanceIdAsync(EmployeePerformance performance)
@@ -50,7 +51,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(EmployeePerformanceRequest request)
+        public async Task<bool> DeleteEmployeePerformanceByPerformanceIdAsync(string id )
         {
             var existing = await _context.EmployeePerformances.FindAsync(request.EmpPerfId);
             if (existing == null) return false;

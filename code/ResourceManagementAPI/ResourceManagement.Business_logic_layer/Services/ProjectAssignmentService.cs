@@ -1,11 +1,9 @@
-﻿using ResourceManagement.Business_logic_layer.Interfaces;
+﻿using AutoMapper;
+using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
@@ -13,29 +11,35 @@ namespace ResourceManagement.Business_logic_layer.Services
     public class ProjectAssignmentService : IProjectAssignmentService
     {
         private readonly IProjectAssignmentRepository _repository;
+        private readonly IMapper _mapper;
 
-        public ProjectAssignmentService(IProjectAssignmentRepository repository)
+        public ProjectAssignmentService(IProjectAssignmentRepository repository, IMapper mapper)
         {
             _repository = repository;
+            _mapper = mapper;
         }
 
-        public async Task<IEnumerable<ProjectAssignment>> GetAllAssignmentsAsync()
+        public async Task<IEnumerable<ProjectAssignmentDto>> GetAllAssignmentsAsync()
         {
-            return await _repository.GetAllAssignmentsAsync();
+            var assignments = await _repository.GetAllAssignmentsAsync();
+            return _mapper.Map<IEnumerable<ProjectAssignmentDto>>(assignments);
         }
 
-        public async Task<ProjectAssignment?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
+        public async Task<ProjectAssignmentDto?> GetAssignmentByAssignmentIdAsync(ProjectAssignmentRequest request)
         {
-            return await _repository.GetAssignmentByAssignmentIdAsync(request);
+            var assignment = await _repository.GetAssignmentByAssignmentIdAsync(request);
+            return _mapper.Map<ProjectAssignmentDto>(assignment);
         }
 
-        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignment assignment)
+        public async Task<bool> AddProjectAssignmentAsync(ProjectAssignmentDto assignmentDto)
         {
+            var assignment = _mapper.Map<ProjectAssignment>(assignmentDto);
             return await _repository.AddProjectAssignmentAsync(assignment);
         }
 
-        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignment assignment)
+        public async Task<bool> UpdateAssignmentByAssignmentIdAsync(ProjectAssignmentDto assignmentDto)
         {
+            var assignment = _mapper.Map<ProjectAssignment>(assignmentDto);
             return await _repository.UpdateAssignmentByAssignmentIdAsync(assignment);
         }
 

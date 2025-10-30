@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,33 +9,30 @@ namespace ResourceManagementAPI.Controllers
     public class EmployeeSkillController : ControllerBase
     {
         private readonly IEmployeeSkillService _employeeSkillService;
-        private readonly IMapper _mapper;
 
-        public EmployeeSkillController(IEmployeeSkillService employeeSkillService, IMapper mapper)
+        public EmployeeSkillController(IEmployeeSkillService employeeSkillService)
         {
             _employeeSkillService = employeeSkillService;
-            _mapper = mapper;
         }
 
         // GET: api/EmployeeSkill
         [HttpGet]
         public async Task<IActionResult> GetAllEmployeeSkills()
         {
-            var empSkills = await _employeeSkillService.GetAllEmployeeSkills();
-            var dtoList = _mapper.Map<IEnumerable<EmployeeSkillDto>>(empSkills);
-            return Ok(dtoList);
+            var employeeSkills = await _employeeSkillService.GetAllEmployeeSkills();
+            return Ok(employeeSkills);
         }
 
         // GET: api/EmployeeSkill/{id}
         [HttpGet("EmpSkill")]
         public async Task<IActionResult> GetEmployeeSkillById(GenericArgument arg)
         {
-            var empSkill = await _employeeSkillService.GetEmployeeSkillById(arg.argument);
-            if (empSkill == null)
-                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
+            var employeeSkill = await _employeeSkillService.GetEmployeeSkillById(arg.argument);
 
-            var dto = _mapper.Map<EmployeeSkillDto>(empSkill);
-            return Ok(dto);
+            if (employeeSkill == null)
+                return NotFound($"Employee skill with ID {arg.argument} not found.");
+
+            return Ok(employeeSkill);
         }
 
         // POST: api/EmployeeSkill
@@ -45,30 +40,25 @@ namespace ResourceManagementAPI.Controllers
         public async Task<IActionResult> AddEmployeeSkill(EmployeeSkillDto employeeSkillDto)
         {
             if (employeeSkillDto == null)
-                return BadRequest("Invalid EmployeeSkill data.");
+                return BadRequest("Invalid employee skill data.");
 
-            var empSkill = _mapper.Map<EmployeeSkill>(employeeSkillDto);
-            var added = await _employeeSkillService.AddEmployeeSkill(empSkill);
-            var dto = _mapper.Map<EmployeeSkillDto>(added);
-
-            return CreatedAtAction(nameof(GetEmployeeSkillById), new { id = dto.EmpSkillId }, dto);
+            var addedSkill = await _employeeSkillService.AddEmployeeSkill(employeeSkillDto);
+            return CreatedAtAction(nameof(GetEmployeeSkillById), new { id = addedSkill.EmpSkillId }, addedSkill);
         }
 
-        // PUT: api/EmployeeSkill/{id}
+        // PUT: api/EmployeeSkill
         [HttpPut("EmpSkill")]
         public async Task<IActionResult> UpdateEmployeeSkill(EmployeeSkillDto employeeSkillDto)
         {
             if (employeeSkillDto == null)
-                return BadRequest("EmployeeSkill ID mismatch.");
+                return BadRequest("Invalid employee skill data.");
 
-            var empSkill = _mapper.Map<EmployeeSkill>(employeeSkillDto);
-            var updated = await _employeeSkillService.UpdateEmployeeSkill(empSkill);
+            var updatedSkill = await _employeeSkillService.UpdateEmployeeSkill(employeeSkillDto);
 
-            if (updated == null)
-                return NotFound($"EmployeeSkill with ID {employeeSkillDto.EmployeeId} not found.");
+            if (updatedSkill == null)
+                return NotFound($"Employee skill with ID {employeeSkillDto.EmpSkillId} not found.");
 
-            var dto = _mapper.Map<EmployeeSkillDto>(updated);
-            return Ok(dto);
+            return Ok(updatedSkill);
         }
 
         // DELETE: api/EmployeeSkill/{id}
@@ -76,10 +66,11 @@ namespace ResourceManagementAPI.Controllers
         public async Task<IActionResult> DeleteEmployeeSkill(GenericArgument arg)
         {
             var deleted = await _employeeSkillService.DeleteEmployeeSkill(arg.argument);
-            if (!deleted)
-                return NotFound($"EmployeeSkill with ID {arg.argument} not found.");
 
-            return Ok($"EmployeeSkill with ID {arg.argument} deleted successfully.");
+            if (!deleted)
+                return NotFound($"Employee skill with ID {arg.argument} not found.");
+
+            return Ok($"Employee skill with ID {arg.argument} deleted successfully.");
         }
     }
 }

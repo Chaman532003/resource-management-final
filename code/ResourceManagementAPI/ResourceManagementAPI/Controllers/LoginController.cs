@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
+using System.Linq;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,21 +10,17 @@ namespace ResourceManagementAPI.Controllers
     public class LoginController : ControllerBase
     {
         private readonly ILoginService _loginService;
-        private readonly IMapper _mapper;
 
-        public LoginController(ILoginService loginService, IMapper mapper)
+        public LoginController(ILoginService loginService)
         {
             _loginService = loginService;
-            _mapper = mapper;
         }
 
-        
         [HttpGet]
         public async Task<IActionResult> GetAllUsers()
         {
             var users = await _loginService.GetAllUsers();
-            var dtoList = _mapper.Map<IEnumerable<UserDto>>(users);
-            return Ok(dtoList);
+            return Ok(users);
         }
 
         [HttpGet("login-by-id")]
@@ -35,8 +30,7 @@ namespace ResourceManagementAPI.Controllers
             if (user == null)
                 return NotFound($"User with ID {arg.argument} not found.");
 
-            var dto = _mapper.Map<UserDto>(user);
-            return Ok(dto);
+            return Ok(user);
         }
 
         [HttpPost]
@@ -45,11 +39,8 @@ namespace ResourceManagementAPI.Controllers
             if (userDto == null)
                 return BadRequest("Invalid user data.");
 
-            var user = _mapper.Map<User>(userDto);
-            var addedUser = await _loginService.AddUser(user);
-            var dto = _mapper.Map<UserDto>(addedUser);
-
-            return CreatedAtAction(nameof(GetUserById), new { id = dto.UserId }, dto);
+            var addedUser = await _loginService.AddUser(userDto);
+            return CreatedAtAction(nameof(GetUserById), new { id = addedUser.UserId }, addedUser);
         }
 
         [HttpPost("login")]
@@ -66,11 +57,9 @@ namespace ResourceManagementAPI.Controllers
             if (matchedUser == null)
                 return Unauthorized("Invalid credentials.");
 
-            var dto = _mapper.Map<UserDto>(matchedUser);
-            return Ok(dto);
+            return Ok(matchedUser);
         }
 
-      
         [HttpPut("login")]
         public async Task<IActionResult> UpdateUser([FromBody] UserLoginDto loginDto)
         {
@@ -81,16 +70,11 @@ namespace ResourceManagementAPI.Controllers
             if (user == null)
                 return NotFound($"User with ID {loginDto.EmpId} not found.");
 
-            // Update password
             user.Password = loginDto.Password;
-
             var updatedUser = await _loginService.UpdateUser(user);
-            var dto = _mapper.Map<UserDto>(updatedUser);
-
-            return Ok(dto);
+            return Ok(updatedUser);
         }
 
-        
         [HttpDelete("login")]
         public async Task<IActionResult> DeleteUser(GenericArgument arg)
         {
@@ -99,7 +83,6 @@ namespace ResourceManagementAPI.Controllers
                 return NotFound($"User with ID {arg.argument} not found.");
 
             return Ok($"User with ID {arg.argument} deleted successfully.");
-
         }
     }
 }

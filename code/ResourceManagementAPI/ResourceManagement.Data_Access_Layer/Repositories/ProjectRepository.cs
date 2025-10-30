@@ -1,23 +1,16 @@
-﻿using AutoMapper;
-using Microsoft.EntityFrameworkCore;
-using ResourceManagement.Data_Access_Layer.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Task = System.Threading.Tasks.Task;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
     public class ProjectRepository : IProjectRepository
     {
         private readonly ResourceManagementDbContext _context;
-        private readonly IMapper _mapper;
 
-        public ProjectRepository(ResourceManagementDbContext context, IMapper mapper)
+        public ProjectRepository(ResourceManagementDbContext context)
         {
             _context = context;
-            _mapper = mapper;
         }
 
         public async Task<IEnumerable<Project>> GetAllProjectsAsync()
@@ -25,36 +18,40 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.Projects.ToListAsync();
         }
 
-        public async Task<Project?> GetProjectByIdAsync(ProjectIdDto idDto)
+        public async Task<Project?> GetProjectByIdAsync(string projectId)
         {
-            return await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == idDto.ProjId);
+            return await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == projectId);
         }
 
-        public async Task AddProjectAsync(ProjectDto projectDto)
+        public async Task<Project> AddProjectAsync(Project project)
         {
-            var project = _mapper.Map<Project>(projectDto);
             await _context.Projects.AddAsync(project);
             await _context.SaveChangesAsync();
+            return project;
         }
 
-        public async Task UpdateProjectAsync(ProjectDto projectDto)
+        public async Task<Project> UpdateProjectAsync(Project project)
         {
-            var existingProject = await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == projectDto.ProjId);
+            var existingProject = await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == project.ProjId);
             if (existingProject != null)
             {
-                _mapper.Map(projectDto, existingProject);
+                _context.Projects.Update(project);
                 await _context.SaveChangesAsync();
+                return project;
             }
+            return null;
         }
 
-        public async Task DeleteProjectAsync(ProjectIdDto idDto)
+        public async Task<bool> DeleteProjectAsync(string projectId)
         {
-            var project = await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == idDto.ProjId);
+            var project = await _context.Projects.FirstOrDefaultAsync(p => p.ProjId == projectId);
             if (project != null)
             {
                 _context.Projects.Remove(project);
                 await _context.SaveChangesAsync();
+                return true;
             }
+            return false;
         }
     }
 }

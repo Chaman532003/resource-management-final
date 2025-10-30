@@ -1,9 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -12,12 +9,10 @@ namespace ResourceManagementAPI.Controllers
     public class PayrollController : ControllerBase
     {
         private readonly IPayRollService _payrollService;
-        private readonly IMapper _mapper;
 
-        public PayrollController(IPayRollService payrollService,IMapper mapper)
+        public PayrollController(IPayRollService payrollService)
         {
             _payrollService = payrollService;
-            _mapper = mapper;
         }
 
         [HttpGet]
@@ -47,16 +42,14 @@ namespace ResourceManagementAPI.Controllers
         [HttpPost]
         public async Task<IActionResult> Create([FromBody] PayrollDto dto)
         {
-            var entity = _mapper.Map<Payroll>(dto);
-            var result = await _payrollService.CreatePayRollAsync(entity);
+            var result = await _payrollService.CreatePayRollAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = result.PayrollId }, result);
         }
 
         [HttpPut("payroll")]
         public async Task<IActionResult> Update([FromBody] PayrollDto dto)
         {
-            var entity = _mapper.Map<Payroll>(dto);
-            var result = await _payrollService.UpdatePayRollAsync(entity);
+            var result = await _payrollService.UpdatePayRollAsync(dto);
             return Ok(result);
         }
 
