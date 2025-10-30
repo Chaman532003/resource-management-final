@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,74 +9,64 @@ namespace ResourceManagementAPI.Controllers
     public class SkillMasterController : ControllerBase
     {
         private readonly ISkillMasterService _skillService;
-        private readonly IMapper _mapper;
 
-        public SkillMasterController(ISkillMasterService skillService, IMapper mapper)
+        public SkillMasterController(ISkillMasterService skillService)
         {
             _skillService = skillService;
-            _mapper = mapper;
         }
 
-        // GET: api/SkillMaster
-        [HttpGet]
+        [HttpGet("get-all")]
         public async Task<IActionResult> GetAllSkills()
         {
-            var skills = await _skillService.GetAllSkills();
-            var dtoList = _mapper.Map<IEnumerable<SkillMasterDto>>(skills);
-            return Ok(dtoList);
+            var skills = await _skillService.GetAllSkillsAsync();
+            return Ok(skills);
         }
 
-        // GET: api/SkillMaster/{id}
-        [HttpGet("skillmaster")]
-        public async Task<IActionResult> GetSkillById(GenericArgument arg)
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetSkillById([FromBody] string id)
         {
-            var skill = await _skillService.GetSkillById(arg.argument);
+            if (string.IsNullOrEmpty(id))
+                return BadRequest("Skill ID is required.");
+
+            var skill = await _skillService.GetSkillByIdAsync(id);
             if (skill == null)
-                return NotFound($"Skill with ID {arg.argument} not found.");
+                return NotFound($"Skill with ID {id} not found.");
 
-            var dto = _mapper.Map<SkillMasterDto>(skill);
-            return Ok(dto);
+            return Ok(skill);
         }
 
-        // POST: api/SkillMaster
-        [HttpPost]
-        public async Task<IActionResult> AddSkill(SkillMasterDto skillDto)
+        [HttpPost("add")]
+        public async Task<IActionResult> AddSkill([FromBody] SkillMasterDto dto)
         {
-            if (skillDto == null)
-                return BadRequest("Invalid skill data.");
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-            var skill = _mapper.Map<SkillMaster>(skillDto);
-            var added = await _skillService.AddSkill(skill);
-            var dto = _mapper.Map<SkillMasterDto>(added);
-            return CreatedAtAction(nameof(GetSkillById), new { id = dto.SkillId }, dto);
+            var added = await _skillService.AddSkillAsync(dto);
+            return Ok(added);
         }
 
-        // PUT: api/SkillMaster/{id}
-        [HttpPut("skillmaster")]
-        public async Task<IActionResult> UpdateSkill(SkillMasterDto skillDto)
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateSkill([FromBody] SkillMasterDto dto)
         {
-            if (skillDto == null)
-                return BadRequest("Skill ID mismatch.");
+            if (dto == null || string.IsNullOrEmpty(dto.SkillId))
+                return BadRequest("Skill ID is required.");
 
-            var skill = _mapper.Map<SkillMaster>(skillDto);
-            var updated = await _skillService.UpdateSkill(skill);
-
-            if (updated == null)
-                return NotFound($"Skill with ID {skill.SkillId} not found.");
-
-            var dto = _mapper.Map<SkillMasterDto>(updated);
-            return Ok(dto);
+            var updated = await _skillService.UpdateSkillAsync(dto);
+            return updated == null
+                ? NotFound($"Skill with ID {dto.SkillId} not found.")
+                : Ok(updated);
         }
 
-        // DELETE: api/SkillMaster/{id}
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteSkill(GenericArgument arg)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteSkill([FromBody] string id)
         {
-            var deleted = await _skillService.DeleteSkill(arg.argument);
-            if (!deleted)
-                return NotFound($"Skill with ID {arg.argument} not found.");
+            if (string.IsNullOrEmpty(id))
+                return BadRequest("Skill ID is required.");
 
-            return Ok($"Skill with ID {arg.argument} deleted successfully.");
+            var deleted = await _skillService.DeleteSkillAsync(id);
+            return deleted
+                ? Ok($"Skill with ID {id} deleted successfully.")
+                : NotFound($"Skill with ID {id} not found.");
         }
     }
 }

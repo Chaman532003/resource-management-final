@@ -1,8 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,53 +9,60 @@ namespace ResourceManagementAPI.Controllers
     public class RoleController : ControllerBase
     {
         private readonly IRoleService _roleService;
-        private readonly IMapper _mapper;
 
-        public RoleController(IRoleService roleService, IMapper mapper)
+        public RoleController(IRoleService roleService)
         {
             _roleService = roleService;
-            _mapper = mapper;
         }
 
-        [HttpGet]
+        [HttpGet("get-all")]
         public async Task<IActionResult> GetAllRoles()
         {
-            var roles = await _roleService.GetAllRoles();
-            var dtoList = _mapper.Map<IEnumerable<RoleDTO>>(roles);
-            return Ok(dtoList);
+            var roles = await _roleService.GetAllRolesAsync();
+            return Ok(roles);
         }
 
-        [HttpGet("role-by-id")]
-        public async Task<IActionResult> GetRoleById(GenericArgument arg)
+        [HttpGet("get-by-id")]
+        public async Task<IActionResult> GetRoleById([FromBody] string id)
         {
-            var role = await _roleService.GetRoleById(arg.argument);
-            var dto = _mapper.Map<RoleDTO>(role);
-            return Ok(dto);
+            if (string.IsNullOrEmpty(id))
+                return BadRequest("Role ID is required.");
+
+            var role = await _roleService.GetRoleByIdAsync(id);
+            if (role == null)
+                return NotFound("Role not found.");
+
+            return Ok(role);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AddRole(RoleDTO roleDto)
+        [HttpPost("add")]
+        public async Task<IActionResult> AddRole([FromBody] RoleDTO dto)
         {
-            var role = _mapper.Map<Role>(roleDto);
-            var added = await _roleService.AddRole(role);
-            var dto = _mapper.Map<RoleDTO>(added);
-            return Ok(dto);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var added = await _roleService.AddRoleAsync(dto);
+            return Ok(added);
         }
 
-        [HttpPut("role")]
-        public async Task<IActionResult> UpdateRole(GenericArgument arg, RoleDTO roleDto)
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateRole([FromBody] RoleDTO dto)
         {
-            var role = _mapper.Map<Role>(roleDto);
-            var updated = await _roleService.UpdateRole(role);
-            var dto = _mapper.Map<RoleDTO>(updated);
-            return Ok(dto);
+            if (dto == null || string.IsNullOrEmpty(dto.RoleId))
+                return BadRequest("Role ID is required.");
+
+            var updated = await _roleService.UpdateRoleAsync(dto);
+            return updated == null ? NotFound("Role not found.") : Ok(updated);
         }
 
-        [HttpDelete("role")]
-        public async Task<IActionResult> DeleteRole(GenericArgument arg)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteRole([FromBody] string id)
         {
-            var deleted = await _roleService.DeleteRole(arg.argument);
-            return Ok(deleted);
+            if (string.IsNullOrEmpty(id))
+                return BadRequest("Role ID is required.");
+
+            var deleted = await _roleService.DeleteRoleAsync(id);
+            return deleted ? Ok("Role deleted successfully.") : NotFound("Role not found.");
         }
     }
 }

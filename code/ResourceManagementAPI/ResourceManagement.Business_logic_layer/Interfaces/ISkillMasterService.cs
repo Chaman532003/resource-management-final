@@ -1,18 +1,13 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
     public interface ISkillMasterService
     {
-        Task<IEnumerable<SkillMaster>> GetAllSkills();
-        Task<SkillMaster> GetSkillById(string id);
-        Task<SkillMaster> AddSkill(SkillMaster skill);
-        Task<SkillMaster> UpdateSkill(SkillMaster skill);
-        Task<bool> DeleteSkill(string id);
+        Task<IEnumerable<SkillMasterDto>> GetAllSkillsAsync();
+        Task<SkillMasterDto?> GetSkillByIdAsync(string id);
+        Task<SkillMasterDto?> AddSkillAsync(SkillMasterDto dto);
+        Task<SkillMasterDto?> UpdateSkillAsync(SkillMasterDto dto);
+        Task<bool> DeleteSkillAsync(string id);
     }
 }

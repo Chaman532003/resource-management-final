@@ -1,46 +1,55 @@
-﻿using ResourceManagement.Business_logic_layer.Interfaces;
+﻿using AutoMapper;
+using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
     public class SkillMasterService : ISkillMasterService
     {
-        private readonly ISkillMasterRepository _skillMasterRepository;
+        private readonly ISkillMasterRepository _skillRepository;
+        private readonly IMapper _mapper;
 
-        public SkillMasterService(ISkillMasterRepository skillMasterRepository)
+        public SkillMasterService(ISkillMasterRepository skillRepository, IMapper mapper)
         {
-            _skillMasterRepository = skillMasterRepository;
+            _skillRepository = skillRepository;
+            _mapper = mapper;
         }
 
-        public async Task<SkillMaster> AddSkill(SkillMaster skill)
+        public async Task<IEnumerable<SkillMasterDto>> GetAllSkillsAsync()
         {
-            return await _skillMasterRepository.AddSkill(skill);
+            var skills = await _skillRepository.GetAllSkills();
+            return _mapper.Map<IEnumerable<SkillMasterDto>>(skills);
         }
 
-        public async Task<bool> DeleteSkill(string id)
+        public async Task<SkillMasterDto?> GetSkillByIdAsync(string id)
         {
-            return await _skillMasterRepository.DeleteSkill(id);
+            var skill = await _skillRepository.GetSkillById(id);
+            return skill == null ? null : _mapper.Map<SkillMasterDto>(skill);
         }
 
-        public async Task<IEnumerable<SkillMaster>> GetAllSkills()
+        public async Task<SkillMasterDto?> AddSkillAsync(SkillMasterDto dto)
         {
-            return await _skillMasterRepository.GetAllSkills();
+            var entity = _mapper.Map<SkillMaster>(dto);
+            var added = await _skillRepository.AddSkill(entity);
+            return _mapper.Map<SkillMasterDto>(added);
         }
 
-        public async Task<SkillMaster> GetSkillById(string id)
+        public async Task<SkillMasterDto?> UpdateSkillAsync(SkillMasterDto dto)
         {
-            return await _skillMasterRepository.GetSkillById(id);
+            var existing = await _skillRepository.GetSkillById(dto.SkillId);
+            if (existing == null)
+                return null;
+
+            var entity = _mapper.Map<SkillMaster>(dto);
+            var updated = await _skillRepository.UpdateSkill(entity);
+            return _mapper.Map<SkillMasterDto>(updated);
         }
 
-        public async Task<SkillMaster> UpdateSkill(SkillMaster skill)
+        public async Task<bool> DeleteSkillAsync(string id)
         {
-            return await _skillMasterRepository.UpdateSkill(skill);
+            return await _skillRepository.DeleteSkill(id);
         }
     }
 }

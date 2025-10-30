@@ -1,13 +1,13 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
     public interface ILoginService
     {
-        Task<IEnumerable<User>> GetAllUsers();
-        Task<User> GetUserById(string id);
-        Task<User> AddUser(User user);
-        Task<User> UpdateUser(User user);
+        Task<IEnumerable<UserDto>> GetAllUsers();
+        Task<UserDto> GetUserById(string id);
+        Task<UserDto> AddUser(UserDto userDto);
+        Task<UserDto> UpdateUser(UserLoginDto loginDto);
         Task<bool> DeleteUser(string id);
     }
 }

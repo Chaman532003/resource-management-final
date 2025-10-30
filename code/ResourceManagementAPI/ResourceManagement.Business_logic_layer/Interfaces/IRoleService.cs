@@ -1,18 +1,13 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
     public interface IRoleService
     {
-        Task<IEnumerable<Role>> GetAllRoles();
-        Task<Role> GetRoleById(string id);
-        Task<Role> AddRole(Role role);
-        Task<Role> UpdateRole( Role role);
-        Task<bool> DeleteRole(string id);
+        Task<IEnumerable<RoleDTO>> GetAllRolesAsync();
+        Task<RoleDTO?> GetRoleByIdAsync(string id);
+        Task<RoleDTO?> AddRoleAsync(RoleDTO dto);
+        Task<RoleDTO?> UpdateRoleAsync(RoleDTO dto);
+        Task<bool> DeleteRoleAsync(string id);
     }
 }

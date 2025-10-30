@@ -1,47 +1,51 @@
-﻿using AutoMapper;
-using ResourceManagement.Business_logic_layer.Interfaces;
-using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Interfaces; 
-using Task = System.Threading.Tasks.Task;
+﻿using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.Models;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
     public class ProjectService : IProjectService
     {
-        private readonly IProjectRepository _repository;
-        private readonly IMapper _mapper;
+        private readonly IProjectRepository _projectRepository;
 
-        public ProjectService(IProjectRepository repository, IMapper mapper)
+        public ProjectService(IProjectRepository projectRepository)
         {
-            _repository = repository;
-            _mapper = mapper;
+            _projectRepository = projectRepository;
         }
 
-        public async Task<IEnumerable<ProjectDto>> GetAllProjectsAsync()
+        public async Task<IEnumerable<Project>> GetAllProjectsAsync()
         {
-            var projects = await _repository.GetAllProjectsAsync();
-            return _mapper.Map<IEnumerable<ProjectDto>>(projects);
+            var data = await _projectRepository.GetAllProjectsAsync();
+            return data;
         }
 
-        public async Task<ProjectDto?> GetProjectByIdAsync(ProjectIdDto idDto)
+        public async Task<Project?> GetProjectByIdAsync(string projectId)
         {
-            var project = await _repository.GetProjectByIdAsync(idDto);
-            return _mapper.Map<ProjectDto?>(project);
+            var entity = await _projectRepository.GetProjectByIdAsync(projectId);
+            return entity == null ? null : entity;
         }
 
-        public async Task AddProjectAsync(ProjectDto projectDto)
+        public async Task<Project> CreateProjectAsync(Project dto)
         {
-            await _repository.AddProjectAsync(projectDto);
+            await _projectRepository.CreateProjectAsync(dto);
+            return dto;
         }
 
-        public async Task UpdateProjectAsync(ProjectDto projectDto)
+        public async Task<Project?> UpdateProjectAsync(Project dto)
         {
-            await _repository.UpdateProjectAsync(projectDto);
+            var existing = await _projectRepository.GetProjectByIdAsync(dto.ProjId);
+            if (existing == null) return null;
+
+            await _projectRepository.UpdateProjectAsync(dto);
+            return dto;
         }
 
-        public async Task DeleteProjectAsync(ProjectIdDto idDto)
+        public async Task<Project> DeleteProjectAsync(string projectId)
         {
-            await _repository.DeleteProjectAsync(idDto);
+            var project = await _projectRepository.DeleteProjectAsync(projectId);
+            return project;
         }
     }
 }
