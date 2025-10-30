@@ -48,7 +48,7 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
 
             if (existing != null)
             {
-                _context.EmployeeSkills.Update(employeeSkill);
+                _context.EmployeeSkills.Update(existing);
                 await _context.SaveChangesAsync();
                 return employeeSkill;
             }
