@@ -9,5 +9,7 @@ namespace ResourceManagement.Business_logic_layer.Interfaces
         Task<UserDto> AddUser(UserDto userDto);
         Task<UserDto> UpdateUser(UserLoginDto loginDto);
         Task<bool> DeleteUser(string id);
+
+        Task<UserDto?> ValidateUserAsync(string empId, string plainPassword);
     }
 }

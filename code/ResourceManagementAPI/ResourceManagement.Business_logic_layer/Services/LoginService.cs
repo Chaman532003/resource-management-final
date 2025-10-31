@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Business_logic_layer.Security;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
@@ -15,11 +16,6 @@ namespace ResourceManagement.Business_logic_layer.Services
         {
             _loginRepository = loginRepository;
             _mapper = mapper;
-        }
-        public LoginService(ILoginRepository loginRepository)
-        {
-            _loginRepository = loginRepository;
-           
         }
 
         public async Task<IEnumerable<UserDto>> GetAllUsers()
@@ -37,6 +33,10 @@ namespace ResourceManagement.Business_logic_layer.Services
         public async Task<UserDto> AddUser(UserDto userDto)
         {
             var user = _mapper.Map<User>(userDto);
+
+          
+            user.Password = PasswordHasher.HashPassword(userDto.Password);
+
             var addedUser = await _loginRepository.AddUser(user);
             return _mapper.Map<UserDto>(addedUser);
         }
@@ -47,7 +47,7 @@ namespace ResourceManagement.Business_logic_layer.Services
             if (user == null)
                 return null!;
 
-            user.Password = loginDto.Password;
+            user.Password = PasswordHasher.HashPassword(loginDto.Password);
 
             var updatedUser = await _loginRepository.UpdateUser(user);
             return _mapper.Map<UserDto>(updatedUser);
@@ -56,6 +56,20 @@ namespace ResourceManagement.Business_logic_layer.Services
         public async Task<bool> DeleteUser(string id)
         {
             return await _loginRepository.DeleteUser(id);
+        }
+
+     
+        public async Task<UserDto?> ValidateUserAsync(string empId, string plainPassword)
+        {
+            var user = await _loginRepository.GetUserById(empId);
+            if (user == null)
+                return null;
+
+            bool isValid = PasswordHasher.VerifyPassword(plainPassword, user.Password);
+            if (!isValid)
+                return null;
+
+            return _mapper.Map<UserDto>(user);
         }
     }
 }
