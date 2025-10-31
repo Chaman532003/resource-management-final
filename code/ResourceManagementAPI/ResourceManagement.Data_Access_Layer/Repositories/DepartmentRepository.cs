@@ -31,10 +31,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             await _context.SaveChangesAsync();
             return department;
         }
-        public async Task<Department> UpdateDepartment(string id, Department department)
+        public async Task<Department> UpdateDepartment(Department department)
         {
-            var usr = await _context.Departments.FindAsync(id);
-            if (id == null || usr == null)
+            var usr = await _context.Departments.FirstOrDefaultAsync(d=>d.DeptId==department.DeptId);
+            if (usr != null)
             {
                 _context.Departments.Update(department);
                 await _context.SaveChangesAsync();

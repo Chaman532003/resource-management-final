@@ -1,8 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using AutoMapper;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
+using System.Threading.Tasks;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -10,60 +9,49 @@ namespace ResourceManagementAPI.Controllers
     [ApiController]
     public class ProjectController : ControllerBase
     {
-        private readonly IProjectService _service;
-        private readonly IMapper _mapper;
+        private readonly IProjectService _projectService;
 
-        public ProjectController(IProjectService service, IMapper mapper)
+        public ProjectController(IProjectService projectService)
         {
-            _service = service;
-            _mapper = mapper;
+            _projectService = projectService;
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<ProjectDto>>> GetAll()
+        public async Task<IActionResult> GetAllProjects()
         {
-            var projects = await _service.GetAllAsync();
-            var result = _mapper.Map<IEnumerable<ProjectDto>>(projects);
-            return Ok(result);
+            var projects = await _projectService.GetAllProjectsAsync();
+            return Ok(projects);
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<ProjectDto>> GetById(string id)
+        [HttpPost("GetById")]
+        public async Task<IActionResult> GetProjectById([FromBody] ProjectIdDto idDto)
         {
-            var project = await _service.GetByIdAsync(id);
+            var project = await _projectService.GetProjectByIdAsync(idDto);
             if (project == null)
-                return NotFound();
+                return NotFound($"Project with ID {idDto.ProjId} not found.");
 
-            var result = _mapper.Map<ProjectDto>(project);
-            return Ok(result);
+            return Ok(project);
         }
 
         [HttpPost]
-        public async Task<ActionResult> Add(ProjectDto projectDto)
+        public async Task<IActionResult> AddProject([FromBody] ProjectDto dto)
         {
-            var project = _mapper.Map<Project>(projectDto);
-            project.ProjId = Guid.NewGuid().ToString();
-
-            await _service.AddAsync(project);
-            return Ok(new { message = "Project added successfully." });
+            await _projectService.AddProjectAsync(dto);
+            return Ok("Project added successfully.");
         }
 
-        [HttpPut("{id}")]
-        public async Task<ActionResult> Update(string id, ProjectDto projectDto)
+        [HttpPut]
+        public async Task<IActionResult> UpdateProject([FromBody] ProjectDto dto)
         {
-            if (id != projectDto.ProjId)
-                return BadRequest();
-
-            var project = _mapper.Map<Project>(projectDto);
-            await _service.UpdateAsync(project);
-            return Ok(new { message = "Project updated successfully." });
+            await _projectService.UpdateProjectAsync(dto);
+            return Ok("Project updated successfully.");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<ActionResult> Delete(string id)
+        [HttpDelete]
+        public async Task<IActionResult> DeleteProject([FromBody] ProjectIdDto idDto)
         {
-            await _service.DeleteAsync(id);
-            return Ok(new { message = "Project deleted successfully." });
+            await _projectService.DeleteProjectAsync(idDto);
+            return Ok("Project deleted successfully.");
         }
     }
 }

@@ -1,8 +1,6 @@
-﻿using AutoMapper;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagementAPI.Controllers
 {
@@ -11,60 +9,61 @@ namespace ResourceManagementAPI.Controllers
     public class HolidayController : ControllerBase
     {
         private readonly IHolidayService _service;
-        private readonly IMapper _mapper;
 
-        public HolidayController(IHolidayService service, IMapper mapper)
+        public HolidayController(IHolidayService service)
         {
             _service = service;
-            _mapper = mapper;
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAllHolidays()
         {
             var holidays = await _service.GetAllHolidaysAsync();
-            var dtoList = _mapper.Map<IEnumerable<HolidayDto>>(holidays);
-            return Ok(dtoList);
+            return Ok(holidays);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetHolidayById(string id)
+        [HttpPost("get-by-id")]
+        public async Task<IActionResult> GetHolidayByHolidayId([FromBody] GenericArgument request)
         {
-            var holiday = await _service.GetHolidayByIdAsync(id);
-            if (holiday == null) return NotFound();
+            if (request == null || string.IsNullOrWhiteSpace(request.argument))
+                return BadRequest("HolidayId is required.");
 
-            var dto = _mapper.Map<HolidayDto>(holiday);
-            return Ok(dto);
+            var holiday = await _service.GetHolidayByHolidayIdAsync(request.argument);
+            if (holiday == null)
+                return NotFound($"Holiday with ID '{request.argument}' not found.");
+
+            return Ok(holiday);
         }
 
-        [HttpPost]
+        [HttpPost("add")]
         public async Task<IActionResult> AddHoliday([FromBody] HolidayDto dto)
         {
-            if (!ModelState.IsValid) return BadRequest(ModelState);
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-            var holiday = _mapper.Map<Holiday>(dto);
-            var result = await _service.AddHolidayAsync(holiday);
-
-            return result ? Ok("Holiday added successfully") : BadRequest("Failed to add holiday");
+           
+            var result = await _service.AddHolidayAsync(dto);
+            return result ? Ok("Holiday added successfully.") : BadRequest("Failed to add holiday.");
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateHoliday(string id, [FromBody] HolidayDto dto)
+        [HttpPut("update")]
+        public async Task<IActionResult> UpdateHolidayByHolidayId([FromBody] HolidayDto dto)
         {
-            var existing = await _service.GetHolidayByIdAsync(id);
-            if (existing == null) return NotFound();
+            if (dto == null || string.IsNullOrWhiteSpace(dto.HolidayId))
+                return BadRequest("HolidayId is required.");
 
-            _mapper.Map(dto, existing);
-            var result = await _service.UpdateHolidayAsync(existing);
-
-            return result ? Ok("Updated successfully") : BadRequest("Update failed");
+            var result = await _service.UpdateHolidayByHolidayIdAsync(dto);
+            return result ? Ok("Holiday updated successfully.") : BadRequest("Failed to update holiday.");
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeleteHoliday(string id)
+        [HttpDelete("delete")]
+        public async Task<IActionResult> DeleteHolidayByHolidayId([FromBody] GenericArgument request)
         {
-            var result = await _service.DeleteHolidayAsync(id);
-            return result ? Ok("Deleted successfully") : NotFound("Holiday not found");
+            if (request == null || string.IsNullOrWhiteSpace(request.argument))
+                return BadRequest("HolidayId is required.");
+
+            var result = await _service.DeleteHolidayByHolidayIdAsync(request.argument);
+            return result ? Ok("Holiday deleted successfully.") : NotFound($"Holiday with ID '{request.argument}' not found.");
         }
     }
 }

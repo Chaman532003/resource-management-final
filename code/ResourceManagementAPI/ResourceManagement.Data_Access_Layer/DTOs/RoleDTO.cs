@@ -1,12 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace ResourceManagement.Data_Access_Layer.DTOs
+﻿namespace ResourceManagement.Data_Access_Layer.DTOs
 {
-    internal class RoleDTO
+    public class RoleDTO
     {
+        public string RoleId { get; set; } = null!;
+        public string RoleName { get; set; } = null!;
+        public string? Description { get; set; }
+
+     
+        public int EmployeeCount { get; set; }
+        public int UserCount { get; set; }
     }
 }

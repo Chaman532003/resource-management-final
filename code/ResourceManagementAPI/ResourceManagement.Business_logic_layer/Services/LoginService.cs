@@ -1,48 +1,61 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
-using ResourceManagement.Data_Access_Layer.Repositories;
+﻿using AutoMapper;
 using ResourceManagement.Business_logic_layer.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.Models;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    internal class LoginService : ILoginService
+    public class LoginService : ILoginService
     {
         private readonly ILoginRepository _loginRepository;
+        private readonly IMapper _mapper;
 
+        public LoginService(ILoginRepository loginRepository, IMapper mapper)
+        {
+            _loginRepository = loginRepository;
+            _mapper = mapper;
+        }
         public LoginService(ILoginRepository loginRepository)
         {
             _loginRepository = loginRepository;
+           
         }
 
-        public async Task<User> AddUser(User user)
+        public async Task<IEnumerable<UserDto>> GetAllUsers()
         {
-            return await _loginRepository.AddUser(user);
+            var users = await _loginRepository.GetAllUsers();
+            return _mapper.Map<IEnumerable<UserDto>>(users);
+        }
 
+        public async Task<UserDto> GetUserById(string id)
+        {
+            var user = await _loginRepository.GetUserById(id);
+            return _mapper.Map<UserDto>(user);
+        }
+
+        public async Task<UserDto> AddUser(UserDto userDto)
+        {
+            var user = _mapper.Map<User>(userDto);
+            var addedUser = await _loginRepository.AddUser(user);
+            return _mapper.Map<UserDto>(addedUser);
+        }
+
+        public async Task<UserDto> UpdateUser(UserLoginDto loginDto)
+        {
+            var user = await _loginRepository.GetUserById(loginDto.EmpId);
+            if (user == null)
+                return null!;
+
+            user.Password = loginDto.Password;
+
+            var updatedUser = await _loginRepository.UpdateUser(user);
+            return _mapper.Map<UserDto>(updatedUser);
         }
 
         public async Task<bool> DeleteUser(string id)
         {
             return await _loginRepository.DeleteUser(id);
-        }
-
-        public async Task<IEnumerable<User>> GetAllUsers()
-        {
-            return await _loginRepository.GetAllUsers();
-        }
-
-        public async Task<User> GetUserById(string id)
-        {
-            return await _loginRepository.GetUserById(id);
-        }
-
-        public async Task<User> UpdateUser(string id, User user)
-        {
-            return await _loginRepository.UpdateUser(id, user);
         }
     }
 }

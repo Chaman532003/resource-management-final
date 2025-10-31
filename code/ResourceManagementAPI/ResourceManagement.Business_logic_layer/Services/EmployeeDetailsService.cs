@@ -1,25 +1,33 @@
+using AutoMapper;
 using ResourceManagement.Business_logic_layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using ResourceManagement.Data_Access_Layer.Repositories;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
-    public class EmployeeDetailsService 
+    public class EmployeeDetailsService : IEmployeeDetailsService
     {
         private readonly IEmployeeDetailsRepository _repository;
+        private readonly IMapper _mapper;
 
+        public EmployeeDetailsService(IEmployeeDetailsRepository repository, IMapper mapper)
+        {
+            _repository = repository;
+            _mapper = mapper;
+        }
         public EmployeeDetailsService(IEmployeeDetailsRepository repository)
         {
             _repository = repository;
+            
         }
 
-        public async Task<Employee?> GetMyProfileAsync(string empId)
+        public async Task<EmployeeProfileDto?> GetMyProfileAsync(EmployeeIdDto dto)
         {
-            return await _repository.GetMyProfileAsync(empId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            var employee = await _repository.GetMyProfileAsync(dto);
+            return _mapper.Map<EmployeeProfileDto?>(employee);
         }
-
 
         public async Task<string> CreateEmployeeAsync(EmployeeProfileDto dto)
         {
@@ -27,57 +35,68 @@ namespace ResourceManagement.Business_logic_layer.Services
             return await _repository.CreateEmployeeAsync(dto);
         }
 
-        public async Task<bool> DeleteEmployeeAsync(string empId)
+        public async Task<bool> UpdateMyProfileAsync(EmployeeProfileDto dto)
         {
-            if (string.IsNullOrWhiteSpace(empId)) return false;
-            return await _repository.DeleteEmployeeAsync(empId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            return await _repository.UpdateMyProfileAsync(dto);
         }
 
-        public async Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto)
+        public async Task<bool> DeleteEmployeeAsync(EmployeeIdDto dto)
         {
-            return await _repository.UpdateMyProfileAsync(empId, dto);
+            if (dto == null || string.IsNullOrWhiteSpace(dto.EmpId)) return false;
+            return await _repository.DeleteEmployeeAsync(dto);
         }
 
-        public async Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData)
+        public async Task<bool> UploadMyProfilePhotoAsync(ProfilePhotoUploadDto dto)
         {
-            if (photoData == null || photoData.Length == 0) return false;
-            return await _repository.UploadMyProfilePhotoAsync(empId, photoData);
+            if (dto?.PhotoData == null || dto.PhotoData.Length == 0) return false;
+            return await _repository.UploadMyProfilePhotoAsync(dto);
         }
 
-        public async Task<IEnumerable<Payroll>> GetMyPayrollsAsync(string empId)
+        
+        public async Task<IEnumerable<PayrollDto>> GetMyPayrollsAsync(EmployeeIdDto dto)
         {
-            return await _repository.GetMyPayrollsAsync(empId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            var payrolls = await _repository.GetMyPayrollsAsync(dto);
+            return _mapper.Map<IEnumerable<PayrollDto>>(payrolls);
         }
 
-        public async Task<Payroll?> GetMyPayslipByIdAsync(string empId, string payrollId)
+        public async Task<PayrollDto?> GetMyPayslipByIdAsync(PayslipRequestDto dto)
         {
-            return await _repository.GetMyPayslipByIdAsync(empId, payrollId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            var payroll = await _repository.GetMyPayslipByIdAsync(dto);
+            return _mapper.Map<PayrollDto?>(payroll);
         }
 
-        public async Task<byte[]?> DownloadMyPayslipAsync(string empId, string payrollId)
+        public async Task<byte[]?> DownloadMyPayslipAsync(PayslipRequestDto dto)
         {
-            return await _repository.DownloadMyPayslipAsync(empId, payrollId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            return await _repository.DownloadMyPayslipAsync(dto);
         }
 
-        public async Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(string empId)
+        public async Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(EmployeeIdDto dto)
         {
-            return await _repository.GetMyDocumentsAsync(empId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            return await _repository.GetMyDocumentsAsync(dto);
         }
 
-        public async Task<byte[]?> DownloadMyDocumentAsync(string empId, string documentType)
+        public async Task<byte[]?> DownloadMyDocumentAsync(DocumentRequestDto dto)
         {
-            return await _repository.DownloadMyDocumentAsync(empId, documentType);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            return await _repository.DownloadMyDocumentAsync(dto);
         }
 
-        public async Task<bool> UploadMyDocumentAsync(string empId, string documentType, byte[] document)
+        public async Task<bool> UploadMyDocumentAsync(EmployeeDocumentUploadDto dto)
         {
-            if (document == null || document.Length == 0) return false;
-            return await _repository.UploadMyDocumentAsync(empId, documentType, document);
+            if (dto?.Document == null || dto.Document.Length == 0) return false;
+            return await _repository.UploadMyDocumentAsync(dto);
         }
 
-        public async Task<IEnumerable<EmployeeSkill>> GetMySkillsAsync(string empId)
+        public async Task<IEnumerable<EmployeeSkillDto>> GetMySkillsAsync(EmployeeIdDto dto)
         {
-            return await _repository.GetMySkillsAsync(empId);
+            if (dto == null) throw new ArgumentNullException(nameof(dto));
+            var skills = await _repository.GetMySkillsAsync(dto);
+            return _mapper.Map<IEnumerable<EmployeeSkillDto>>(skills);
         }
     }
 }

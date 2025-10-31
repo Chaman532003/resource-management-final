@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
 using System;
@@ -26,8 +27,11 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
                 .ToListAsync();
         }
 
-        public async Task<Alert?> GetAlertByIdAsync(string id)
+        public async Task<Alert?> GetAlertByAlertIdAsync(string id )
         {
+            if (id == null || string.IsNullOrEmpty(id))
+                return null;
+
             return await _context.Alerts
                 .AsNoTracking()
                 .FirstOrDefaultAsync(a => a.AlertId == id);
@@ -39,9 +43,14 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return await _context.SaveChangesAsync() > 0;
         }
 
-        public async Task<bool> DeleteAlertAsync(string id)
+        public async Task<bool> DeleteAlertByAlertIdAsync(string id )
         {
-            var alert = await _context.Alerts.FindAsync(id);
+            if (id== null || string.IsNullOrEmpty(id))
+                return false;
+
+            var alert = await _context.Alerts
+                .FirstOrDefaultAsync(a => a.AlertId == id);
+
             if (alert == null) return false;
 
             _context.Alerts.Remove(alert);

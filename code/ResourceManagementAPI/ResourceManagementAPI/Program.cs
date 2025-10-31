@@ -1,8 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using ResourceManagement.Data_Access_Layer.Mappings;
-using ResourceManagementAPI.Repositories;
 
-var builder = WebApplication.CreateBuilder(args);
+ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 

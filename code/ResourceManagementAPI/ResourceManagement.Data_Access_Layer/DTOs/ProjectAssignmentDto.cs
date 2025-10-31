@@ -8,8 +8,15 @@ namespace ResourceManagement.Data_Access_Layer.DTOs
 {
     public class ProjectAssignmentDto
     {
-        public string EmployeeId { get; set; } = string.Empty;
-        public string ProjectId { get; set; } = string.Empty;
-        public string? RoleInProject { get; set; }
+        public string AssignmentId { get; set; } = null!;
+        public string ProjectId { get; set; } = null!;
+        public string EmployeeId { get; set; } = null!;
+        public string? Status { get; set; }
+        public DateOnly? AllocationDate { get; set; }
+    }
+
+    public class ProjectAssignmentRequest
+    {
+        public string AssignmentId { get; set; } = null!;
     }
 }

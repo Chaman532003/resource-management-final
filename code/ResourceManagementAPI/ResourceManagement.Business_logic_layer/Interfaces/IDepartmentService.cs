@@ -1,18 +1,13 @@
-﻿using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ResourceManagement.Data_Access_Layer.DTOs;
 
 namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    internal interface IDepartmentService
+    public interface IDepartmentService
     {
-        Task<IEnumerable<Department>> GetAllDepartments();
-        Task<Department> GetDepartmentById(string id);
-        Task<Department> AddDepartment(Department department);
-        Task<Department> UpdateDepartment(string id, Department department);
-        Task<bool> DeleteDepartment(string id);
+        Task<IEnumerable<DepartmentDTO>> GetAllDepartments();
+        Task<DepartmentDTO> GetDepartmentById(string departmentId);
+        Task<DepartmentDTO> AddDepartment(DepartmentDTO departmentDto);
+        Task<DepartmentDTO> UpdateDepartment(DepartmentDTO departmentDto);
+        Task<bool> DeleteDepartment(string departmentId);
     }
 }

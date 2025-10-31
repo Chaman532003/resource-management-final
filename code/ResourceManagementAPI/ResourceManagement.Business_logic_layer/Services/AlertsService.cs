@@ -1,42 +1,52 @@
-﻿using ResourceManagement.Business_logic_layer.Interfaces;
+﻿using AutoMapper;
+using ResourceManagement.Business_logic_layer.Interfaces;
+using ResourceManagement.Data_Access_Layer.DTOs;
 using ResourceManagement.Data_Access_Layer.Interfaces;
 using ResourceManagement.Data_Access_Layer.Models;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace ResourceManagement.Business_logic_layer.Services
 {
     public class AlertsService : IAlertsService
     {
         private readonly IAlertsRepository _repository;
+        private readonly IMapper _mapper;
+
+        public AlertsService(IAlertsRepository repository, IMapper mapper)
+        {
+            _repository = repository;
+            _mapper = mapper;
+        }
 
         public AlertsService(IAlertsRepository repository)
         {
             _repository = repository;
+           
         }
 
-        public async Task<IEnumerable<Alert>> GetAllAlertsAsync()
+        public async Task<IEnumerable<AlertsDto>> GetAllAlertsAsync()
         {
-            return await _repository.GetAllAlertsAsync();
+            var alerts = await _repository.GetAllAlertsAsync();
+            return _mapper.Map<IEnumerable<AlertsDto>>(alerts);
         }
 
-        public async Task<Alert?> GetAlertByIdAsync(string id)
+        public async Task<AlertsDto?> GetAlertByAlertIdAsync(AlertRequest request)
         {
-            return await _repository.GetAlertByIdAsync(id);
+            var alert = await _repository.GetAlertByAlertIdAsync(request.AlertId);
+            return _mapper.Map<AlertsDto?>(alert);
         }
 
-        public async Task<bool> AddAlertAsync(Alert alert)
+        public async Task<bool> AddAlertAsync(AlertsDto dto)
         {
+            var alert = _mapper.Map<Alert>(dto);
             alert.CreatedAt = DateTime.UtcNow;
             return await _repository.AddAlertAsync(alert);
         }
 
-        public async Task<bool> DeleteAlertAsync(string id)
+        public async Task<bool> DeleteAlertByAlertIdAsync(AlertRequest request)
         {
-            return await _repository.DeleteAlertAsync(id);
+            return await _repository.DeleteAlertByAlertIdAsync(request.AlertId);
         }
     }
 }
+
+

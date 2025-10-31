@@ -1,30 +1,27 @@
-using ResourceManagement.Data_Access_Layer.Models;
 using ResourceManagement.Data_Access_Layer.DTOs;
 
-namespace ResourceManagement.Business_logic_layer.Interfaces;
-
-public interface IEmployeeDetailsService
+namespace ResourceManagement.Business_logic_layer.Interfaces
 {
-    //  Profile
-    Task<Employee?> GetMyProfileAsync(string empId);
+    public interface IEmployeeDetailsService
+    {
+        // Profile
+        Task<EmployeeProfileDto?> GetMyProfileAsync(EmployeeIdDto dto);
+        Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
+        Task<bool> UpdateMyProfileAsync(EmployeeProfileDto dto);
+        Task<bool> DeleteEmployeeAsync(EmployeeIdDto dto);
+        Task<bool> UploadMyProfilePhotoAsync(ProfilePhotoUploadDto dto);
 
+        // Payrolls
+        Task<IEnumerable<PayrollDto>> GetMyPayrollsAsync(EmployeeIdDto dto);
+        Task<PayrollDto?> GetMyPayslipByIdAsync(PayslipRequestDto dto);
+        Task<byte[]?> DownloadMyPayslipAsync(PayslipRequestDto dto);
 
-    Task<string> CreateEmployeeAsync(EmployeeProfileDto dto);
-    Task<bool> UpdateMyProfileAsync(string empId, EmployeeProfileDto dto);
-    Task<bool> DeleteEmployeeAsync(string empId);
+        // Documents
+        Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(EmployeeIdDto dto);
+        Task<byte[]?> DownloadMyDocumentAsync(DocumentRequestDto dto);
+        Task<bool> UploadMyDocumentAsync(EmployeeDocumentUploadDto dto);
 
-    Task<bool> UploadMyProfilePhotoAsync(string empId, byte[] photoData);
-
-    // Payslips
-    Task<IEnumerable<Payroll>> GetMyPayrollsAsync(string empId);
-    Task<Payroll?> GetMyPayslipByIdAsync(string empId, string payrollId);
-    Task<byte[]?> DownloadMyPayslipAsync(string empId, string payrollId);
-
-    //  Documents
-    Task<IEnumerable<DocumentDto>> GetMyDocumentsAsync(string empId);
-    Task<byte[]?> DownloadMyDocumentAsync(string empId, string documentType);
-    Task<bool> UploadMyDocumentAsync(string empId, string documentType, byte[] document);
-
-    //  Skills
-    Task<IEnumerable<EmployeeSkill>> GetMySkillsAsync(string empId);
+        // Skills
+        Task<IEnumerable<EmployeeSkillDto>> GetMySkillsAsync(EmployeeIdDto dto);
+    }
 }

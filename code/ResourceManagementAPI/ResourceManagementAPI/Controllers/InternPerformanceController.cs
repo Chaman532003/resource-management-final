@@ -1,11 +1,8 @@
-﻿using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using ResourceManagement.Business_Logic_Layer.Services.Interfaces;
 using ResourceManagement.Data_Access_Layer.DTOs;
-using ResourceManagement.Data_Access_Layer.Models;
-using AutoMapper;
-using System.ComponentModel.DataAnnotations;
 using ResourceManagement.Data_Access_Layer.Validation;
+using System.ComponentModel.DataAnnotations;
 
 namespace ResourceManagement.API.Controllers
 {
@@ -14,62 +11,56 @@ namespace ResourceManagement.API.Controllers
     public class InternPerformanceController : ControllerBase
     {
         private readonly IInternPerformanceService _service;
-        private readonly IMapper _mapper;
 
-        public InternPerformanceController(IInternPerformanceService service, IMapper mapper)
+        public InternPerformanceController(IInternPerformanceService service)
         {
             _service = service;
-            _mapper = mapper;
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetAll(
-            [ColumnValidator(typeof(InternPerformance))] string? sortColumn = "TechnicalScore",
+        public async Task<IActionResult> GetAllPerformances(
+            [ColumnValidator(typeof(InternPerformanceDTO))] string? sortColumn = "TechnicalScore",
             [RegularExpression("ASC|DESC")] string? sortOrder = "ASC")
         {
-            var list = await _service.GetAllAsync(sortColumn!, sortOrder!);
-            var dtos = _mapper.Map<IEnumerable<InternPerformanceDTO>>(list);
-            return Ok(dtos);
+            var result = await _service.GetAllPerformancesAsync(sortColumn!, sortOrder!);
+            return Ok(result);
         }
 
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(string id)
+        [HttpGet("InternPerformance")]
+        public async Task<IActionResult> GetPerformanceById(GenericArgument arg)
         {
-            var entity = await _service.GetByIdAsync(id);
-            if (entity == null) return NotFound();
-            return Ok(_mapper.Map<InternPerformanceDTO>(entity));
+            var result = await _service.GetPerformanceByIdAsync(arg.argument);
+            if (result == null) return NotFound();
+            return Ok(result);
         }
 
-        [HttpGet("intern/{internId}")]
-        public async Task<IActionResult> GetByInternId(string internId)
+        [HttpGet("intern")]
+        public async Task<IActionResult> GetPerformancesByInternId(GenericArgument arg)
         {
-            var list = await _service.GetByInternIdAsync(internId);
-            var dtos = _mapper.Map<IEnumerable<InternPerformanceDTO>>(list);
-            return Ok(dtos);
+            var result = await _service.GetPerformancesByInternIdAsync(arg.argument);
+            return Ok(result);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Add([FromBody] InternPerformanceDTO dto)
+        public async Task<IActionResult> CreatePerformance([FromBody] InternPerformanceDTO dto)
         {
-            var entity = _mapper.Map<InternPerformance>(dto);
-            var created = await _service.AddAsync(entity);
-            return CreatedAtAction(nameof(GetById), new { id = created.PerfId }, _mapper.Map<InternPerformanceDTO>(created));
+            var result = await _service.CreatePerformanceAsync(dto);
+            return CreatedAtAction(nameof(GetPerformanceById), new { id = result.PerfId }, result);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(string id, [FromBody] InternPerformanceDTO dto)
+        [HttpPut("InternPerformance")]
+        public async Task<IActionResult> UpdatePerformance([FromBody] InternPerformanceDTO dto)
         {
-            var entity = _mapper.Map<InternPerformance>(dto);
-            var updated = await _service.UpdateAsync(id, entity);
-            if (updated == null) return NotFound();
-            return Ok(_mapper.Map<InternPerformanceDTO>(updated));
+            var result = await _service.UpdatePerformanceAsync(dto);
+            if (result == null) return NotFound();
+            return Ok(result);
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(string id)
+        [HttpDelete("InternPerformance")]
+        public async Task<IActionResult> DeletePerformance(GenericArgument arg)
         {
-            var entity = await _service.DeleteAsync(id);
-            if (entity != null) return Ok(_mapper.Map<InternPerformanceDTO>(entity));
+            var result = await _service.DeletePerformanceAsync(arg.argument);
+            if (result != null) return Ok(result);
             return NoContent();
         }
     }

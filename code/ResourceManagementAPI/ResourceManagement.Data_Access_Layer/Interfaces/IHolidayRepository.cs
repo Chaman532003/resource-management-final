@@ -11,9 +11,9 @@ namespace ResourceManagement.Data_Access_Layer.Interfaces
     public interface IHolidayRepository
     {
         Task<IEnumerable<Holiday>> GetAllHolidaysAsync();
-        Task<Holiday?> GetHolidayByIdAsync(string id);
+        Task<Holiday?> GetHolidayByHolidayIdAsync(string id);
         Task<bool> AddHolidayAsync(Holiday holiday);
-        Task<bool> UpdateHolidayAsync(Holiday holiday);
-        Task<bool> DeleteHolidayAsync(string id);
+        Task<bool> UpdateHolidayByHolidayIdAsync(Holiday holiday);
+        Task<bool> DeleteHolidayByHolidayIdAsync(string id );
     }
 }

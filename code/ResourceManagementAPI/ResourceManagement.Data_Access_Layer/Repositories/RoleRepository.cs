@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ResourceManagement.Data_Access_Layer.Repositories
 {
-    internal class RoleRepository : IRoleRepository
+   public class RoleRepository : IRoleRepository
     {
         private readonly ResourceManagementDbContext _context;
 
@@ -32,10 +32,10 @@ namespace ResourceManagement.Data_Access_Layer.Repositories
             return role;
         }
 
-        public async Task<Role> UpdateRole(string id, Role role)
+        public async Task<Role> UpdateRole(Role role)
         {
-            var usr = await _context.Roles.FindAsync(id);
-            if (id == null || usr == null)
+            var usr = await _context.Roles.FirstOrDefaultAsync(r => r.RoleId==role.RoleId);
+            if (usr.RoleId == role.RoleId && usr != null)
             {
                 _context.Roles.Update(role);
                 await _context.SaveChangesAsync();
