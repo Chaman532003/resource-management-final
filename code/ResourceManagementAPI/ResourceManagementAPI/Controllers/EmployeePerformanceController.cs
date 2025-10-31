@@ -11,20 +11,20 @@ namespace ResourceManagementAPI.Controllers
     public class EmployeePerformanceController : ControllerBase
     {
         private readonly IEmployeePerformanceService _service;
-        private readonly IMapper _mapper;
+       
 
-        public EmployeePerformanceController(IEmployeePerformanceService service, IMapper mapper)
+        public EmployeePerformanceController(IEmployeePerformanceService service)
         {
             _service = service;
-            _mapper = mapper;
+            
         }
 
         [HttpGet("all")]
         public async Task<IActionResult> GetAllPerformances()
         {
             var performances = await _service.GetAllEmployeePerformancesAsync();
-            var dtoList = _mapper.Map<IEnumerable<EmployeePerformanceDto>>(performances);
-            return Ok(dtoList);
+           
+            return Ok(performances);
         }
 
         [HttpGet("get")]
@@ -37,8 +37,8 @@ namespace ResourceManagementAPI.Controllers
             if (performance == null)
                 return NotFound();
 
-            var mapped = _mapper.Map<EmployeePerformanceDto>(performance);
-            return Ok(mapped);
+           
+            return Ok(performance);
         }
 
         [HttpPost("add")]
